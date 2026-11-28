@@ -2,10 +2,11 @@
 // ============================================================
 //  GALEZARZAL — Configuración de Base de Datos
 // ============================================================
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'galezarzal');
+// Variables de entorno para Docker y valores por defecto para XAMPP.
+define('DB_HOST', getenv('DB_HOST') !== false ? getenv('DB_HOST') : 'localhost');
+define('DB_USER', getenv('DB_USER') !== false ? getenv('DB_USER') : 'root');
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+define('DB_NAME', getenv('DB_NAME') !== false ? getenv('DB_NAME') : 'galezarzal');
 define('DB_CHARSET', 'utf8mb4');
 
 define('APP_NAME', 'Galezarzal');
