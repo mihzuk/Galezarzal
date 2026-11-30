@@ -4,9 +4,9 @@
 // ============================================================
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/csrf.php'; // Protección CSRF (token en formularios POST)
-
+require_once __DIR__ . '/sesion.php';
 function sesionActiva(): bool {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    iniciarSesionSegura();
     return isset($_SESSION['iduser']);
 }
 
@@ -34,6 +34,6 @@ function esVendedor(): bool {
 }
 
 function usuarioActual(): array {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    iniciarSesionSegura();
     return $_SESSION ?? [];
 }

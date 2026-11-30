@@ -4,7 +4,9 @@
 //  Parámetros: $paginaActiva (inicio|locales|contactos|configuracion)
 //              $tituloPagina
 // ============================================================
-if (session_status() === PHP_SESSION_NONE) session_start();
+require_once __DIR__ . '/sesion.php';
+iniciarSesionSegura();
+
 require_once __DIR__ . '/configuracion.php'; // nombre del sitio (RF-22)
 $_nombreSitio    = nombreSitio();
 $_paginaActiva   = $paginaActiva   ?? '';

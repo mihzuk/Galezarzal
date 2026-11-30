@@ -2,7 +2,8 @@
 // ============================================================
 //  GALEZARZAL — Cerrar sesión
 // ============================================================
-if (session_status() === PHP_SESSION_NONE) session_start();
+require_once __DIR__ . '/sesion.php';
+iniciarSesionSegura();
 $_SESSION = [];
 session_destroy();
 header('Location: /galezarzal/index.php');

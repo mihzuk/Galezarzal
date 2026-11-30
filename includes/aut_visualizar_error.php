@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/csrf.php'; // Protección CSRF (cubre páginas que no cargan aut_verifica)
 require_once __DIR__ . '/configuracion.php'; // nombre del sitio (RF-22)
-
+require_once __DIR__ . '/sesion.php';
 function mostrarError(string $titulo, string $mensaje, string $volver = '/galezarzal/index.php'): void {
     echo '<!DOCTYPE html>
 <html lang="es">
@@ -28,12 +28,12 @@ function mostrarError(string $titulo, string $mensaje, string $volver = '/galeza
 }
 
 function flash(string $tipo, string $msg): void {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    iniciarSesionSegura();
     $_SESSION['flash'] = ['tipo' => $tipo, 'msg' => $msg];
 }
 
 function getFlash(): ?array {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    iniciarSesionSegura();
     if (isset($_SESSION['flash'])) {
         $f = $_SESSION['flash'];
         unset($_SESSION['flash']);

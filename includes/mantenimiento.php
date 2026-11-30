@@ -14,7 +14,7 @@
 //   - includes/aut_logout.php, para cerrar sesión.
 // ============================================================
 require_once __DIR__ . '/configuracion.php';
-
+require_once __DIR__ . '/sesion.php';
 /** ¿La página que se está ejecutando es una de las que siguen abiertas? */
 function paginaPermitidaEnMantenimiento(): bool {
     $script  = strtolower(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''));
@@ -64,10 +64,8 @@ function aplicarModoMantenimiento(): void {
     if (!configActiva('modo_mantenimiento')) return; // sitio funcionando normal
 
     // Misma configuración de cookie que includes/csrf.php (la sesión se abre aquí primero)
-    if (session_status() === PHP_SESSION_NONE) {
-        session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
-        session_start();
-    }
+    iniciarSesionSegura();
+
     $haySesion = isset($_SESSION['iduser']);
     if ($haySesion && ($_SESSION['nomRol'] ?? '') === 'Administrador') return;
     if (paginaPermitidaEnMantenimiento()) return;
