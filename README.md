@@ -407,6 +407,9 @@ Sin ese archivo, el sitio se comporta como en producción: nunca muestra el enla
 Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La compra se acuerda directamente entre comprador y vendedor por WhatsApp y no hay pasarela de pago.
 
 La recuperación de contraseña funciona con enlaces de un solo uso que vencen a los 60 minutos, pero el envío del correo todavía depende de que el servidor tenga correo configurado: el código usa `mail()`, que en XAMPP no viene listo. Por seguridad, el enlace nunca se muestra en pantalla a menos que actives el modo desarrollo en tu propio equipo (ver "Recuperar la contraseña en local" más arriba).
+
+La cookie de sesión lleva las marcas HttpOnly y SameSite, y Secure cuando se entra por HTTPS; al iniciar sesión se renueva el identificador de sesión. En un servidor publicado usa siempre HTTPS.
+
 La recuperación de contraseña funciona con enlaces de un solo uso que vencen a los 60 minutos, pero el envío del correo depende de que el servidor tenga correo configurado: por SMTP con los ajustes de `includes/config.local.php` (o variables de entorno), o con `mail()`, que en XAMPP no viene listo (ver "Configurar el correo para que el envío de la recuperación sea real" más arriba). Por seguridad, el enlace nunca se muestra en pantalla a menos que actives el modo desarrollo en tu propio equipo (ver "Recuperar la contraseña en local" más arriba).
 
 La guía de instalación está pensada para XAMPP en Windows, pero el código también funciona en servidores Linux, que sí distinguen mayúsculas de minúsculas. El módulo de locales vive en la carpeta `local/` y todas las consultas usan los nombres de tabla en minúscula, tal como están en `database/galezarzalBD.sql`, así que no hace falta configurar `lower_case_table_names` en MySQL. Al desplegar en Linux, la carpeta del proyecto debe llamarse `galezarzal` en minúscula, porque los enlaces internos siguen apuntando a `/galezarzal/` (Issue #10). Si agregas código nuevo, escribe siempre en minúscula los nombres de carpeta y de tabla.
@@ -532,7 +535,6 @@ Cierra sesión y vuelve a entrar, porque el rol se guarda en la sesión al ingre
 - **"Error de conexión a la base de datos".** Revisa que MySQL esté encendido, que la base se llame `galezarzal` y que `root` no tenga contraseña. Si la tiene, cambia `DB_PASS` en `includes/config.php`.
 - **Errores de sintaxis o `Call to undefined function str_contains()`.** Tu PHP es anterior a la 8.0. Actualiza XAMPP.
 - **Apache no arranca porque el puerto 80 está ocupado.** Cambia el puerto en la configuración de XAMPP y entra con `http://localhost:PUERTO/galezarzal/`.
-
 ## Lo que Galezarzal no hace (por ahora)
 
 Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La compra se acuerda directamente entre comprador y vendedor por WhatsApp y no hay pasarela de pago.
