@@ -57,8 +57,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                    fotosUrl, idcategoria, idLocal, estado)
              VALUES (?,?,?,?,?,?,?,?,'disponible')"
         );
-        $ins->execute([$nomProducto, $describProd, $precio, $talla, $seccion,
+                $ins->execute([$nomProducto, $describProd, $precio, $talla, $seccion,
                        $fotosJson, $idCategoria, $idLocal]);
+        $idProducto = (int)$db->lastInsertId();
+
+        // Avisar a quienes tienen este local en favoritos (Issue #33)
+        try {
+            $stFav = $db->prepare(
+                "SELECT DISTINCT iduser FROM favorito
+                 WHERE idLocal = ? AND iduser <> ?"
+            );
+            $stFav->execute([$idLocal, $_SESSION['iduser']]);
+            $insNotif = $db->prepare(
+                "INSERT INTO notificacion (iduser, tipoNotific, mensaje, urlDestino)
+                 VALUES (?, 'producto_nuevo', ?, ?)"
+            );
+            $mensajeNotif = mb_substr("Nuevo producto «{$nomProducto}» en un local que tienes en favoritos.", 0, 200);
+            $urlNotif     = '/galezarzal/catalogo/catalogo.php?id=' . $idProducto;
+            foreach ($stFav->fetchAll(PDO::FETCH_COLUMN) as $idComprador) {
+                $insNotif->execute([(int)$idComprador, $mensajeNotif, $urlNotif]);
+            }
+        } catch (PDOException $e) {
+            // El producto ya quedó guardado: si falla el aviso, solo se registra
+            registrarError('Notificar producto nuevo: ' . $e->getMessage());
+        }
 
         flash('exito', "Producto «{$nomProducto}» agregado correctamente.");
         header('Location: /galezarzal/local/miLocal.php');
