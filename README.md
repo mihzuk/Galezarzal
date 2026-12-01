@@ -129,6 +129,26 @@ Como alternativa a XAMPP, Galezarzal cuenta con un entorno de desarrollo basado 
 
    http://localhost:8080/galezarzal/
 
+### Configuración de variables de entorno
+
+Las variables `DB_NAME`, `DB_USER`, `DB_PASS` y `MYSQL_ROOT_PASSWORD` son obligatorias. Docker Compose detiene el inicio si alguna está vacía o no está definida.
+
+La configuración de correo es opcional y se realiza desde el archivo `.env`:
+
+- `SMTP_HOST`, `SMTP_PORT` y `SMTP_SEGURIDAD`: conexión con el servidor SMTP.
+- `SMTP_USUARIO` y `SMTP_CLAVE`: credenciales del correo.
+- `CORREO_REMITENTE` y `CORREO_REMITENTE_NOMBRE`: datos del remitente.
+- `CORREO_EQUIPO`: destinatarios de los mensajes de contacto.
+- `MOSTRAR_ENLACE_RECUPERACION`: desactivado por defecto (`false`).
+
+Si el puerto y la seguridad SMTP quedan vacíos, PHP determina sus valores automáticamente.
+
+El modo de recuperación en desarrollo debe utilizarse únicamente en entornos locales de pruebas. Docker puede presentar una IP interna distinta de localhost, por lo que el enlace podría no mostrarse en pantalla. Se conserva la restricción de seguridad existente.
+
+El SMTP se utiliza para la recuperación de contraseña. Los mensajes de contacto continúan utilizando `mail()`.
+
+Nunca subas el archivo `.env` ni credenciales reales al repositorio.
+
 ### Servicios
 
 | Servicio | Tecnología | Puerto |
@@ -180,6 +200,12 @@ Pruebas realizadas:
 - Conservación de los datos al recrear los contenedores.
 - Funcionamiento simultáneo con XAMPP.
 - Protección de las credenciales mediante `.gitignore` y `.dockerignore`.
+- Validación de variables obligatorias de la base de datos.
+- Rechazo de contraseñas vacías en Docker Compose.
+- Lectura de variables SMTP predeterminadas y personalizadas desde PHP.
+- Activación y desactivación del modo de recuperación mediante variables de entorno.
+- Verificación de las restricciones de recuperación con direcciones IP simuladas.
+
 
 Se identificó una URL incorrecta en una imagen de los datos de ejemplo. Se corrigió únicamente en la base de datos de pruebas, sin modificar el archivo SQL del repositorio.
 

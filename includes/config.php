@@ -33,7 +33,7 @@ define('BASE_PATH', rtrim(parse_url(APP_URL, PHP_URL_PATH) ?: '', '/'));
 // puede valer true: entonces no se envía correo y el enlace aparece en pantalla
 // (solo si abres el sitio desde el mismo equipo) y en logs/recuperacion.log.
 if (!defined('MOSTRAR_ENLACE_RECUPERACION')) {
-    define('MOSTRAR_ENLACE_RECUPERACION', false);
+    define('MOSTRAR_ENLACE_RECUPERACION', getenv('MOSTRAR_ENLACE_RECUPERACION') === 'true');
 }
 
 // Correo de los mensajes de contacto (RF-24). CORREO_EQUIPO: quién los recibe
