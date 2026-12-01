@@ -20,7 +20,7 @@ $stLocal = $db->prepare(
 $stLocal->execute([$_SESSION['iduser']]);
 $idLocal = (int)$stLocal->fetchColumn();
 if (!$idLocal) {
-    header('Location: /galezarzal/local/crearLocal.php');
+    header('Location: ' . BASE_PATH . '/local/crearLocal.php');
     exit;
 }
 
@@ -57,11 +57,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                    fotosUrl, idcategoria, idLocal, estado)
              VALUES (?,?,?,?,?,?,?,?,'disponible')"
         );
-        $ins->execute([$nomProducto, $describProd, $precio, $talla, $seccion,
+                $ins->execute([$nomProducto, $describProd, $precio, $talla, $seccion,
                        $fotosJson, $idCategoria, $idLocal]);
+        $idProducto = (int)$db->lastInsertId();
+
+        // Avisar a quienes tienen este local en favoritos (Issue #33)
+        try {
+            $stFav = $db->prepare(
+                "SELECT DISTINCT iduser FROM favorito
+                 WHERE idLocal = ? AND iduser <> ?"
+            );
+            $stFav->execute([$idLocal, $_SESSION['iduser']]);
+            $insNotif = $db->prepare(
+                "INSERT INTO notificacion (iduser, tipoNotific, mensaje, urlDestino)
+                 VALUES (?, 'producto_nuevo', ?, ?)"
+            );
+            $mensajeNotif = mb_substr("Nuevo producto «{$nomProducto}» en un local que tienes en favoritos.", 0, 200);
+            $urlNotif     = '/galezarzal/catalogo/catalogo.php?id=' . $idProducto;
+            foreach ($stFav->fetchAll(PDO::FETCH_COLUMN) as $idComprador) {
+                $insNotif->execute([(int)$idComprador, $mensajeNotif, $urlNotif]);
+            }
+        } catch (PDOException $e) {
+            // El producto ya quedó guardado: si falla el aviso, solo se registra
+            registrarError('Notificar producto nuevo: ' . $e->getMessage());
+        }
 
         flash('exito', "Producto «{$nomProducto}» agregado correctamente.");
-        header('Location: /galezarzal/local/miLocal.php');
+        header('Location: ' . BASE_PATH . '/local/miLocal.php');
         exit;
     }
 }
@@ -105,7 +127,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div class="form-group">
           <label>Precio (COP) *</label>
-          <input type="number" name="precio" min="1" max="99999999" step="100" placeholder="Ej: 45000"
+          <input type="number" name="precio" min="1" max="99999999" step="any" placeholder="Ej: 45000"
                  required value="<?= htmlspecialchars($_POST['precio'] ?? '') ?>">
         </div>
       </div>
@@ -142,7 +164,7 @@ require_once __DIR__ . '/../includes/header.php';
 
       <div class="form-acciones">
         <button type="submit" class="btn-primary">Guardar producto</button>
-        <a href="/galezarzal/local/miLocal.php" class="btn-outline">Cancelar</a>
+        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/miLocal.php" class="btn-outline">Cancelar</a>
       </div>
     </form>
   </div>

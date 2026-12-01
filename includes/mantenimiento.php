@@ -14,7 +14,7 @@
 //   - includes/aut_logout.php, para cerrar sesión.
 // ============================================================
 require_once __DIR__ . '/configuracion.php';
-
+require_once __DIR__ . '/sesion.php';
 /** ¿La página que se está ejecutando es una de las que siguen abiertas? */
 function paginaPermitidaEnMantenimiento(): bool {
     $script  = strtolower(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''));
@@ -34,15 +34,15 @@ function mostrarAvisoMantenimiento(bool $haySesion): void {
     }
     $nombre = htmlspecialchars(nombreSitio(), ENT_QUOTES, 'UTF-8');
     $enlace = $haySesion
-        ? '<a href="/galezarzal/includes/aut_logout.php" class="btn-outline">Cerrar sesión</a>'
-        : '<a href="/galezarzal/usuario/ingresarCuenta.php" class="btn-outline">Soy administrador</a>';
+        ? '<a href="' . htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') . '/includes/aut_logout.php" class="btn-outline">Cerrar sesión</a>'
+        : '<a href="' . htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') . '/usuario/ingresarCuenta.php" class="btn-outline">Soy administrador</a>';
     echo '<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>En mantenimiento — ' . $nombre . '</title>
-<link rel="stylesheet" href="/galezarzal/assets/css/style.css">
+<link rel="stylesheet" href="' . htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') . '/assets/css/style.css">
 </head>
 <body>
 <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;">
@@ -64,10 +64,8 @@ function aplicarModoMantenimiento(): void {
     if (!configActiva('modo_mantenimiento')) return; // sitio funcionando normal
 
     // Misma configuración de cookie que includes/csrf.php (la sesión se abre aquí primero)
-    if (session_status() === PHP_SESSION_NONE) {
-        session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
-        session_start();
-    }
+    iniciarSesionSegura();
+
     $haySesion = isset($_SESSION['iduser']);
     if ($haySesion && ($_SESSION['nomRol'] ?? '') === 'Administrador') return;
     if (paginaPermitidaEnMantenimiento()) return;

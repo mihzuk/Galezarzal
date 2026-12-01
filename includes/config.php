@@ -3,10 +3,9 @@
 //  GALEZARZAL — Configuración de Base de Datos
 // ============================================================
 
-// Ajustes de tu equipo (no se suben a Git). Si existe includes/config.local.php
-// se carga PRIMERO: lo que defina allí (DB_HOST, DB_USER, DB_PASS, DB_NAME,
-// modo desarrollo, correo...) gana sobre los valores por defecto de abajo.
-// Para activar el modo desarrollo copia config.local.example.php.
+// Ajustes locales opcionales: se cargan PRIMERO. Lo que defina config.local.php
+// (DB_HOST, DB_USER, DB_PASS, DB_NAME, APP_URL_OVERRIDE, correo...) gana sobre
+// los valores por defecto de abajo. No se sube config.local.php a Git.
 if (is_file(__DIR__ . '/config.local.php')) {
     require __DIR__ . '/config.local.php';
 }
@@ -18,10 +17,19 @@ if (!defined('DB_USER'))    define('DB_USER', 'root');
 if (!defined('DB_PASS'))    define('DB_PASS', '');
 if (!defined('DB_NAME'))    define('DB_NAME', 'galezarzal');
 if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
-
 if (!defined('APP_NAME'))   define('APP_NAME', 'Galezarzal');
-if (!defined('APP_URL'))    define('APP_URL', 'http://localhost/galezarzal');
 
+// Configura la URL en una sola ubicación: variable de entorno APP_URL
+// o constante APP_URL_OVERRIDE definida en config.local.php.
+// El valor predeterminado conserva la instalación original de XAMPP.
+$_appUrl = getenv('APP_URL') ?: (
+    defined('APP_URL_OVERRIDE') ? APP_URL_OVERRIDE : 'http://localhost/galezarzal'
+);
+define('APP_URL', rtrim($_appUrl, '/'));
+unset($_appUrl);
+
+// Prefijo de rutas para enlaces, redirecciones y recursos estáticos.
+define('BASE_PATH', rtrim(parse_url(APP_URL, PHP_URL_PATH) ?: '', '/'));
 
 // Recuperación de contraseña. Por defecto (false) el enlace se envía por correo
 // y NUNCA se muestra en pantalla. Solo en tu equipo, creando config.local.php,

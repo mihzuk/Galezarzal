@@ -56,7 +56,7 @@ require_once __DIR__ . '/../includes/header.php';
                 $foto = is_array($fotos) ? ($fotos[0] ?? '') : '';
                 ?>
 
-                <a href="/galezarzal/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>"
+                <a href="<?= BASE_PATH ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>"
                    class="card">
 
                     <?php if ($foto): ?>
