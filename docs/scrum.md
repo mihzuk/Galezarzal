@@ -131,7 +131,7 @@ Las columnas son Backlog, Sprint Backlog, In Progress, In Review y Done. Los cam
 Todo cambio que altere el diseño original obliga a actualizar los diagramas y la documentación. Lo hacemos así:
 
 1. Si un Issue o un PR cambia el diseño, se marca la casilla "Altera el diseño original" en el PR y se enlaza un Issue de tipo Cambio de diseño.
-2. El PR no se aprueba hasta que los diagramas, los requerimientos, el Gherkin y `database/galezarzalBD.sql` afectados estén actualizados en ese mismo PR.
+2. El PR no se aprueba hasta que los diagramas, los requerimientos, el Gherkin y los scripts de `database/` afectados estén actualizados en ese mismo PR.
 3. El historial de Git queda como prueba de cada cambio y de por qué se hizo.
 
 ## Convenciones

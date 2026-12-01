@@ -2,18 +2,24 @@
 // ============================================================
 //  GALEZARZAL — Configuración de Base de Datos
 // ============================================================
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'galezarzal');
-define('DB_CHARSET', 'utf8mb4');
-define('APP_NAME', 'Galezarzal');
 
-// Ajustes locales opcionales: se cargan antes de calcular APP_URL.
-// No se sube config.local.php a Git.
+// Ajustes de tu equipo o del servidor (no se suben a Git). Si existe
+// includes/config.local.php se carga PRIMERO, así puede definir DB_USER, DB_PASS,
+// etc.; para activar el modo desarrollo copia config.local.example.php.
 if (is_file(__DIR__ . '/config.local.php')) {
     require __DIR__ . '/config.local.php';
 }
+
+// Conexión a la base de datos. Orden: config.local.php, luego variables de
+// entorno del servidor (DB_HOST, DB_USER, DB_PASS, DB_NAME) y, si no hay nada,
+// los valores de XAMPP (root sin clave). En un servidor publicado NO uses root:
+// crea el usuario de permisos mínimos con database/04_usuario_aplicacion.sql.
+if (!defined('DB_HOST'))    define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+if (!defined('DB_USER'))    define('DB_USER', getenv('DB_USER') ?: 'root');
+if (!defined('DB_PASS'))    define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+if (!defined('DB_NAME'))    define('DB_NAME', getenv('DB_NAME') ?: 'galezarzal');
+if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
+if (!defined('APP_NAME'))   define('APP_NAME', 'Galezarzal');
 
 // Configura la URL en una sola ubicación: variable de entorno APP_URL
 // o constante APP_URL_OVERRIDE definida en config.local.php.

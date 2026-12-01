@@ -24,7 +24,7 @@ Si algo solo se dijo por chat, no cuenta como entregado.
 ## Cómo se entrega el trabajo
 
 1. Una rama o un fork por Issue y un Pull Request con la plantilla.
-2. Si el cambio altera el diseño, en el mismo PR se actualizan los diagramas, la documentación, el Gherkin y `database/galezarzalBD.sql`.
+2. Si el cambio altera el diseño, en el mismo PR se actualizan los diagramas, la documentación, el Gherkin y los scripts de `database/`.
 3. Un Code Owner del grupo dueño aprueba y fusiona.
 4. El Issue se cierra y la tarjeta pasa a Done.
 
