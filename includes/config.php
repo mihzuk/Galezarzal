@@ -3,21 +3,25 @@
 //  GALEZARZAL — Configuración de Base de Datos
 // ============================================================
 
-// Ajustes de tu equipo o del servidor (no se suben a Git). Si existe
-// includes/config.local.php se carga PRIMERO, así puede definir DB_USER, DB_PASS,
-// etc.; para activar el modo desarrollo copia config.local.example.php.
+// Ajustes locales opcionales: se cargan PRIMERO. Lo que defina config.local.php
+// (DB_HOST, DB_USER, DB_PASS, DB_NAME, APP_URL_OVERRIDE, correo...) gana sobre
+// los valores por defecto de abajo. No se sube config.local.php a Git.
 if (is_file(__DIR__ . '/config.local.php')) {
     require __DIR__ . '/config.local.php';
 }
 
-// Conexión a la base de datos. Orden: config.local.php, luego variables de
-// entorno del servidor (DB_HOST, DB_USER, DB_PASS, DB_NAME) y, si no hay nada,
-// los valores de XAMPP (root sin clave). En un servidor publicado NO uses root:
-// crea el usuario de permisos mínimos con database/04_usuario_aplicacion.sql.
-if (!defined('DB_HOST'))    define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-if (!defined('DB_USER'))    define('DB_USER', getenv('DB_USER') ?: 'root');
-if (!defined('DB_PASS'))    define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
-if (!defined('DB_NAME'))    define('DB_NAME', getenv('DB_NAME') ?: 'galezarzal');
+// Valores por defecto (solo para desarrollo local con XAMPP).
+// Prioridad: config.local.php > variable de entorno > valor por defecto.
+// En un servidor publicado no uses root sin contraseña: defínelos en
+// config.local.php o como variables de entorno (DB_HOST, DB_USER, DB_PASS, DB_NAME).
+function _envODefecto(string $nombre, string $defecto): string {
+    $valor = getenv($nombre);
+    return $valor !== false ? $valor : $defecto;
+}
+if (!defined('DB_HOST'))    define('DB_HOST', _envODefecto('DB_HOST', 'localhost'));
+if (!defined('DB_USER'))    define('DB_USER', _envODefecto('DB_USER', 'root'));
+if (!defined('DB_PASS'))    define('DB_PASS', _envODefecto('DB_PASS', ''));
+if (!defined('DB_NAME'))    define('DB_NAME', _envODefecto('DB_NAME', 'galezarzal'));
 if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
 if (!defined('APP_NAME'))   define('APP_NAME', 'Galezarzal');
 

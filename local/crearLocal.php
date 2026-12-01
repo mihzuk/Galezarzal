@@ -7,9 +7,10 @@ require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
 require_once __DIR__ . '/../includes/configuracion.php';
+require_once __DIR__ . '/../includes/sesion.php';
 requiereLogin();
 
-if (session_status() === PHP_SESSION_NONE) session_start();
+iniciarSesionSegura();
 
 $paso   = (int)($_POST['paso'] ?? $_GET['paso'] ?? 1);
 if ($paso < 1 || $paso > 4) $paso = 1;

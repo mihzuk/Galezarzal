@@ -93,7 +93,7 @@ También puedes configurar la variable de entorno `APP_URL` del servidor (tiene 
 
 Abre la URL configurada y comprueba inicio, catálogo, login, locales y favoritos.
 
-Por defecto la aplicación se conecta como `root`, sin contraseña, a la base `galezarzal`, que es lo que trae XAMPP. Ese valor es solo para trabajar en tu equipo. Para cambiarlo sin tocar el código, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` o como variables de entorno (ver "Poner el sitio en un servidor").
+Por defecto la aplicación se conecta como `root`, sin contraseña, a la base `galezarzal`, que es lo que trae XAMPP. Ese valor es solo para trabajar en tu equipo. Para usar otras credenciales sin tocar el código, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` (Git lo ignora; hay un ejemplo en `includes/config.local.example.php`) o como variables de entorno (ver "Poner el sitio en un servidor"). En un servidor publicado no uses `root` sin contraseña.
 
 ## Primeros pasos en la aplicación
 
@@ -157,7 +157,6 @@ El usuario `root` solo se usa para instalar la base, nunca para que la aplicaci�
 - **"Error de conexión a la base de datos".** Revisa que MySQL esté encendido, que la base se llame `galezarzal` y que el usuario y la contraseña sean los que usa la aplicación (por defecto `root` sin contraseña; si cambiaste algo, revisa `DB_USER` y `DB_PASS` en `includes/config.local.php` o en las variables de entorno).
 - **Errores de sintaxis o `Call to undefined function str_contains()`.** Tu PHP es anterior a la 8.0. Actualiza XAMPP.
 - **Apache no arranca porque el puerto 80 está ocupado.** Cambia el puerto en la configuración de XAMPP y entra con `http://localhost:PUERTO/galezarzal/`.
-
 ## Lo que Galezarzal no hace (por ahora)
 
 Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La compra se acuerda directamente entre comprador y vendedor por WhatsApp y no hay pasarela de pago.
@@ -167,6 +166,8 @@ La recuperación de contraseña funciona con enlaces de un solo uso que vencen a
 La guía de instalación está pensada para XAMPP en Windows. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/01_esquema.sql`.
 
 Gracias a la configuración centralizada mediante `APP_URL` y `BASE_PATH` en `includes/config.php` (Issue #10), el proyecto puede instalarse en diferentes carpetas o dominios sin modificar los enlaces internos.
+
+La cookie de sesión lleva las marcas HttpOnly y SameSite, y Secure cuando se entra por HTTPS; al iniciar sesión se renueva el identificador de sesión. En un servidor publicado usa siempre HTTPS.
 
 Si agregas código nuevo, escribe siempre en minúscula los nombres de carpeta y de tabla.
 ## Equipo
