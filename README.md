@@ -85,7 +85,7 @@ También puedes configurar la variable de entorno `APP_URL` del servidor (tiene 
 
 Abre la URL configurada y comprueba inicio, catálogo, login, locales y favoritos.
 
-La conexión a la base de datos se configura en `includes/config.php`: usuario `root`, sin contraseña y base `galezarzal`.
+La conexión a la base de datos usa por defecto `root`, sin contraseña y la base `galezarzal`. Para usar otras credenciales, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` (Git lo ignora; hay un ejemplo en `includes/config.local.example.php`). En un servidor publicado no uses `root` sin contraseña.
 
 ## Primeros pasos en la aplicación
 

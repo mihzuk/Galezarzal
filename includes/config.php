@@ -2,18 +2,22 @@
 // ============================================================
 //  GALEZARZAL — Configuración de Base de Datos
 // ============================================================
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'galezarzal');
-define('DB_CHARSET', 'utf8mb4');
-define('APP_NAME', 'Galezarzal');
 
-// Ajustes locales opcionales: se cargan antes de calcular APP_URL.
-// No se sube config.local.php a Git.
+// Ajustes locales opcionales: se cargan PRIMERO. Lo que defina config.local.php
+// (DB_HOST, DB_USER, DB_PASS, DB_NAME, APP_URL_OVERRIDE, correo...) gana sobre
+// los valores por defecto de abajo. No se sube config.local.php a Git.
 if (is_file(__DIR__ . '/config.local.php')) {
     require __DIR__ . '/config.local.php';
 }
+
+// Valores por defecto (solo para desarrollo local con XAMPP).
+// En un servidor publicado no uses root sin contraseña: defínelos en config.local.php.
+if (!defined('DB_HOST'))    define('DB_HOST', 'localhost');
+if (!defined('DB_USER'))    define('DB_USER', 'root');
+if (!defined('DB_PASS'))    define('DB_PASS', '');
+if (!defined('DB_NAME'))    define('DB_NAME', 'galezarzal');
+if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
+if (!defined('APP_NAME'))   define('APP_NAME', 'Galezarzal');
 
 // Configura la URL en una sola ubicación: variable de entorno APP_URL
 // o constante APP_URL_OVERRIDE definida en config.local.php.
