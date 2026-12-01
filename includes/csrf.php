@@ -8,14 +8,9 @@
 
 require_once __DIR__ . '/configuracion.php'; // nombre del sitio (RF-22)
 
-// La sesión guarda el token; se marca la cookie como más segura
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'httponly' => true,   // JavaScript no puede leer la cookie
-        'samesite' => 'Lax',  // no se envía en POST desde otros sitios
-    ]);
-    session_start();
-}
+require_once __DIR__ . '/sesion.php';
+iniciarSesionSegura();
+
 
 /** Devuelve el token de la sesión (lo crea si no existe). */
 function csrfToken(): string {

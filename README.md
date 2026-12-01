@@ -129,7 +129,6 @@ Cierra sesión y vuelve a entrar, porque el rol se guarda en la sesión al ingre
 - **"Error de conexión a la base de datos".** Revisa que MySQL esté encendido, que la base se llame `galezarzal` y que `root` no tenga contraseña. Si la tiene, cambia `DB_PASS` en `includes/config.php`.
 - **Errores de sintaxis o `Call to undefined function str_contains()`.** Tu PHP es anterior a la 8.0. Actualiza XAMPP.
 - **Apache no arranca porque el puerto 80 está ocupado.** Cambia el puerto en la configuración de XAMPP y entra con `http://localhost:PUERTO/galezarzal/`.
-
 ## Lo que Galezarzal no hace (por ahora)
 
 Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La compra se acuerda directamente entre comprador y vendedor por WhatsApp y no hay pasarela de pago.
@@ -139,6 +138,8 @@ La recuperación de contraseña funciona con enlaces de un solo uso que vencen a
 La guía de instalación está pensada para XAMPP en Windows. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/galezarzalBD.sql`.
 
 Gracias a la configuración centralizada mediante `APP_URL` y `BASE_PATH` en `includes/config.php` (Issue #10), el proyecto puede instalarse en diferentes carpetas o dominios sin modificar los enlaces internos.
+
+La cookie de sesión lleva las marcas HttpOnly y SameSite, y Secure cuando se entra por HTTPS; al iniciar sesión se renueva el identificador de sesión. En un servidor publicado usa siempre HTTPS.
 
 Si agregas código nuevo, escribe siempre en minúscula los nombres de carpeta y de tabla.
 ## Equipo

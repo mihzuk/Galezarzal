@@ -7,6 +7,7 @@ require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
 require_once __DIR__ . '/../includes/configuracion.php';
+require_once __DIR__ . '/../includes/sesion.php';
 
 if (sesionActiva()) {
     header('Location: ' . BASE_PATH . '/index.php');
@@ -43,7 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
             // Modo mantenimiento (RF-22): solo los administradores pueden entrar
             $error = 'El sitio está en mantenimiento. Por ahora solo pueden iniciar sesión los administradores.';
         } elseif ($usuario && password_verify($password, $usuario['passwordHash'])) {
-            if (session_status() === PHP_SESSION_NONE) session_start();
+            iniciarSesionSegura();
+            session_regenerate_id(true); // nuevo id al iniciar sesión (anti session fixation)
             $_SESSION['iduser']   = $usuario['iduser'];
             $_SESSION['username'] = $usuario['username'];
             $_SESSION['email']    = $usuario['email'];
