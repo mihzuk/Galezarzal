@@ -39,7 +39,7 @@ flowchart TB
     end
 
     URL[Configuración de URL base]
-    DB[(MySQL o MariaDB<br/>17 tablas)]
+    DB[(MySQL<br/>17 tablas)]
 
     B -->|HTTP| IDX
     B -->|HTTP| MOD
@@ -82,7 +82,7 @@ El entorno de desarrollo utiliza Docker Compose para gestionar dos servicios ind
 flowchart TB
     B[Navegador]
     ENV["Archivo .env"]
-    SQL["database/galezarzalBD.sql"]
+    SQL["Scripts SQL 01, 02 y 03"]
 
     subgraph DOCKER[Docker Compose]
         subgraph WEB[Servicio web]
@@ -117,7 +117,7 @@ flowchart TB
 - `.env.example`: contiene un ejemplo de las variables de entorno necesarias.
 - `.env`: contiene las credenciales locales y está excluido del repositorio mediante `.gitignore`.
 - `.dockerignore`: evita copiar archivos innecesarios y configuraciones locales a la imagen Docker.
-- `database/galezarzalBD.sql`: inicializa automáticamente la base de datos cuando se crea el volumen por primera vez.
+- Los scripts `01_esquema.sql`, `02_datos_referencia.sql` y `03_datos_demo.sql` inicializan automáticamente la base de datos cuando se crea el volumen por primera vez.
 - `mysql_data`: volumen que permite conservar la información al detener o recrear los contenedores.
 
 ### Comunicación entre servicios
@@ -138,12 +138,13 @@ Durante el desarrollo del Issue #43 se realizaron las siguientes pruebas:
 - Conservación de los datos existentes al eliminar y recrear los contenedores.
 - Carga de la página principal desde XAMPP.
 
-La integración de las credenciales de la base de datos en la aplicación depende del Issue #18. Se verificaron el catálogo, el buscador, las rutas configurables, el inicio de sesión y la persistencia de cuentas nuevas después de recrear los contenedores. También se comprobó la compatibilidad con XAMPP.
+La configuración de credenciales del Issue #18 ya está integrada. Las siguientes pruebas se realizaron antes de integrar los Issues #17, #18 y #19 y deben verificarse nuevamente. Se verificaron el catálogo, el buscador, las rutas configurables, el inicio de sesión y la persistencia de cuentas nuevas después de recrear los contenedores. También se comprobó la compatibilidad con XAMPP.
 
 ## Cosas que tener en cuenta
 
 - Las rutas internas utilizan `BASE_PATH`, por lo que la carpeta en Apache no tiene que llamarse obligatoriamente `galezarzal`.
 - Los roles son comprador, vendedor y administrador (tabla `rol`). El visitante es simplemente alguien sin sesión.
+- La base se instala con los scripts de `database/` (esquema, datos de referencia, demo opcional y usuario de MySQL con permisos mínimos). La aplicación solo necesita SELECT, INSERT, UPDATE y DELETE sobre la base `galezarzal`; el primer administrador se crea con `scripts/crear-admin.php`.
 - No hay pasarela de pago: la compra se acuerda entre comprador y vendedor por WhatsApp o en persona.
 - La compatibilidad completa con servidores Linux y Windows se trabaja por separado en RNF-11.
 - En Docker, el proyecto se encuentra en `/var/www/html/galezarzal`.

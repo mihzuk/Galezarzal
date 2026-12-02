@@ -11,7 +11,7 @@ Característica: Entorno de desarrollo con Docker
     Y he configurado el archivo .env a partir de .env.example
     Cuando ejecuto docker compose up
     Entonces se inician los servicios web y db
-    Y la base de datos se inicializa desde database/galezarzalBD.sql
+    Y la base de datos se inicializa desde los scripts 01_esquema.sql, 02_datos_referencia.sql y 03_datos_demo.sql
     Y puedo consultar el catálogo con los datos de ejemplo
 
   Escenario: Persistencia de las cuentas de usuario
