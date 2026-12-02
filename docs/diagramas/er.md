@@ -1,6 +1,8 @@
 # Modelo entidad-relación
 
-Sale de `database/galezarzalBD.sql`. Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
+Sale de `database/01_esquema.sql`, que es la única fuente de las tablas. Si la base de datos cambia, este diagrama y el SQL se actualizan juntos en el mismo PR.
+
+Los datos viven en archivos aparte: `02_datos_referencia.sql` (roles, categorías, departamentos, ciudades, tipos de documento y valores iniciales de `CONFIGURACION`, obligatorios) y `03_datos_demo.sql` (usuario, local y productos de ejemplo, solo para desarrollo). El primer administrador no está en ningún script: se crea con `scripts/crear-admin.php`.
 
 ```mermaid
 erDiagram

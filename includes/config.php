@@ -11,11 +11,17 @@ if (is_file(__DIR__ . '/config.local.php')) {
 }
 
 // Valores por defecto (solo para desarrollo local con XAMPP).
-// En un servidor publicado no uses root sin contraseña: defínelos en config.local.php.
-if (!defined('DB_HOST'))    define('DB_HOST', 'localhost');
-if (!defined('DB_USER'))    define('DB_USER', 'root');
-if (!defined('DB_PASS'))    define('DB_PASS', '');
-if (!defined('DB_NAME'))    define('DB_NAME', 'galezarzal');
+// Prioridad: config.local.php > variable de entorno > valor por defecto.
+// En un servidor publicado no uses root sin contraseña: defínelos en
+// config.local.php o como variables de entorno (DB_HOST, DB_USER, DB_PASS, DB_NAME).
+function _envODefecto(string $nombre, string $defecto): string {
+    $valor = getenv($nombre);
+    return $valor !== false ? $valor : $defecto;
+}
+if (!defined('DB_HOST'))    define('DB_HOST', _envODefecto('DB_HOST', 'localhost'));
+if (!defined('DB_USER'))    define('DB_USER', _envODefecto('DB_USER', 'root'));
+if (!defined('DB_PASS'))    define('DB_PASS', _envODefecto('DB_PASS', ''));
+if (!defined('DB_NAME'))    define('DB_NAME', _envODefecto('DB_NAME', 'galezarzal'));
 if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
 if (!defined('APP_NAME'))   define('APP_NAME', 'Galezarzal');
 

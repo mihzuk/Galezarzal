@@ -9,7 +9,7 @@ Closes #
   - [ ] Actualizamos los diagramas (`docs/diagramas/`)
   - [ ] Actualizamos los requerimientos (`docs/requerimientos/`)
   - [ ] Actualizamos los escenarios Gherkin (`features/`)
-  - [ ] Actualizamos `database/galezarzalBD.sql` (si cambia la base de datos)
+  - [ ] Actualizamos los scripts de `database/` (esquema en `01_esquema.sql`, datos en `02_` o `03_`) si cambia la base de datos
   - [ ] Issue o acta que explica el cambio: #
 
 ## Checklist

@@ -14,7 +14,7 @@ labels: cambio-de-diseño
 - [ ] `docs/diagramas/` (cuáles):
 - [ ] `docs/requerimientos/`
 - [ ] `features/` (Gherkin)
-- [ ] `database/galezarzalBD.sql`
+- [ ] `database/` (`01_esquema.sql`, `02_datos_referencia.sql`)
 - [ ] Otro:
 
 ## Quién lo aprobó

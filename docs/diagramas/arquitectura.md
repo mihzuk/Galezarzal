@@ -39,7 +39,7 @@ flowchart TB
     end
 
     URL[Configuración de URL base]
-    DB[(MySQL<br/>15 tablas)]
+    DB[(MySQL<br/>17 tablas)]
 
     B -->|HTTP| IDX
     B -->|HTTP| MOD
@@ -78,5 +78,6 @@ Esto permite instalar Galezarzal en carpetas con distintos nombres sin modificar
 
 - Las rutas internas utilizan `BASE_PATH`, por lo que la carpeta en Apache no tiene que llamarse obligatoriamente `galezarzal`.
 - Los roles son comprador, vendedor y administrador (tabla `rol`). El visitante es simplemente alguien sin sesión.
+- La base se instala con los scripts de `database/` (esquema, datos de referencia, demo opcional y usuario de MySQL con permisos mínimos). La aplicación solo necesita SELECT, INSERT, UPDATE y DELETE sobre la base `galezarzal`; el primer administrador se crea con `scripts/crear-admin.php`.
 - No hay pasarela de pago: la compra se acuerda entre comprador y vendedor por WhatsApp o en persona.
 - La compatibilidad completa con servidores Linux y Windows se trabaja por separado en RNF-11.

@@ -21,13 +21,6 @@ define('MOSTRAR_ENLACE_RECUPERACION', true);
 // define('CORREO_EQUIPO', 'equipo@tudominio.com');      // uno o varios, separados por coma
 // define('CORREO_REMITENTE', 'no-responder@tudominio.com'); // opcional
 
-
-// Credenciales de la base de datos. En un servidor publicado usa un usuario
-// propio con contraseña; no uses root sin contraseña.
-// define('DB_HOST', 'localhost');
-// define('DB_USER', 'galezarzal_app');
-// define('DB_PASS', 'cambia-esta-clave');
-// define('DB_NAME', 'galezarzal');
 // ------------------------------------------------------------
 // Envío real de la recuperación de contraseña (HT #11). En tu equipo basta el
 // modo desarrollo de arriba; esto es para probar el envío de verdad o para el
@@ -48,3 +41,14 @@ define('MOSTRAR_ENLACE_RECUPERACION', true);
 // En un contenedor o hosting puedes usar variables de entorno con los mismos
 // nombres (SMTP_HOST, SMTP_PORT, SMTP_SEGURIDAD, SMTP_USUARIO, SMTP_CLAVE), así la
 // contraseña no vive en ningún archivo del proyecto.
+
+// ------------------------------------------------------------
+// Conexión a la base de datos (Issue #17). En XAMPP no necesitas nada: se usa
+// root sin contraseña. En un servidor publicado NO uses root: crea el usuario
+// con database/04_usuario_aplicacion.sql y ponlo aquí (o usa variables de
+// entorno con los mismos nombres: DB_HOST, DB_USER, DB_PASS, DB_NAME).
+//
+// define('DB_HOST', 'localhost');
+// define('DB_USER', 'galezarzal_app');
+// define('DB_PASS', 'la-clave-que-pusiste-en-04_usuario_aplicacion.sql');
+// define('DB_NAME', 'galezarzal');

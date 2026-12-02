@@ -32,7 +32,7 @@ Lo que recomendamos:
 
 - Instalar la versión más reciente de XAMPP desde [apachefriends.org](https://www.apachefriends.org/download.html). Al momento de escribir esto es la 8.5.12 (octubre de 2026), que trae PHP 8.5.12 y MariaDB 10.11.16.
 - Si no necesitas CGI, abrir `C:\xampp\apache\conf\extra\httpd-xampp.conf` y comentar con `#` la línea `ScriptAlias /php-cgi/ "C:/xampp/php/"`. Reinicia Apache después.
-- No publicar este proyecto en internet tal como está. La configuración de la base de datos (usuario `root` sin contraseña) es solo para trabajar en local.
+- No publicar este proyecto en internet tal como está. La conexión por defecto (usuario `root` sin contraseña) es solo para trabajar en local; en un servidor sigue "Poner el sitio en un servidor".
 
 ### ¿Se puede usar un MariaDB más nuevo con el PHP reciente?
 
@@ -64,16 +64,24 @@ Si prefieres bajar el ZIP desde GitHub, descomprímelo y elige el nombre de carp
 
 **2. Enciende los servicios.** Abre el Panel de Control de XAMPP e inicia Apache y MySQL.
 
-**3. Crea la base de datos.** Entra a phpMyAdmin (http://localhost/phpmyadmin) y:
+**3. Crea la base de datos.** La base se instala con cuatro scripts de la carpeta `database/`. Cada uno tiene su propio trabajo y se ejecutan en este orden:
 
-1. Haz clic en Nueva, ponle de nombre `galezarzal`, elige el cotejamiento `utf8mb4_unicode_ci` y presiona Crear.
-2. Selecciona la base `galezarzal` en el panel de la izquierda. El script no trae `CREATE DATABASE` ni `USE`, así que si lo importas sin tenerla seleccionada te sale el error "No database selected".
-3. Ve a la pestaña Importar, elige `database/galezarzalBD.sql` y presiona Importar.
-4. Al terminar deberías ver 15 tablas.
+| Script | Qué hace | ¿Cuándo? |
+|---|---|---|
+| `01_esquema.sql` | Crea la base `galezarzal` y las 17 tablas, sin datos | Siempre |
+| `02_datos_referencia.sql` | Carga los roles, categorías, departamentos, ciudades, tipos de documento y la configuración inicial | Siempre |
+| `03_datos_demo.sql` | Agrega un local y dos productos de ejemplo para que el sitio no se vea vacío | Solo en tu equipo, nunca en producción |
+| `04_usuario_aplicacion.sql` | Crea un usuario de MySQL que solo puede leer y escribir datos (ver "Poner el sitio en un servidor") | Solo en un servidor publicado |
 
-Si ya tenías la base importada antes de que existieran las tablas de mensajes de contacto y de recuperación de contraseña, no hace falta rehacerla: ejecuta `database/mensajeContacto.sql` y `database/tokenRecuperacion.sql` en la pestaña SQL, con la base seleccionada.
+En XAMPP, entra a phpMyAdmin (http://localhost/phpmyadmin), abre la pestaña Importar (sin seleccionar ninguna base) y sube, uno por uno y en ese orden, `01_esquema.sql`, `02_datos_referencia.sql` y, si quieres datos de ejemplo, `03_datos_demo.sql`. El primero ya crea la base, así que no tienes que hacerlo a mano. También puedes hacerlo por consola desde la carpeta del proyecto:
 
-Si necesitas repetir la importación, borra primero la base desde Operaciones y vuélvela a crear. El script no usa `IF NOT EXISTS`, entonces sobre tablas que ya existen falla con "Table already exists".
+```
+mysql -u root -p < database/01_esquema.sql
+mysql -u root -p < database/02_datos_referencia.sql
+mysql -u root -p < database/03_datos_demo.sql
+```
+
+Al terminar deberías ver 17 tablas. Puedes repetir `01` y `02` sin miedo: no borran nada ni duplican filas. Si quieres empezar de cero, borra la base desde Operaciones en phpMyAdmin y vuelve a importar. Estos scripts reemplazan a `galezarzalBD.sql`, `mensajeContacto.sql`, `tokenRecuperacion.sql`, `preferenciasUsuario.sql` y `configuracion.sql`; si ya tenías la base importada de antes, el esquema es el mismo y no necesitas hacer nada.
 
 **4. Configura la URL base y abre el sitio.** Por defecto `APP_URL` es `http://localhost/galezarzal`. Para usar otra carpeta o dominio sin editar el código, copia `includes/config.local.example.php` a `includes/config.local.php` y añade/descomenta, por ejemplo:
 
@@ -85,11 +93,11 @@ También puedes configurar la variable de entorno `APP_URL` del servidor (tiene 
 
 Abre la URL configurada y comprueba inicio, catálogo, login, locales y favoritos.
 
-La conexión a la base de datos usa por defecto `root`, sin contraseña y la base `galezarzal`. Para usar otras credenciales, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` (Git lo ignora; hay un ejemplo en `includes/config.local.example.php`). En un servidor publicado no uses `root` sin contraseña.
+Por defecto la aplicación se conecta como `root`, sin contraseña, a la base `galezarzal`, que es lo que trae XAMPP. Ese valor es solo para trabajar en tu equipo. Para usar otras credenciales sin tocar el código, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` (Git lo ignora; hay un ejemplo en `includes/config.local.example.php`) o como variables de entorno (ver "Poner el sitio en un servidor"). En un servidor publicado no uses `root` sin contraseña.
 
 ## Primeros pasos en la aplicación
 
-Los datos de `galezarzalBD.sql` son inventados. El usuario de ejemplo (`demo@example.com`, con rol de administrador) no tiene una contraseña válida, así que no sirve para iniciar sesión. Lo primero es crear tu propia cuenta.
+Los datos de `03_datos_demo.sql` son inventados. El usuario de ejemplo (`demo@example.com`) no tiene una contraseña válida, así que no sirve para iniciar sesión. Lo primero es crear tu propia cuenta.
 
 Para eso entra a http://localhost/galezarzal/usuario/ingresarCuenta.php, abre la pestaña Crear cuenta y llena el formulario (la contraseña debe tener mínimo seis caracteres). La cuenta nace con rol de comprador.
 
@@ -115,18 +123,38 @@ Sin ese archivo, el sitio se comporta como en producción: nunca muestra el enla
 
 **Correo de los mensajes de contacto.** Cada mensaje del formulario de Ayuda y Contacto se guarda en la base y, además, se manda por correo al equipo. Para activarlo define `CORREO_EQUIPO` (uno o varios correos separados por coma) y, si tu hosting lo exige, `CORREO_REMITENTE` (una dirección de tu dominio desde la que sale el correo). Se pueden poner como variables de entorno del servidor o en `includes/config.local.php` (hay un ejemplo comentado en `includes/config.local.example.php`). Si no están definidas, o si el servidor no puede enviar el correo, el mensaje se guarda igual y aparece en el panel de administración, y el aviso queda en `logs/errores.log`; quien escribió no ve ningún error. En el servidor publicado, si usas `config.local.php`, que tenga solo esas líneas y nunca `MOSTRAR_ENLACE_RECUPERACION`.
 
-Y como el proyecto no trae ningún administrador utilizable, ese rol hay que asignarlo a mano. En phpMyAdmin, con la base `galezarzal` seleccionada, ve a la pestaña SQL y ejecuta esto cambiando el correo por el de tu cuenta:
+**Crear el primer administrador.** El proyecto no trae ningún administrador, y no hace falta editar la base a mano. Con la base ya instalada (scripts `01` y `02`), abre una consola en la carpeta del proyecto y ejecuta:
 
-```sql
-UPDATE usuario SET idRol = 3 WHERE email = 'tu_correo@ejemplo.com';
+```
+php scripts/crear-admin.php
 ```
 
-Cierra sesión y vuelve a entrar, porque el rol se guarda en la sesión al ingresar. En el menú de Configuración te va a aparecer la parte de administración, y los locales pendientes los apruebas en http://localhost/galezarzal/admin/moderarLocales.php.
+En XAMPP, el `php.exe` está en `C:\xampp\php`; desde el Shell del panel de XAMPP el comando funciona tal cual. El script pide correo, usuario, nombre, apellido y contraseña (la escribes dos veces y no se ve en pantalla), valida los datos con las mismas reglas del registro y guarda la contraseña con `password_hash`. Después entra a http://localhost/galezarzal/usuario/ingresarCuenta.php con ese correo y esa contraseña: en el menú de Configuración te va a aparecer la parte de administración, y los locales pendientes los apruebas en http://localhost/galezarzal/admin/moderarLocales.php.
+
+Algunas cosas que conviene saber: si ya existe un administrador, el script se niega a crear otro, a menos que agregues `--otro`; solo funciona por consola, nunca desde el navegador; y en un servidor sin terminal interactiva (por ejemplo un contenedor) se puede usar con las variables `ADMIN_EMAIL`, `ADMIN_USERNAME`, `ADMIN_NOMBRE`, `ADMIN_APELLIDO` y `ADMIN_PASSWORD`.
+
+## Poner el sitio en un servidor
+
+Para un servidor publicado, la base se instala distinto a como se hace en tu equipo:
+
+1. Ejecuta solo `01_esquema.sql` y `02_datos_referencia.sql`. **No ejecutes `03_datos_demo.sql`**: dejaría un usuario y un local de prueba en el sitio real. Si tu hosting ya te da una base con otro nombre y no te deja crear bases, borra del inicio de `01_esquema.sql` y `02_datos_referencia.sql` las líneas `CREATE DATABASE` y `USE`, y ejecútalos con esa base seleccionada.
+2. Abre `04_usuario_aplicacion.sql`, cambia `CAMBIAR_ESTA_CLAVE` por una contraseña larga y propia (sin subirla a Git) y ejecútalo con el usuario administrador de MySQL. Crea el usuario `galezarzal_app`, que solo puede hacer SELECT, INSERT, UPDATE y DELETE sobre la base `galezarzal`: no puede crear ni borrar tablas ni tocar otras bases.
+3. Dile a la aplicación que use ese usuario, con variables de entorno del servidor o con un `includes/config.local.php` que solo tenga estas líneas (hay un ejemplo comentado en `includes/config.local.example.php`):
+
+```php
+<?php
+define('DB_USER', 'galezarzal_app');
+define('DB_PASS', 'la-clave-que-pusiste-en-el-paso-2');
+```
+
+4. Crea el primer administrador con `php scripts/crear-admin.php`, como se explicó arriba. El script también funciona con el usuario de permisos mínimos.
+
+El usuario `root` solo se usa para instalar la base, nunca para que la aplicación funcione.
 
 ## Si algo falla
 
 - **Error 404, página sin estilos o enlaces rotos.** Comprueba que `APP_URL` corresponda al dominio y carpeta reales y que el directorio `local/` conserve las minúsculas.
-- **"Error de conexión a la base de datos".** Revisa que MySQL esté encendido, que la base se llame `galezarzal` y que `root` no tenga contraseña. Si la tiene, cambia `DB_PASS` en `includes/config.php`.
+- **"Error de conexión a la base de datos".** Revisa que MySQL esté encendido, que la base se llame `galezarzal` y que el usuario y la contraseña sean los que usa la aplicación (por defecto `root` sin contraseña; si cambiaste algo, revisa `DB_USER` y `DB_PASS` en `includes/config.local.php` o en las variables de entorno).
 - **Errores de sintaxis o `Call to undefined function str_contains()`.** Tu PHP es anterior a la 8.0. Actualiza XAMPP.
 - **Apache no arranca porque el puerto 80 está ocupado.** Cambia el puerto en la configuración de XAMPP y entra con `http://localhost:PUERTO/galezarzal/`.
 ## Lo que Galezarzal no hace (por ahora)
@@ -135,7 +163,7 @@ Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La com
 
 La recuperación de contraseña funciona con enlaces de un solo uso que vencen a los 60 minutos, pero el envío del correo depende de que el servidor tenga correo configurado: por SMTP con los ajustes de `includes/config.local.php` (o variables de entorno), o con `mail()`, que en XAMPP no viene listo (ver "Configurar el correo para que el envío de la recuperación sea real" más arriba). Por seguridad, el enlace nunca se muestra en pantalla a menos que actives el modo desarrollo en tu propio equipo (ver "Recuperar la contraseña en local" más arriba).
 
-La guía de instalación está pensada para XAMPP en Windows. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/galezarzalBD.sql`.
+La guía de instalación está pensada para XAMPP en Windows. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/01_esquema.sql`.
 
 Gracias a la configuración centralizada mediante `APP_URL` y `BASE_PATH` en `includes/config.php` (Issue #10), el proyecto puede instalarse en diferentes carpetas o dominios sin modificar los enlaces internos.
 
