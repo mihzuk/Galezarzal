@@ -220,7 +220,7 @@ Pruebas realizadas antes de integrar los Issues #17, #18 y #19:
 
 Se identificó una URL incorrecta en una imagen de los datos de ejemplo. Se corrigió únicamente en la base de datos de pruebas, sin modificar el archivo SQL del repositorio.
 
-Los Issues #17, #18 y #19 ya se integraron desde main. Queda pendiente validar el entorno actualizado desde un clon limpio del repositorio.
+Los Issues #17, #18 y #19 ya se integraron desde main. El entorno actualizado fue validado satisfactoriamente desde un clon limpio local del repositorio.
 
 ### Validacion posterior a la integracion de #17, #18 y #19
 
@@ -231,7 +231,7 @@ Los Issues #17, #18 y #19 ya se integraron desde main. Queda pendiente validar e
 - Persistencia de usuarios al recrear contenedores.
 - Compatibilidad con XAMPP confirmada.
 - Incidencia pendiente: URL de imagen incorrecta en los datos demo del #17.
-- Pendiente: instalacion desde un clon limpio.
+- Instalación desde un clon limpio local, registro, inicio de sesión y persistencia de usuarios verificados.
 
 ## Primeros pasos en la aplicación
 
