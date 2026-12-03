@@ -16,7 +16,7 @@ Todos pueden crear y editar su cuenta, cambiar la contraseña o borrar la cuenta
 
 ## Con qué está hecho
 
-PHP 8 con PDO para hablar con la base de datos, MySQL o MariaDB para guardar los datos, y HTML y CSS escritos a mano. Los colores del sitio están en `assets/css/style.css`: rojo `#E94560`, azul oscuro `#1A1A2E` y crema `#F1FAEE`. Para desarrollar usamos XAMPP.
+PHP 8 con PDO para hablar con la base de datos, MySQL o MariaDB para guardar los datos, y HTML y CSS escritos a mano. Los colores del sitio están en `assets/css/style.css`: rojo `#E94560`, azul oscuro `#1A1A2E` y crema `#F1FAEE`. Para desarrollar usamos XAMPP o Docker Compose.
 
 ## Antes de instalar: una advertencia sobre PHP
 
@@ -95,6 +95,144 @@ Abre la URL configurada y comprueba inicio, catálogo, login, locales y favorito
 
 Por defecto la aplicación se conecta como `root`, sin contraseña, a la base `galezarzal`, que es lo que trae XAMPP. Ese valor es solo para trabajar en tu equipo. Para usar otras credenciales sin tocar el código, define `DB_HOST`, `DB_USER`, `DB_PASS` y `DB_NAME` en `includes/config.local.php` (Git lo ignora; hay un ejemplo en `includes/config.local.example.php`) o como variables de entorno (ver "Poner el sitio en un servidor"). En un servidor publicado no uses `root` sin contraseña.
 
+## Instalación en local con Docker
+
+Como alternativa a XAMPP, Galezarzal cuenta con un entorno de desarrollo basado en Docker Compose (Issue #43). Esto permite trabajar con la misma configuración en Windows, Linux y macOS.
+
+### Requisitos
+
+- Docker Desktop o Docker Engine con Docker Compose.
+- Git.
+- Tener Docker iniciado antes de ejecutar los comandos.
+
+### Instalación
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/mihzuk/Galezarzal.git
+   cd Galezarzal
+   ```
+
+2. Crea el archivo de variables de entorno:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Abre el archivo `.env` y configura las contraseñas de la base de datos. Este archivo está excluido de Git y no debe subirse al repositorio.
+
+4. Construye e inicia los contenedores:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. Comprueba el estado de los servicios:
+
+   ```bash
+   docker compose ps
+   ```
+
+6. Abre la aplicación en:
+
+   http://localhost:8080/galezarzal/
+
+### Configuración de variables de entorno
+
+Las variables `DB_NAME`, `DB_USER`, `DB_PASS` y `MYSQL_ROOT_PASSWORD` son obligatorias. Docker Compose detiene el inicio si alguna está vacía o no está definida.
+
+La configuración de correo es opcional y se realiza desde el archivo `.env`:
+
+- `SMTP_HOST`, `SMTP_PORT` y `SMTP_SEGURIDAD`: conexión con el servidor SMTP.
+- `SMTP_USUARIO` y `SMTP_CLAVE`: credenciales del correo.
+- `CORREO_REMITENTE` y `CORREO_REMITENTE_NOMBRE`: datos del remitente.
+- `CORREO_EQUIPO`: destinatarios de los mensajes de contacto.
+- `MOSTRAR_ENLACE_RECUPERACION`: desactivado por defecto (`false`).
+
+Si el puerto y la seguridad SMTP quedan vacíos, PHP determina sus valores automáticamente.
+
+El modo de recuperación en desarrollo debe utilizarse únicamente en entornos locales de pruebas. Docker puede presentar una IP interna distinta de localhost, por lo que el enlace podría no mostrarse en pantalla. Se conserva la restricción de seguridad existente.
+
+El SMTP se utiliza para la recuperación de contraseña. Los mensajes de contacto continúan utilizando `mail()`.
+
+Nunca subas el archivo `.env` ni credenciales reales al repositorio.
+
+El nombre `DB_NAME` debe ser `galezarzal`, porque los scripts SQL utilizan ese nombre explícitamente. Docker crea el usuario de la aplicación mediante las variables de entorno, sin ejecutar `04_usuario_aplicacion.sql`.
+
+### Servicios
+
+| Servicio | Tecnología | Puerto |
+|---|---|---|
+| web | PHP 8.3 + Apache + PDO MySQL | 8080 |
+| db | MySQL 8.4 | 3306 interno |
+
+La base de datos se inicializa automáticamente mediante los scripts `database/01_esquema.sql`, `database/02_datos_referencia.sql` y `database/03_datos_demo.sql` cuando se crea el volumen por primera vez. El script `database/05_permisos_docker.sh` restringe los permisos del usuario de la aplicacion a SELECT, INSERT, UPDATE y DELETE. Los volumenes existentes no ejecutan nuevamente estos scripts.
+
+Los datos se almacenan en el volumen `mysql_data`, lo que permite conservarlos al detener o recrear los contenedores.
+
+### Comandos útiles
+
+```bash
+# Iniciar los contenedores
+docker compose up -d
+
+# Consultar el estado
+docker compose ps
+
+# Consultar los registros
+docker compose logs
+
+# Reconstruir después de modificar el código
+docker compose up -d --build
+
+# Detener y eliminar los contenedores
+docker compose down
+```
+
+No utilices `docker compose down -v` si quieres conservar la información de la base de datos, ya que este comando elimina el volumen.
+
+### Compatibilidad con XAMPP
+
+Docker es una alternativa de desarrollo y no reemplaza XAMPP. Ambos entornos pueden funcionar de manera independiente y utilizan bases de datos separadas.
+
+### Estado de integración
+
+Pruebas realizadas antes de integrar los Issues #17, #18 y #19:
+
+- Construcción e inicio de los contenedores.
+- Inicialización de MySQL desde un volumen nuevo.
+- Importación automática de las 17 tablas.
+- Carga de los datos de ejemplo.
+- Conexión PHP con MySQL mediante `getenv()`.
+- Consulta de locales y productos.
+- Registro e inicio de sesión de usuarios.
+- Confirmación del almacenamiento de nuevos usuarios en MySQL.
+- Conservación de los datos al recrear los contenedores.
+- Funcionamiento simultáneo con XAMPP.
+- Protección de las credenciales mediante `.gitignore` y `.dockerignore`.
+- Validación de variables obligatorias de la base de datos.
+- Rechazo de contraseñas vacías en Docker Compose.
+- Lectura de variables SMTP predeterminadas y personalizadas desde PHP.
+- Activación y desactivación del modo de recuperación mediante variables de entorno.
+- Verificación de las restricciones de recuperación con direcciones IP simuladas.
+
+
+Se identificó una URL incorrecta en una imagen de los datos de ejemplo. Se corrigió únicamente en la base de datos de pruebas, sin modificar el archivo SQL del repositorio.
+
+Los Issues #17, #18 y #19 ya se integraron desde main. El entorno actualizado fue validado satisfactoriamente desde un clon limpio local del repositorio.
+
+### Validacion posterior a la integracion de #17, #18 y #19
+
+- Inicializacion correcta desde un volumen nuevo.
+- Verificacion de las 17 tablas.
+- Usuario MySQL con permisos minimos.
+- Siete pruebas funcionales satisfactorias.
+- Persistencia de usuarios al recrear contenedores.
+- Compatibilidad con XAMPP confirmada.
+- Incidencia pendiente: URL de imagen incorrecta en los datos demo del #17.
+- Instalación desde un clon limpio local, registro, inicio de sesión y persistencia de usuarios verificados.
+
 ## Primeros pasos en la aplicación
 
 Los datos de `03_datos_demo.sql` son inventados. El usuario de ejemplo (`demo@example.com`) no tiene una contraseña válida, así que no sirve para iniciar sesión. Lo primero es crear tu propia cuenta.
@@ -163,7 +301,7 @@ Es una vitrina y un canal de contacto, no una tienda con pagos en línea. La com
 
 La recuperación de contraseña funciona con enlaces de un solo uso que vencen a los 60 minutos, pero el envío del correo depende de que el servidor tenga correo configurado: por SMTP con los ajustes de `includes/config.local.php` (o variables de entorno), o con `mail()`, que en XAMPP no viene listo (ver "Configurar el correo para que el envío de la recuperación sea real" más arriba). Por seguridad, el enlace nunca se muestra en pantalla a menos que actives el modo desarrollo en tu propio equipo (ver "Recuperar la contraseña en local" más arriba).
 
-La guía de instalación está pensada para XAMPP en Windows. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/01_esquema.sql`.
+La guía de instalación incluye XAMPP y Docker Compose. En servidores Linux, el módulo de locales utiliza la carpeta `local/` y los nombres de las tablas SQL en minúscula, tal como están en `database/01_esquema.sql`.
 
 Gracias a la configuración centralizada mediante `APP_URL` y `BASE_PATH` en `includes/config.php` (Issue #10), el proyecto puede instalarse en diferentes carpetas o dominios sin modificar los enlaces internos.
 
