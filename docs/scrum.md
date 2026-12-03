@@ -66,6 +66,7 @@ Cada cambio en el equipo se registra acá, sin borrar los anteriores. Lo aprueba
 |---|---|---|---|
 | 2026-11-17 | Valentina deja el equipo. En Galezarzal era desarrolladora y en Agora era Code Owner. | Pasó a trabajar en otro proyecto. | La #8 (Marcar productos como favoritos, 6 puntos) sigue en el Sprint 1 y pasa a Divis. Se le quitó el acceso al repositorio y al tablero. |
 | 2026-11-17 | El Scrum Master deja de rotar. Cristian queda fijo en Galezarzal y José David queda fijo en Agora. | Decisión de los dos grupos. Con la salida de Valentina, la rotación ya no se podía cumplir. | Se quitó la rotación (Valentina y Juan Cardona en Galezarzal; Johan y Carlos en Agora). |
+| 2026-12-02 | Durante el Sprint 3, el Product Owner (Michael Calderon) también puede revisar y aprobar Pull Requests de Galezarzal, y se suma a `CODEOWNERS`. Nadie aprueba un PR que escribió él mismo. | Falta de personal en el último sprint, con muchos PR en pocos días. El profe lo aceptó. | Vale solo hasta el cierre del Sprint 3 (2026-12-15). Después se vuelve a la regla normal y el PO sale de `CODEOWNERS`. |
 
 ## Artefactos y sus compromisos
 
