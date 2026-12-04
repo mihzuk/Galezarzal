@@ -5,7 +5,7 @@ El profe revisa esta acta en cada Sprint Review. Tiene que dejar claro el Sprint
 | | |
 |---|---|
 | Sprint | 3 |
-| Fecha y hora de la reunión | [AAAA-MM-DD], de [HH:MM] a [HH:MM] |
+| Fecha y hora de la reunión | 2026-12-03, de 22:00 a 23:00  |
 | Duración del sprint | del 2026-12-02 al 2026-12-15 |
 | Lugar o medio | Meet |
 | Scrum Master | Cristian Felipe Arango Gómez |
