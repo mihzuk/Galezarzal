@@ -1,0 +1,119 @@
+/* ============================================================
+   GALEZARZAL — Estilos del inicio (Issue #57)
+   Solo se enlaza desde index.php. Usa las variables de style.css.
+   Fondo oscuro y paleta actuales; textos pequeños sobre el oscuro
+   en blanco/gris claro para cumplir el contraste AA (RNF-12).
+   ============================================================ */
+
+.hero-inicio { padding: 3.5rem 2rem 3rem; }
+.hero-inicio .hero-inner { max-width: 760px; }
+.hero-inicio h1 { font-size: 2.8rem; line-height: 1.15; margin-bottom: .9rem; }
+.hero-inicio .hero-texto { color: #d6d6de; font-size: 1.1rem; margin-bottom: 1.75rem; }
+
+/* Buscador grande del encabezado */
+.buscador-inicio {
+  display: flex;
+  background: var(--blanco);
+  border-radius: 40px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra);
+}
+.buscador-inicio input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 1.05rem;
+  padding: 1rem 1.4rem;
+  min-height: 56px;
+}
+.buscador-inicio input::placeholder { color: #666; opacity: 1; }
+.buscador-inicio:focus-within { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.buscador-inicio button {
+  background: var(--rojo);
+  color: var(--blanco);
+  border: none;
+  padding: 0 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 56px;
+}
+.buscador-inicio button:hover { opacity: .9; }
+
+/* Botón principal + enlace secundario */
+.hero-inicio .hero-btns { align-items: center; gap: 1.5rem; }
+.hero-inicio .btn-primary { padding: .8rem 2rem; font-size: 1.05rem; min-height: 44px; }
+.enlace-local {
+  color: var(--blanco);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: .6rem 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.enlace-local:hover { color: var(--rojo); }
+
+/* Fila de cifras */
+.hero-inicio .cifras {
+  margin: 1.75rem 0 0;
+  color: #d6d6de;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+/* Cómo funciona */
+.como-funciona .seccion-titulo { margin-bottom: 1.25rem; }
+.pasos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.paso {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+}
+.paso-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--oscuro);
+  color: var(--blanco);
+  font-weight: 700;
+  margin-bottom: .6rem;
+}
+.paso strong { display: block; font-size: 1.05rem; }
+.paso p { color: #555; font-size: .95rem; margin-top: .35rem; line-height: 1.5; }
+
+/* Accesibilidad: etiqueta visible solo para lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Celular */
+@media (max-width: 768px) {
+  .hero-inicio { padding: 2rem 1rem 2rem; }
+  .hero-inicio h1 { font-size: 1.9rem; }
+  .hero-inicio .hero-texto { font-size: 1rem; }
+  .buscador-inicio { flex-direction: column; border-radius: 20px; }
+  .buscador-inicio button { padding: .9rem; }
+  .hero-inicio .hero-btns { flex-direction: column; align-items: stretch; gap: .5rem; }
+  .hero-inicio .btn-primary { text-align: center; }
+  .enlace-local { justify-content: center; }
+  .pasos { grid-template-columns: 1fr; }
+}
