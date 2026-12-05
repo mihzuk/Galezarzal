@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $faqs = [
     ['¿Cómo publico mi local?',
-     'Crea una cuenta, inicia sesión y haz clic en "Tengo un local". Completa el formulario con el nombre de tu local, ubicación y WhatsApp. ' . (configActiva('aprobacion_manual')
+     'Crea una cuenta, inicia sesión y haz clic en "¿Tienes un local? Publícalo gratis". Completa el formulario con el nombre de tu local, ubicación y WhatsApp. ' . (configActiva('aprobacion_manual')
        ? 'Tu local quedará en revisión y se publicará en cuanto un administrador lo apruebe.'
        : 'Tu local se publica de inmediato.')],
     ['¿Cómo contacto a un vendedor?',
