@@ -1,0 +1,17 @@
+{
+    "name": "galezarzal/galezarzal",
+    "description": "Plataforma comercial Galezarzal",
+    "type": "project",
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

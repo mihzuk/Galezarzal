@@ -26,11 +26,11 @@ function primerError(array $errores): string {
 function validarTexto(string $valor, string $campo, int $min, int $max, bool $obligatorio = true): string {
     $valor = trim($valor);
     if ($valor === '') {
-        return $obligatorio ? "El campo «$campo» es obligatorio." : '';
+        return $obligatorio ? "El campo «{$campo}» es obligatorio." : '';
     }
     $n = largoTexto($valor);
-    if ($n < $min) return "«$campo» debe tener al menos $min caracteres.";
-    if ($n > $max) return "«$campo» no puede tener más de $max caracteres.";
+    if ($n < $min) return "«{$campo}» debe tener al menos $min caracteres.";
+    if ($n > $max) return "«{$campo}» no puede tener más de $max caracteres.";
     return '';
 }
 
@@ -39,7 +39,7 @@ function validarNombrePersona(string $valor, string $campo): string {
     $err = validarTexto($valor, $campo, 2, 50);
     if ($err !== '') return $err;
     if (!preg_match('/^\p{L}[\p{L} \'.\-]*$/u', trim($valor))) {
-        return "«$campo» solo puede tener letras y espacios.";
+        return "«{$campo}» solo puede tener letras y espacios.";
     }
     return '';
 }
