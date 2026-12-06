@@ -181,14 +181,7 @@ require_once __DIR__ . '/../includes/header.php';
             </p>
 
           <?php endif; ?>
-
-          <button
-            class="btn-outline btn-sm"
-            style="margin-top:.5rem;width:100%;"
-          >
-            Comprar
-          </button>
-
+          
         </a>
 
       <?php endforeach; ?>
