@@ -353,7 +353,7 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
     <input type="hidden" name="paso" value="4">
     <div class="form-acciones">
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/crearLocal.php?paso=3" class="btn-outline">← Atrás</a>
-      <button type="submit" class="btn-primary">PUBLICAR MI LOCAL</button>
+      <button type="submit" class="btn-primary">Publicar mi local</button>
     </div>
   </form>
   <?php endif; ?>

@@ -160,10 +160,15 @@ require_once __DIR__ . '/../includes/header.php';
   <?php if (empty($locales)): ?>
 
     <div class="alerta alerta-info">
-      <?= $verFav
-          ? 'Aún no tienes locales favoritos. <a href="' . htmlspecialchars(BASE_PATH) . '/local/buscarLocal.php" style="color:var(--rojo);">Explorar locales</a>'
-          : 'No se encontraron locales con esos criterios.'
-      ?>
+      <?php if ($verFav): ?>
+        <p>Toca ♡ en lo que te guste y lo encontrarás aquí.</p>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
+           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Explorar locales</a>
+      <?php else: ?>
+        <p>No encontramos locales con esos criterios. Prueba con otra palabra o quita el filtro.</p>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
+           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Ver todos los locales</a>
+      <?php endif; ?>
     </div>
 
   <?php else: ?>

@@ -17,4 +17,5 @@ Característica: Búsqueda de productos
   Escenario: Búsqueda sin resultados
     Dado que no hay productos disponibles que coincidan con "sombrero"
     Cuando busco "sombrero"
-    Entonces veo el mensaje "No se encontraron productos"
+    Entonces veo el mensaje "No encontramos «sombrero»"
+    Y veo un botón para ver las categorías

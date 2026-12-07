@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/aut_verifica.php';
 $paginaActiva = 'inicio';
 $tituloPagina = 'Inicio';
 
-// Locales recomendados (activos)
+// Locales destacados (activos)
 $locales = [];
 try {
     $st = getDB()->query(
@@ -104,15 +104,19 @@ require_once __DIR__ . '/includes/header.php';
   </ol>
 </section>
 
-<!-- LOCALES RECOMENDADOS -->
+<!-- LOCALES DESTACADOS -->
 <section class="seccion">
   <div class="flex-between mb-2">
-    <h2 class="seccion-titulo">Locales <span>recomendados</span></h2>
+    <h2 class="seccion-titulo">Locales <span>destacados</span></h2>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-outline btn-sm">Ver más locales</a>
   </div>
 
   <?php if (empty($locales)): ?>
-  <p class="text-gris">Aún no hay locales registrados. ¡Sé el primero en publicar!</p>
+  <div class="alerta alerta-info">
+    <p>Todavía no hay locales publicados. ¡Sé el primero!</p>
+    <a href="<?= htmlspecialchars(BASE_PATH) ?>/<?= sesionActiva() ? 'local/crearLocal.php' : 'usuario/ingresarCuenta.php' ?>"
+       class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Publica tu local gratis</a>
+  </div>
   <?php else: ?>
   <div class="cards-grid">
     <?php foreach ($locales as $loc): ?>

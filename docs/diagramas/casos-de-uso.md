@@ -37,8 +37,8 @@ flowchart LR
     end
     subgraph CU4[CU4 Favoritos]
         direction TB
-        CU41[Agregar a favoritos]
-        CU42[Eliminar favorito]
+        CU41[Guardar en favoritos]
+        CU42[Quitar de favoritos]
         CU43[Consultar favoritos]
     end
     subgraph CU5[CU5 Notificaciones]
