@@ -358,3 +358,20 @@ La rama `main` está protegida: nadie sube cambios directo, todo entra con un pu
 `includes/config.php` es el punto central de `APP_URL` y `BASE_PATH`. Los enlaces internos y redirecciones usan `BASE_PATH`, mientras que los enlaces absolutos (por ejemplo, recuperación de contraseña) usan `APP_URL`. La instalación puede usar un nombre de carpeta distinto o un dominio propio ajustando únicamente `APP_URL` mediante el entorno o `APP_URL_OVERRIDE` en `includes/config.local.php`.
 
 **Pruebas sugeridas:** abrir inicio, login, buscador, ficha de local, catálogo, favoritos y panel de configuración; comprobar las redirecciones de formularios y páginas de error; repetir en una carpeta distinta y en la raíz del dominio. La prueba en un navegador con base de datos real debe realizarse en el entorno de despliegue.
+
+## Datos de demostración (Issue #67)
+
+El archivo `database/03_datos_demo.sql` incluye:
+
+- 6 locales ficticios, uno por categoría.
+- 20 productos con precios, descripciones y fotografías.
+- Horarios comerciales de ejemplo.
+- Fotografías almacenadas localmente.
+- Estados vacíos con mensajes, iconos y acciones.
+
+Los datos son exclusivamente para desarrollo y demostración.
+No deben instalarse en producción.
+
+Las fotografías proceden de Pexels y conservan su licencia
+original. Consulta sus fuentes en
+[Fotografías de demostración](assets/img/demo/README.md).

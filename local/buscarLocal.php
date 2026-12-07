@@ -159,7 +159,8 @@ require_once __DIR__ . '/../includes/header.php';
 
   <?php if (empty($locales)): ?>
 
-    <div class="alerta alerta-info">
+    <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
+      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🏪</span>
       <?php if ($verFav): ?>
         <p>Toca ♡ en lo que te guste y lo encontrarás aquí.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"

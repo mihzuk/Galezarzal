@@ -3,6 +3,7 @@
 //  GALEZARZAL — Ver detalle de un producto
 // ============================================================
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/imagenes.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 
@@ -56,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['favorito'])) {
     exit;
 }
 
-$fotos = json_decode($producto['fotosUrl'] ?? '[]', true) ?: [];
+$fotos = obtenerImagenesProducto($producto['fotosUrl'] ?? null);
 $nombreSitio = nombreSitio();
 $msgWA = urlencode("Hola, vi el producto «{$producto['nomProducto']}» en {$nombreSitio} y me interesa. ¿Está disponible?");
 
@@ -123,10 +124,14 @@ require_once __DIR__ . '/../includes/header.php';
 
       <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
         <?php if ($producto['estado'] !== 'agotado'): ?>
-        <a href="https://wa.me/<?= htmlspecialchars($producto['urlWhatsapp']) ?>?text=<?= $msgWA ?>"
+        <?php if (!empty($producto['urlWhatsapp'])): ?>
+<a href="https://wa.me/<?= htmlspecialchars($producto['urlWhatsapp']) ?>?text=<?= $msgWA ?>"
            target="_blank" class="btn-primary" style="background:#25D366;border-color:#25D366;">
           💬 Escríbele por WhatsApp
         </a>
+<?php else: ?>
+<span class="text-gris">Contacto no disponible</span>
+<?php endif; ?>
         <?php endif; ?>
          <form method="POST" style="display:inline;">
           <button type="submit" name="favorito" value="1" class="<?= $esFavorito ? 'btn-primary' : 'btn-outline' ?>"
@@ -150,7 +155,7 @@ require_once __DIR__ . '/../includes/header.php';
     <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Más de <span style="color:var(--rojo);"><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
     <div class="cards-grid">
       <?php foreach ($otros as $o): ?>
-      <?php $oFotos = json_decode($o['fotosUrl'] ?? '[]', true) ?: []; ?>
+      <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
       <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card">
         <?php if (!empty($oFotos[0])): ?>
           <img src="<?= htmlspecialchars($oFotos[0]) ?>" style="width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;">

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/imagenes.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 
@@ -107,7 +108,8 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
       <?php endif; ?>
 
-      <a
+      <?php if (!empty($local['urlWhatsapp'])): ?>
+<a
         href="https://wa.me/<?= htmlspecialchars($local['urlWhatsapp']) ?>"
         target="_blank"
         class="btn-primary"
@@ -115,6 +117,9 @@ require_once __DIR__ . '/../includes/header.php';
       >
         💬 Escríbele por WhatsApp
       </a>
+<?php else: ?>
+<span class="text-gris">Contacto no disponible</span>
+<?php endif; ?>
 
     </div>
   </div>
@@ -125,6 +130,8 @@ require_once __DIR__ . '/../includes/header.php';
 
   <?php if (empty($productos)): ?>
 
+    <span aria-hidden="true"
+      style="display:block;font-size:2.5rem;margin-bottom:.75rem;">📦</span>
     <p class="text-gris">
       Este local aún no tiene productos disponibles. Vuelve pronto o mira otros locales.
     </p>
@@ -143,7 +150,7 @@ require_once __DIR__ . '/../includes/header.php';
         >
 
           <?php if ($p['fotosUrl']): ?>
-            <?php $fotos = json_decode($p['fotosUrl'], true); ?>
+            <?php $fotos = obtenerImagenesProducto($p['fotosUrl']); ?>
 
             <?php if (!empty($fotos[0])): ?>
               <img

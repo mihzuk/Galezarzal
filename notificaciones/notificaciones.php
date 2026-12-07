@@ -51,7 +51,16 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <?php if (empty($notifs)): ?>
-    <div class="alerta alerta-info">No tienes notificaciones todavía.</div>
+    <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
+      <span aria-hidden="true" style="display:block;font-size:2.5rem;">🔔</span>
+      <p>Todavía no tienes notificaciones.</p>
+      <p>Aquí encontrarás las novedades de Galezarzal.</p>
+      <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
+         class="btn-primary btn-sm"
+         style="margin-top:.75rem;display:inline-block;">
+        Explorar locales
+      </a>
+    </div>
   <?php else: ?>
   <div style="background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;">
     <?php foreach ($notifs as $n): ?>

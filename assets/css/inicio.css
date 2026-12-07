@@ -144,3 +144,13 @@
   .enlace-local { justify-content: center; }
   .pasos { grid-template-columns: 1fr; }
 }
+
+/* Fotografías de los locales destacados - Issue #67 */
+.foto-local-demo {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
