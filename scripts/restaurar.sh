@@ -58,6 +58,10 @@ gunzip -c "$ARCHIVO" | tail -n 5 | grep -q 'Dump completed' \
     || fallar "La copia está incompleta (no termina con 'Dump completed')."
 
 admin_mysql() { correr "$ADMIN_USER" "$ADMIN_PASS" mysql --default-character-set=utf8mb4 "$@"; }
+# Para consultas sueltas: sin entrada estándar. Con Docker, "exec -T" reenvía la entrada
+# al contenedor y se come lo que no usa; dentro de un bucle eso cortaba la verificación
+# después de la primera tabla. Solo la restauración (que recibe el volcado) la necesita.
+admin_consulta() { admin_mysql "$@" </dev/null; }
 
 if [ "$VERIFICAR" = 1 ]; then
     [ -z "$BASE" ] || fallar "--verificar usa una base temporal propia; no se combina con --base."
@@ -67,14 +71,16 @@ fi
 BASE="${BASE:-$DB_NAME}"
 [[ "$BASE" =~ ^[A-Za-z0-9_]+$ ]] || fallar "El nombre de la base solo puede tener letras, números y guion bajo."
 
-existentes="$(admin_mysql -N -B -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$BASE'")"
+existentes="$(admin_consulta -N -B -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$BASE'")"
 inicio="$(date +%s)"
 
 if [ "$VERIFICAR" = 0 ] && [ "$existentes" -gt 0 ]; then
     [ "$REEMPLAZAR" = 1 ] || fallar "La base '$BASE' ya tiene $existentes tablas. No la voy a pisar. Si de verdad quieres reemplazarla, usa --reemplazar."
     if [ "$COPIA_PREVIA" = 1 ]; then
         echo "Haciendo una copia de lo que hay ahora antes de reemplazar..."
-        previa=(env BACKUP_KEEP=1000 bash "$(dirname "${BASH_SOURCE[0]}")/respaldo.sh")
+        # La copia previa es de la base que se va a reemplazar (BASE), con el usuario
+        # administrador: el de la aplicación solo tiene permisos sobre DB_NAME.
+        previa=(env BACKUP_KEEP=1000 DB_NAME="$BASE" DB_USER="$ADMIN_USER" DB_PASS="$ADMIN_PASS" bash "$(dirname "${BASH_SOURCE[0]}")/respaldo.sh")
         [ "$DOCKER" = 1 ] && previa+=(--docker)
         "${previa[@]}" || fallar "No se pudo hacer la copia previa. Usa --sin-copia-previa solo si estás seguro."
     fi
@@ -85,11 +91,11 @@ if [ "$VERIFICAR" = 0 ] && [ "$existentes" -gt 0 ]; then
 fi
 
 if [ "$VERIFICAR" = 1 ]; then
-    trap 'admin_mysql -e "DROP DATABASE IF EXISTS \`'"$BASE"'\`" >/dev/null 2>&1 || true' EXIT
+    trap 'admin_consulta -e "DROP DATABASE IF EXISTS \`'"$BASE"'\`" >/dev/null 2>&1 || true' EXIT
 fi
 
 echo "Restaurando en la base '$BASE'..."
-admin_mysql -e "DROP DATABASE IF EXISTS \`$BASE\`; CREATE DATABASE \`$BASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+admin_consulta -e "DROP DATABASE IF EXISTS \`$BASE\`; CREATE DATABASE \`$BASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 gunzip -c "$ARCHIVO" | admin_mysql "$BASE"
 segundos=$(( $(date +%s) - inicio ))
 
@@ -98,7 +104,7 @@ tablas="$(gunzip -c "$ARCHIVO" | sed -n 's/^CREATE TABLE `\([^`]*\)`.*/\1/p')"
 if [ "$VERIFICAR" = 0 ]; then
     echo "Restauración terminada en ${segundos} s. Filas de las tablas principales:"
     for t in usuario local producto; do
-        printf '  %-10s %s\n' "$t" "$(admin_mysql -N -B -e "SELECT COUNT(*) FROM \`$BASE\`.\`$t\`")"
+        printf '  %-10s %s\n' "$t" "$(admin_consulta -N -B -e "SELECT COUNT(*) FROM \`$BASE\`.\`$t\`")"
     done
     exit 0
 fi
@@ -110,17 +116,27 @@ gunzip -c "$ARCHIVO" | head -n 3 | grep -q 'galezarzal-respaldo v1' \
 echo
 printf '%-24s %10s %12s\n' "TABLA" "EN COPIA" "RESTAURADAS"
 fallos=0
-while IFS= read -r t; do
+verificadas=0
+total="$(grep -c . <<<"$tablas" || true)"
+while IFS= read -r t <&3; do
     [ -n "$t" ] || continue
+    verificadas=$((verificadas + 1))
     esperadas="$(gunzip -c "$ARCHIVO" | grep -c "^INSERT INTO \`$t\` " || true)"
-    reales="$(admin_mysql -N -B -e "SELECT COUNT(*) FROM \`$BASE\`.\`$t\`")"
+    reales="$(admin_consulta -N -B -e "SELECT COUNT(*) FROM \`$BASE\`.\`$t\`")"
     if [ "$esperadas" = "$reales" ]; then estado="OK"; else estado="NO COINCIDE"; fallos=$((fallos + 1)); fi
     printf '%-24s %10s %12s  %s\n' "$t" "$esperadas" "$reales" "$estado"
-done <<<"$tablas"
+done 3<<<"$tablas"
+
+en_base="$(admin_consulta -N -B -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$BASE'")"
 
 echo
+echo "Tablas verificadas: $verificadas de $total (la base restaurada tiene $en_base)."
 echo "Tiempo de restauración: ${segundos} s (el RNF-09 pide menos de 1 día)."
+# Nunca se declara éxito si no se revisaron todas las tablas de la copia.
+if [ "$total" -eq 0 ] || [ "$verificadas" -ne "$total" ] || [ "$en_base" -ne "$total" ]; then
+    fallar "Verificación FALLIDA: la copia tiene $total tablas, se verificaron $verificadas y la base restaurada tiene $en_base. No confíes en esta copia."
+fi
 if [ "$fallos" -gt 0 ]; then
     fallar "Verificación FALLIDA: $fallos tabla(s) no coinciden. No confíes en esta copia."
 fi
-echo "Verificación EXITOSA: la copia se restaura completa y las filas coinciden."
+echo "Verificación EXITOSA: se verificaron las $total tablas y todas las filas coinciden."
