@@ -20,3 +20,7 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+# Copias de seguridad (datos personales, nunca en Git)
+*.sql.gz
+/respaldos/
