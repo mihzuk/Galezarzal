@@ -69,6 +69,18 @@ Esto permite instalar Galezarzal en carpetas con distintos nombres sin modificar
 | Otra carpeta | `http://localhost/mitienda` | `/mitienda` |
 | Dominio propio | `https://ejemplo.com` | Cadena vacía |
 
+## Errores y registros
+
+Cuando una página falla, `includes/errores.php` esconde el detalle técnico: la persona ve un mensaje genérico con código 500 y el detalle queda en el registro, que se guarda fuera de la carpeta pública. Más en `docs/registros-y-errores.md`.
+
+```mermaid
+flowchart LR
+    PET["Petición"] --> PAG["Página PHP"]
+    PAG -->|"error o excepción sin atrapar"| MAN["includes/errores.php"]
+    MAN -->|"detalle técnico"| LOG[("Registro de errores<br/>fuera de la carpeta pública")]
+    MAN -->|"500 y mensaje genérico"| USU["Persona usuaria"]
+```
+
 ## Requerimientos relacionados
 
 - **RNF-02 — Disponibilidad:** la configuración facilita cambiar la ubicación de despliegue, pero no garantiza el 95 % de disponibilidad.
