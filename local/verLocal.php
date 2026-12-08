@@ -99,10 +99,10 @@ require_once __DIR__ . '/../includes/header.php';
           <button
             type="submit"
             class="<?= $esFavorito ? 'btn-primary' : 'btn-outline' ?>"
+            aria-pressed="<?= $esFavorito ? 'true' : 'false' ?>"
+            title="<?= $esFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos' ?>"
           >
-            <?= $esFavorito
-                ? '❤ Eliminar de favoritos'
-                : '♡ Agregar a favoritos' ?>
+            <?= $esFavorito ? '❤ Guardado' : '♡ Guardar' ?>
           </button>
         </form>
       <?php endif; ?>
@@ -113,7 +113,7 @@ require_once __DIR__ . '/../includes/header.php';
         class="btn-primary"
         style="background:#25D366;border-color:#25D366;"
       >
-        💬 WhatsApp
+        💬 Escríbele por WhatsApp
       </a>
 
     </div>
@@ -126,8 +126,9 @@ require_once __DIR__ . '/../includes/header.php';
   <?php if (empty($productos)): ?>
 
     <p class="text-gris">
-      Este local aún no tiene productos disponibles.
+      Este local aún no tiene productos disponibles. Vuelve pronto o mira otros locales.
     </p>
+    <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-outline btn-sm">Ver otros locales</a>
 
   <?php else: ?>
 
@@ -181,7 +182,6 @@ require_once __DIR__ . '/../includes/header.php';
             </p>
 
           <?php endif; ?>
-          
         </a>
 
       <?php endforeach; ?>

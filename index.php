@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/aut_verifica.php';
 $paginaActiva = 'inicio';
 $tituloPagina = 'Inicio';
 
-// Locales recomendados (activos)
+// Locales destacados (activos)
 $locales = [];
 try {
     $st = getDB()->query(
@@ -26,61 +26,97 @@ try {
     $locales = $st->fetchAll();
 } catch(Exception $e) { /* sin locales */ }
 
+// Cifras reales del inicio (#57): solo locales activos y productos disponibles.
+// Las cifras en cero no se muestran (un sitio vacío no debe verse vacío).
+$totLocales = $totProductos = $totCategorias = 0;
+try {
+    $db = getDB();
+    $totLocales    = (int)$db->query("SELECT COUNT(*) FROM local WHERE estado = 'activo'")->fetchColumn();
+    $totProductos  = (int)$db->query(
+        "SELECT COUNT(*) FROM producto p
+         JOIN local l ON l.idLocal = p.idLocal
+         WHERE p.estado = 'disponible' AND l.estado = 'activo'"
+    )->fetchColumn();
+    $totCategorias = (int)$db->query("SELECT COUNT(*) FROM categoria")->fetchColumn();
+} catch (Exception $e) { /* sin cifras */ }
+
+$cifras = [];
+if ($totLocales > 0) {
+    $cifras[] = $totLocales . ($totLocales === 1 ? ' local' : ' locales');
+    if ($totProductos > 0)   $cifras[] = $totProductos . ($totProductos === 1 ? ' producto' : ' productos');
+    if ($totCategorias > 0)  $cifras[] = $totCategorias . ($totCategorias === 1 ? ' categoría' : ' categorías');
+}
+
 require_once __DIR__ . '/includes/header.php';
 ?>
+<?php // Estilos propios del inicio. Va aquí y no en header.php/style.css (archivos de Divis, ver docs/sprint-3-ramas.md). ?>
+<link rel="stylesheet" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/css/inicio.css">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero hero-inicio">
   <div class="hero-inner">
-    <p class="hero-sub">Moda local — Galería de Zarzal</p>
-    <h1>Encuentra tu ropa favorita,<br><span>todo en un lugar</span></h1>
-    <p>La vitrina digital que conecta compradores con los emprendedores
-       textiles de la Galería de Zarzal.</p>
-    <div class="hero-btns">
-      <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-primary">buscar locales</a>
+    <h1>La Galería de Zarzal, <span>ahora en tu celular</span></h1>
+    <p class="hero-texto">Mira catálogos, compara precios y habla directo con el vendedor por WhatsApp.
+       Sin filas y sin intermediarios.</p>
 
-      <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarProducto.php" class="btn-outline">Buscar productos</a>
+    <form class="buscador-inicio" action="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarProducto.php"
+          method="get" role="search">
+      <label for="q-inicio" class="solo-lectores">¿Qué estás buscando hoy?</label>
+      <input type="search" id="q-inicio" name="q" maxlength="100"
+             placeholder="¿Qué estás buscando hoy? Jeans, tenis, vestidos…">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="hero-btns">
+      <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-primary">Explorar locales</a>
       <?php if (sesionActiva()): ?>
-        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/crearLocal.php" class="btn-outline">tengo un local</a>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/crearLocal.php" class="enlace-local">¿Tienes un local? Publícalo gratis</a>
       <?php else: ?>
-        <a href="<?= htmlspecialchars(BASE_PATH) ?>/usuario/ingresarCuenta.php" class="btn-outline">tengo un local</a>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/usuario/ingresarCuenta.php" class="enlace-local">¿Tienes un local? Publícalo gratis</a>
       <?php endif; ?>
     </div>
+
+    <?php if (!empty($cifras)): ?>
+    <p class="cifras"><?= htmlspecialchars(implode(' · ', $cifras)) ?></p>
+    <?php endif; ?>
   </div>
 </section>
 
-
-<!-- SECCIÓN ¿QUÉ ES? -->
-<section class="seccion" style="background:var(--blanco);">
-  <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:1rem;">¿Qué es <?= htmlspecialchars(nombreSitio()) ?>?</h2>
-  <p style="max-width:720px;color:#555;line-height:1.7;margin-bottom:1.5rem;">
-    <?= htmlspecialchars(nombreSitio()) ?> es un marketplace especializado en moda local. Explora el catálogo de todos los
-    locales de la Galería desde tu celular, compara estilos, tallas y precios sin salir de casa.
-  </p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;">
-    <?php foreach ([
-      ['Para compradores',   'Encuentra ropa de mujer, hombre y niños en segundos.'],
-      ['Para vendedores',    'Publica tu catálogo y llega a más clientes todos los días.'],
-      ['Local',              'Solo locales de la Galería de Zarzal, Valle del Cauca.'],
-      ['Contacto directo',   'Habla con el vendedor sin intermediarios.'],
-    ] as [$tit, $desc]): ?>
-    <div style="background:var(--crema);border-radius:var(--radio);padding:1rem;">
-      <strong><?= $tit ?></strong>
-      <p style="font-size:.85rem;color:#666;margin-top:.35rem;"><?= $desc ?></p>
-    </div>
-    <?php endforeach; ?>
-  </div>
+<!-- CÓMO FUNCIONA -->
+<section class="seccion como-funciona">
+  <h2 class="seccion-titulo">Cómo <span>funciona</span></h2>
+  <ol class="pasos">
+    <li class="paso">
+      <span class="paso-num" aria-hidden="true">1</span>
+      <strong>Busca</strong>
+      <p>Escribe lo que quieres o explora los locales de la Galería.</p>
+    </li>
+    <li class="paso">
+      <span class="paso-num" aria-hidden="true">2</span>
+      <strong>Elige</strong>
+      <p>Compara productos y precios sin salir de casa.</p>
+    </li>
+    <li class="paso">
+      <span class="paso-num" aria-hidden="true">3</span>
+      <strong>Escríbele al vendedor</strong>
+      <p>Habla directo por WhatsApp y cierra el trato con él.</p>
+    </li>
+  </ol>
 </section>
 
-<!-- LOCALES RECOMENDADOS -->
+<!-- LOCALES DESTACADOS -->
 <section class="seccion">
   <div class="flex-between mb-2">
-    <h2 class="seccion-titulo">Locales <span>recomendados</span></h2>
+    <h2 class="seccion-titulo">Locales <span>destacados</span></h2>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-outline btn-sm">Ver más locales</a>
   </div>
 
   <?php if (empty($locales)): ?>
-  <p class="text-gris">Aún no hay locales registrados. ¡Sé el primero en publicar!</p>
+  <div class="alerta alerta-info">
+    <p>Todavía no hay locales publicados. ¡Sé el primero!</p>
+    <a href="<?= htmlspecialchars(BASE_PATH) ?>/<?= sesionActiva() ? 'local/crearLocal.php' : 'usuario/ingresarCuenta.php' ?>"
+       class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Publica tu local gratis</a>
+  </div>
   <?php else: ?>
   <div class="cards-grid">
     <?php foreach ($locales as $loc): ?>

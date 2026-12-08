@@ -114,7 +114,11 @@ require_once __DIR__ . '/../includes/header.php';
 
     <!-- Hero auth -->
     <div style="background:var(--oscuro);color:var(--blanco);border-radius:var(--radio) var(--radio) 0 0;padding:1.75rem 2rem;text-align:center;">
-      <h1 style="font-size:1.5rem;">Bienvenido a <span style="color:var(--rojo);"><?= htmlspecialchars(nombreSitio()) ?></span></h1>
+      <?php if ($tab === 'login'): ?>
+        <h1 style="font-size:1.5rem;">Bienvenido <span style="color:var(--rojo);">de vuelta</span></h1>
+      <?php else: ?>
+        <h1 style="font-size:1.5rem;">Únete gratis y <span style="color:var(--rojo);">guarda tus favoritos</span></h1>
+      <?php endif; ?>
       <p style="color:#aaa;font-size:.88rem;margin-top:.3rem;">La vitrina digital de la moda local de Zarzal</p>
     </div>
 
