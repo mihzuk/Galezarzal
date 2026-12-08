@@ -163,3 +163,49 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - Docker y XAMPP utilizan bases de datos independientes.
 - No se debe subir el archivo `.env` al repositorio.
 - No se debe ejecutar `docker compose down -v` si se desea conservar la información de la base de datos.
+
+## Mantenimiento automático y versiones
+
+Diseño del mantenimiento automático correspondiente al
+Issue #73, relacionado con RNF-03 y RNF-07.
+
+```mermaid
+flowchart TD
+    DEP["Dependencias del proyecto"]
+    BOT["Dependabot: revisión semanal"]
+    PR["Pull Request de actualización"]
+    CI["GitHub Actions: pruebas"]
+    OK{"Pruebas exitosas"}
+    REV["Revisión de Code Owner"]
+    MAIN["Rama main"]
+    BADGE["Insignias del README"]
+    REL["Release v2.0"]
+    NOTAS["Notas automáticas de release"]
+    FIX["Corregir o revisar actualización"]
+
+    DEP --> BOT
+    BOT --> PR
+    PR --> CI
+    CI --> OK
+    OK -->|No| FIX
+    FIX --> PR
+    OK -->|Sí| REV
+    REV -->|Aprobado| MAIN
+    CI --> BADGE
+    MAIN -->|Cierre del Sprint 3| REL
+    REL --> NOTAS
+    REL --> BADGE
+```
+
+Dependabot revisa las imágenes Docker, Docker Compose,
+las acciones de GitHub y las dependencias de Composer.
+
+Las actualizaciones siguen el mismo proceso de pruebas
+y revisión que los demás Pull Requests.
+
+La publicación de la release es manual al cierre del sprint,
+con notas generadas automáticamente por GitHub.
+
+La activación completa depende de la integración de los
+Issues #28 y #29. Este diseño no constituye evidencia
+de que los servicios ya estén funcionando.
