@@ -49,12 +49,13 @@ if ($_logueado) {
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
          class="<?= $_paginaActiva === 'locales' ? 'activo' : '' ?>">Locales</a>
     <?php endif; ?>
-
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/ayudas/consultarFAQ.php"
-       class="<?= $_paginaActiva === 'contactos' ? 'activo' : '' ?>">Contactos</a>
+       class="<?= $_paginaActiva === 'contactos' ? 'activo' : '' ?>">Ayuda</a>
 
+    <?php if ($_logueado): ?>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/configuracion/configuracion.php"
        class="<?= $_paginaActiva === 'configuracion' ? 'activo' : '' ?>">Configuración</a>
+    <?php endif; ?>
   </nav>
 
   <div class="nav-acciones">

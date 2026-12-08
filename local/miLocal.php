@@ -82,9 +82,9 @@ require_once __DIR__ . '/../includes/header.php';
 
   <?php if (empty($productos)): ?>
     <p class="text-gris">
-      Aún no tienes productos.
-      <a href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/agregarProducto.php" style="color:var(--rojo);">Agrega el primero</a>
+      Aún no tienes productos en tu catálogo. Agrega el primero para que los compradores te encuentren.
     </p>
+    <a href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/agregarProducto.php" class="btn-primary btn-sm">Agrega tu primer producto</a>
   <?php else: ?>
     <div class="tabla-wrap">
       <table>

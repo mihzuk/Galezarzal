@@ -24,3 +24,7 @@ Desktop.ini
 # Cache de PHPUnit
 /.phpunit.cache/
 /.phpunit.result.cache
+
+# Copias de seguridad (datos personales, nunca en Git)
+*.sql.gz
+/respaldos/
