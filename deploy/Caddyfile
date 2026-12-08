@@ -1,0 +1,12 @@
+# ============================================================
+#  GALEZARZAL — Caddy para la demostración publicada (Issue #24)
+#
+#  Caddy pide y renueva solo el certificado HTTPS (Let's Encrypt) para el
+#  dominio de la variable DOMINIO, y redirige http:// a https:// por defecto.
+#  Pasa el resto de la petición a la aplicación e informa X-Forwarded-Proto,
+#  que includes/sesion.php usa para marcar la cookie de sesión como Secure.
+# ============================================================
+{$DOMINIO} {
+	encode zstd gzip
+	reverse_proxy web:80
+}

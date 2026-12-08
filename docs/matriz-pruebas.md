@@ -70,6 +70,12 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
 | G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
 | G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
+| G-065 | demostracion-publicada.feature | Abrir la demostración desde internet | Solo manual | Sin cobertura directa identificada |
+| G-066 | demostracion-publicada.feature | Entrar por HTTP | Automatizable | Sin cobertura directa identificada |
+| G-067 | demostracion-publicada.feature | La demostración no usa datos reales | Automatizable | Sin cobertura directa identificada |
+| G-068 | demostracion-publicada.feature | Los datos sobreviven a una nueva publicación | Automatizable | Sin cobertura directa identificada |
+| G-069 | demostracion-publicada.feature | Chequeo de salud | Automatizable | Sin cobertura directa identificada |
+| G-070 | demostracion-publicada.feature | La base de datos no responde | Automatizable | Sin cobertura directa identificada |
 
 Total de escenarios: 64
 
