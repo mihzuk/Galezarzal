@@ -164,6 +164,50 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - No se debe subir el archivo `.env` al repositorio.
 - No se debe ejecutar `docker compose down -v` si se desea conservar la información de la base de datos.
 
+## Arquitectura de pruebas e integración continua — Issues #28 y #30
+
+```mermaid
+flowchart TB
+    F[Escenarios Gherkin en features/]
+    G[Guía de pruebas]
+    M[Matriz de trazabilidad]
+    D[Entorno Docker Compose]
+
+    F --> G
+    F --> M
+    G --> PM[Pruebas manuales]
+    M --> PA[Pruebas automáticas]
+
+    PM --> NAV[Navegadores y dispositivos]
+    NAV --> D
+
+    PA --> CI[GitHub Actions]
+    CI --> D
+    CI --> PHP[Verificación de sintaxis PHP]
+    CI --> UNIT[PHPUnit]
+    CI --> HUMO[Pruebas de humo]
+
+    PM --> PR[Evidencias en Pull Request]
+    PHP --> PR
+    UNIT --> PR
+    HUMO --> PR
+
+    PR --> REV[Revisión del Code Owner]
+    REV --> MAIN[Integración en main]
+```
+
+Las pruebas manuales se realizan siguiendo la
+[guía de pruebas](../pruebas.md).
+
+La [matriz de trazabilidad](../matriz-pruebas.md)
+identifica los escenarios y su cobertura automática.
+
+La integración continua corresponde al Issue #28
+(PR #91), integrado en main.
+
+La CI complementa las pruebas manuales y no
+reemplaza los criterios de aceptación del DoD.
+
 ## Mantenimiento automático y versiones
 
 Diseño del mantenimiento automático correspondiente al
@@ -206,6 +250,6 @@ y revisión que los demás Pull Requests.
 La publicación de la release es manual al cierre del sprint,
 con notas generadas automáticamente por GitHub.
 
-La activación completa depende de la integración de los
-Issues #28 y #29. Este diseño no constituye evidencia
+El Issue #28 ya está integrado en main. La integración
+del despliegue depende del Issue #29. Este diseño no constituye evidencia
 de que los servicios ya estén funcionando.
