@@ -318,6 +318,7 @@ Trabajamos con Scrum y un tablero Kanban en GitHub Projects. Cómo lo hacemos, c
 
 - [Cómo trabajamos con Scrum](docs/scrum.md): roles y cambios en el equipo, Product Goal, duración del sprint, ceremonias, tablero, Git y cambios de diseño.
 - [Definition of Done](docs/DoD.md) y [Definition of Ready](docs/DoR.md).
+- [Guía de pruebas Gherkin](docs/pruebas.md) y [matriz de trazabilidad](docs/matriz-pruebas.md): pruebas manuales, cobertura automática, navegadores y evidencias en los Pull Requests.
 - [Requerimientos funcionales](docs/requerimientos/funcionales.md) y [no funcionales](docs/requerimientos/no-funcionales.md).
 - Diagramas en código (Mermaid): [entidad-relación](docs/diagramas/er.md), [clases](docs/diagramas/clases.md), [casos de uso](docs/diagramas/casos-de-uso.md), [secuencia](docs/diagramas/secuencia.md) y [arquitectura](docs/diagramas/arquitectura.md).
 - [Colaboración entre grupos](docs/colaboracion-entre-grupos.md) y [backlog inicial](docs/backlog-inicial.md).
@@ -375,3 +376,11 @@ No deben instalarse en producción.
 Las fotografías proceden de Pexels y conservan su licencia
 original. Consulta sus fuentes en
 [Fotografías de demostración](assets/img/demo/README.md).
+
+## Pruebas automatizadas e integracion continua
+
+El proyecto cuenta con pruebas unitarias mediante PHPUnit,
+pruebas de humo y un workflow de GitHub Actions.
+
+Consulta la [guia de pruebas e integracion continua](docs/pruebas-ci.md)
+para conocer los comandos, las verificaciones y el funcionamiento del CI.

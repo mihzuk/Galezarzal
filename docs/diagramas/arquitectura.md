@@ -73,6 +73,18 @@ Esto permite instalar Galezarzal en carpetas con distintos nombres sin modificar
 | Otra carpeta | `http://localhost/mitienda` | `/mitienda` |
 | Dominio propio | `https://ejemplo.com` | Cadena vacía |
 
+## Errores y registros
+
+Cuando una página falla, `includes/errores.php` esconde el detalle técnico: la persona ve un mensaje genérico con código 500 y el detalle queda en el registro, que se guarda fuera de la carpeta pública. Más en `docs/registros-y-errores.md`.
+
+```mermaid
+flowchart LR
+    PET["Petición"] --> PAG["Página PHP"]
+    PAG -->|"error o excepción sin atrapar"| MAN["includes/errores.php"]
+    MAN -->|"detalle técnico"| LOG[("Registro de errores<br/>fuera de la carpeta pública")]
+    MAN -->|"500 y mensaje genérico"| USU["Persona usuaria"]
+```
+
 ## Requerimientos relacionados
 
 - **RNF-02 — Disponibilidad:** la configuración facilita cambiar la ubicación de despliegue, pero no garantiza el 95 % de disponibilidad.
@@ -166,3 +178,47 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - Los locales sin número no muestran enlaces inválidos de WhatsApp.
 
 No se modificó el esquema de la base de datos.
+
+## Arquitectura de pruebas e integración continua — Issues #28 y #30
+
+```mermaid
+flowchart TB
+    F[Escenarios Gherkin en features/]
+    G[Guía de pruebas]
+    M[Matriz de trazabilidad]
+    D[Entorno Docker Compose]
+
+    F --> G
+    F --> M
+    G --> PM[Pruebas manuales]
+    M --> PA[Pruebas automáticas]
+
+    PM --> NAV[Navegadores y dispositivos]
+    NAV --> D
+
+    PA --> CI[GitHub Actions]
+    CI --> D
+    CI --> PHP[Verificación de sintaxis PHP]
+    CI --> UNIT[PHPUnit]
+    CI --> HUMO[Pruebas de humo]
+
+    PM --> PR[Evidencias en Pull Request]
+    PHP --> PR
+    UNIT --> PR
+    HUMO --> PR
+
+    PR --> REV[Revisión del Code Owner]
+    REV --> MAIN[Integración en main]
+```
+
+Las pruebas manuales se realizan siguiendo la
+[guía de pruebas](../pruebas.md).
+
+La [matriz de trazabilidad](../matriz-pruebas.md)
+identifica los escenarios y su cobertura automática.
+
+La integración continua corresponde al Issue #28
+(PR #91), integrado en main.
+
+La CI complementa las pruebas manuales y no
+reemplaza los criterios de aceptación del DoD.

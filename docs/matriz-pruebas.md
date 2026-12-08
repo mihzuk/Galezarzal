@@ -1,0 +1,108 @@
+# Matriz de pruebas Gherkin
+
+Historias relacionadas: #30, #28 y #37.
+
+Todos los escenarios afectados deben comprobarse y documentarse en el PR.
+
+| ID | Archivo Gherkin | Escenario | Clasificación | Cobertura automática |
+|---|---|---|---|---|
+| G-001 | autenticacion.feature | Registro exitoso | Automatizable | Parcial: PHPUnit testValidarDatosRegistro |
+| G-002 | autenticacion.feature | Registro con correo ya usado | Automatizable | Sin cobertura directa identificada |
+| G-003 | autenticacion.feature | Inicio de sesión exitoso | Automatizable | Sin cobertura directa identificada |
+| G-004 | autenticacion.feature | Inicio de sesión con contraseña incorrecta | Automatizable | Sin cobertura directa identificada |
+| G-005 | autenticacion.feature | Recuperar la contraseña con un correo registrado | Automatizable | Sin cobertura directa identificada |
+| G-006 | autenticacion.feature | El servidor no puede enviar el correo | Automatizable | Sin cobertura directa identificada |
+| G-007 | base-datos-produccion.feature | Instalar una base limpia | Automatizable | Sin cobertura directa identificada |
+| G-008 | base-datos-produccion.feature | Crear el primer administrador | Automatizable | Sin cobertura directa identificada |
+| G-009 | base-datos-produccion.feature | La aplicación no necesita root | Automatizable | Sin cobertura directa identificada |
+| G-010 | busqueda-productos.feature | Buscar un producto disponible | Automatizable | Sin cobertura directa identificada |
+| G-011 | busqueda-productos.feature | Un producto agotado no aparece | Automatizable | Sin cobertura directa identificada |
+| G-012 | busqueda-productos.feature | Búsqueda sin resultados | Automatizable | Sin cobertura directa identificada |
+| G-013 | compatibilidad-linux.feature | Entrar a un local en un servidor Linux | Automatizable | Parcial: humo verLocal.php |
+| G-014 | compatibilidad-linux.feature | Consultas a la base sin lower_case_table_names | Automatizable | Sin cobertura directa identificada |
+| G-015 | configuracion-plataforma.feature | Guardar la configuración | Automatizable | Sin cobertura directa identificada |
+| G-016 | configuracion-plataforma.feature | Registro abierto desactivado | Automatizable | Sin cobertura directa identificada |
+| G-017 | configuracion-plataforma.feature | Modo mantenimiento activado | Automatizable | Sin cobertura directa identificada |
+| G-018 | configuracion-plataforma.feature | El administrador entra durante el mantenimiento | Automatizable | Sin cobertura directa identificada |
+| G-019 | configuracion-plataforma.feature | Aprobación manual desactivada | Automatizable | Sin cobertura directa identificada |
+| G-020 | configuracion-plataforma.feature | Aprobación manual activada | Automatizable | Sin cobertura directa identificada |
+| G-021 | configuracion-plataforma.feature | Cambiar el nombre del sitio | Automatizable | Sin cobertura directa identificada |
+| G-022 | correo-contacto.feature | Un usuario envía un mensaje de contacto | Automatizable | Sin cobertura directa identificada |
+| G-023 | correo-contacto.feature | El servidor no puede enviar el correo | Automatizable | Sin cobertura directa identificada |
+| G-024 | credenciales-bd.feature | Usar otras credenciales en el servidor | Automatizable | Sin cobertura directa identificada |
+| G-025 | credenciales-bd.feature | Las credenciales son incorrectas | Automatizable | Sin cobertura directa identificada |
+| G-026 | entorno-docker.feature | Inicialización automática del entorno Docker | Automatizable | Parcial: arranque Docker y pruebas de humo |
+| G-027 | entorno-docker.feature | Persistencia de las cuentas de usuario | Automatizable | Sin cobertura directa identificada |
+| G-028 | entorno-docker.feature | Protección de las credenciales de la base de datos | Automatizable | Sin cobertura directa identificada |
+| G-029 | entorno-docker.feature | Compatibilidad con la instalación tradicional de XAMPP | Automatizable | Sin cobertura directa identificada |
+| G-030 | favoritos-productos.feature | Marcar un producto como favorito | Automatizable | Sin cobertura directa identificada |
+| G-031 | favoritos-productos.feature | Visitante sin sesión | Automatizable | Sin cobertura directa identificada |
+| G-032 | notificaciones.feature | Producto nuevo en un local favorito | Automatizable | Sin cobertura directa identificada |
+| G-033 | notificaciones.feature | Local que no es favorito | Automatizable | Sin cobertura directa identificada |
+| G-034 | precio-producto.feature | Guardar un precio cerrado | Automatizable | Parcial: PHPUnit testValidarPrecio y testParsearPrecio |
+| G-035 | precio-producto.feature | Precio no válido | Automatizable | Parcial: PHPUnit testValidarPrecio y testValidarDatosProducto |
+| G-036 | preferencias-usuario.feature | Guardar preferencias de notificaciones | Automatizable | Sin cobertura directa identificada |
+| G-037 | preferencias-usuario.feature | Guardar preferencias de privacidad | Automatizable | Sin cobertura directa identificada |
+| G-038 | preferencias-usuario.feature | Conservar preferencias después de cerrar sesión | Automatizable | Sin cobertura directa identificada |
+| G-039 | preferencias-usuario.feature | Acceder a preferencias sin iniciar sesión | Automatizable | Sin cobertura directa identificada |
+| G-040 | rutas-configurables.feature | Instalada en una carpeta con otro nombre | Automatizable | Sin cobertura directa identificada |
+| G-041 | rutas-configurables.feature | La dirección base se cambia en un solo lugar | Automatizable | Sin cobertura directa identificada |
+| G-042 | sesiones-seguras.feature | Iniciar sesión renueva el identificador de sesión | Automatizable | Sin cobertura directa identificada |
+| G-043 | sesiones-seguras.feature | Cookie de sesión por HTTPS | Automatizable | Sin cobertura directa identificada |
+| G-044 | sesiones-seguras.feature | Trabajo en local sin HTTPS | Automatizable | Sin cobertura directa identificada |
+| G-045 | copias-de-seguridad.feature | Hacer una copia de seguridad | Automatizable | Sin cobertura directa identificada |
+| G-046 | copias-de-seguridad.feature | Se conservan solo las últimas 4 copias | Automatizable | Sin cobertura directa identificada |
+| G-047 | copias-de-seguridad.feature | La copia no se guarda dentro del repositorio | Automatizable | Sin cobertura directa identificada |
+| G-048 | copias-de-seguridad.feature | Probar la restauración en una base vacía | Automatizable | Sin cobertura directa identificada |
+| G-049 | copias-de-seguridad.feature | Una copia dañada no se acepta | Automatizable | Sin cobertura directa identificada |
+| G-050 | copias-de-seguridad.feature | No se pisa una base con datos sin confirmación | Automatizable | Sin cobertura directa identificada |
+| G-051 | inicio.feature | Buscar desde el inicio | Automatizable | Sin cobertura directa identificada |
+| G-052 | inicio.feature | Cifras reales | Automatizable | Sin cobertura directa identificada |
+| G-053 | inicio.feature | Sitio sin locales todavía | Automatizable | Sin cobertura directa identificada |
+| G-054 | textos-del-sitio.feature | Botones consistentes | Automatizable | Sin cobertura directa identificada |
+| G-055 | textos-del-sitio.feature | Búsqueda sin resultados | Automatizable | Sin cobertura directa identificada |
+| G-056 | textos-del-sitio.feature | Guardar un local o un producto | Automatizable | Sin cobertura directa identificada |
+| G-057 | textos-del-sitio.feature | Contactar al vendedor | Automatizable | Sin cobertura directa identificada |
+| G-058 | textos-del-sitio.feature | Lista de favoritos vacía | Automatizable | Sin cobertura directa identificada |
+| G-059 | textos-del-sitio.feature | Título de la pantalla de entrada | Automatizable | Sin cobertura directa identificada |
+| G-060 | errores-y-registros.feature | Error inesperado | Automatizable | Sin cobertura directa identificada |
+| G-061 | errores-y-registros.feature | Registro inaccesible desde la web | Automatizable | Sin cobertura directa identificada |
+| G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
+| G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
+| G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
+| G-065 | datos-demo.feature | Instalación limpia con datos de demostración | Automatizable | Sin cobertura directa identificada |
+| G-066 | datos-demo.feature | Comprador sin favoritos | Automatizable | Sin cobertura directa identificada |
+| G-067 | datos-demo.feature | Usuario sin notificaciones | Automatizable | Sin cobertura directa identificada |
+| G-068 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
+
+Total de escenarios: 68
+
+- Cobertura automatica parcial: 5.
+- Sin cobertura directa identificada: 63.
+
+## Interpretación de la cobertura
+
+- Automatizable: tiene resultados objetivos que pueden comprobarse mediante código.
+- Parcial: existe una prueba automática relacionada, pero no comprueba todo el escenario.
+- Sin cobertura directa identificada: requiere comprobación manual hasta implementar una prueba específica.
+
+La clasificación no significa que los escenarios hayan sido ejecutados o aprobados.
+
+Las referencias a las pruebas automáticas corresponden a la implementación del issue #28, PR #91, integrado en main.
+
+## Comprobaciones exclusivamente manuales
+
+| Comprobación | Método |
+|---|---|
+| Legibilidad de textos | Inspección visual |
+| Comprensión de mensajes | Evaluación del usuario |
+| Facilidad de navegación | Recorrido manual |
+| Apariencia responsive | Navegadores y dispositivos |
+| Experiencia de uso | Interacción manual |
+
+Estas comprobaciones complementan los escenarios funcionales y deben registrarse en el Pull Request según docs/pruebas.md.
+
+## Mantenimiento
+
+Actualizar esta matriz cuando se agreguen escenarios o pruebas automáticas.
+No declarar cobertura completa sin verificar todos los criterios de aceptación.

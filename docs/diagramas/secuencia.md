@@ -45,3 +45,39 @@ sequenceDiagram
         end
     end
 ```
+
+## Comprobación de escenarios Gherkin — Issue #30
+
+```mermaid
+sequenceDiagram
+    actor D as Desarrollador
+    participant G as Guía de pruebas
+    participant E as Entorno local
+    participant PR as Pull Request
+    participant CI as GitHub Actions
+    actor R as Revisor
+
+    D->>G: Consultar escenario Gherkin
+    G-->>D: Procedimiento y datos requeridos
+    D->>E: Preparar cuenta y ejecutar escenario
+    E-->>D: Resultado obtenido
+
+    alt Escenario comprobable
+        D->>PR: Registrar cuenta, resultado y evidencia
+        PR->>CI: Ejecutar pruebas automáticas disponibles
+        CI-->>PR: Resultado de las verificaciones
+        R->>PR: Revisar criterios y evidencias
+        alt Pruebas y revisión aprobadas
+            R->>PR: Aprobar integración
+        else Existen fallos
+            R-->>D: Solicitar correcciones
+        end
+    else Escenario no comprobable
+        D->>PR: Registrar bloqueo y datos faltantes
+        D->>G: Llevar escenario a refinamiento
+        Note over D,G: Acordar corrección con el equipo
+    end
+```
+
+Consultar la [guía de pruebas](../pruebas.md)
+para conocer el procedimiento completo.
