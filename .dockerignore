@@ -8,3 +8,16 @@ logs/
 .vscode/
 .idea/
 .venv/
+
+# Dependencias y cache de pruebas
+vendor/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Copias de seguridad y archivos temporales
+respaldos/
+**/*.sql.gz
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.zip

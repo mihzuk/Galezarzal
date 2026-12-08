@@ -21,19 +21,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    concurrency:
+      group: galezarzal-produccion
+      cancel-in-progress: false
+      queue: max
+
     steps:
+      - name: Verificar version vigente
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          ACTUAL=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+
+          if [ "$VERSION" != "$ACTUAL" ]; then
+            echo "vigente=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version antigua. No se publica."
+          else
+            echo "vigente=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Descargar version validada
+        if: steps.version.outputs.vigente == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
 
       - name: Construir imagen Docker
+        if: steps.version.outputs.vigente == 'true'
         env:
           VERSION: ${{ github.event.workflow_run.head_sha }}
         run: docker build -t "galezarzal:$VERSION" .
 
       - name: Despliegue pendiente de hosting
+        if: steps.version.outputs.vigente == 'true'
         run: |
           echo "::error::Pendiente de configurar el hosting del issue #24"
           exit 1

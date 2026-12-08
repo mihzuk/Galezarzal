@@ -67,3 +67,15 @@ La publicacion real esta bloqueada hasta confirmar
 el hosting y configurar las credenciales necesarias.
 
 No fusionar este borrador hasta completar la integracion.
+
+## Control de concurrencia y versiones
+
+- Los despliegues se ejecutan uno a la vez.
+- Las ejecuciones en curso no se cancelan.
+- Se consulta el SHA vigente de main mediante la API de GitHub.
+- Las versiones antiguas se omiten.
+- Antes de publicar se debera comprobar nuevamente el SHA.
+- Los respaldos quedan excluidos del contexto de Docker.
+
+La CI del Issue #28 ya se encuentra integrada en main.
+La publicacion real sigue pendiente del hosting del Issue #24.
