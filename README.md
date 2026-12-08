@@ -70,7 +70,7 @@ Si prefieres bajar el ZIP desde GitHub, descomprímelo y elige el nombre de carp
 |---|---|---|
 | `01_esquema.sql` | Crea la base `galezarzal` y las 17 tablas, sin datos | Siempre |
 | `02_datos_referencia.sql` | Carga los roles, categorías, departamentos, ciudades, tipos de documento y la configuración inicial | Siempre |
-| `03_datos_demo.sql` | Agrega un local y dos productos de ejemplo para que el sitio no se vea vacío | Solo en tu equipo, nunca en producción |
+| `03_datos_demo.sql` | Agrega 6 locales y 20 productos de ejemplo para que el sitio no se vea vacío | Solo en tu equipo, nunca en producción |
 | `04_usuario_aplicacion.sql` | Crea un usuario de MySQL que solo puede leer y escribir datos (ver "Poner el sitio en un servidor") | Solo en un servidor publicado |
 
 En XAMPP, entra a phpMyAdmin (http://localhost/phpmyadmin), abre la pestaña Importar (sin seleccionar ninguna base) y sube, uno por uno y en ese orden, `01_esquema.sql`, `02_datos_referencia.sql` y, si quieres datos de ejemplo, `03_datos_demo.sql`. El primero ya crea la base, así que no tienes que hacerlo a mano. También puedes hacerlo por consola desde la carpeta del proyecto:
@@ -235,7 +235,7 @@ Los Issues #17, #18 y #19 ya se integraron desde main. El entorno actualizado fu
 
 ## Primeros pasos en la aplicación
 
-Los datos de `03_datos_demo.sql` son inventados. El usuario de ejemplo (`demo@example.com`) no tiene una contraseña válida, así que no sirve para iniciar sesión. Lo primero es crear tu propia cuenta.
+Los datos de `03_datos_demo.sql` son inventados. Los usuarios de ejemplo (`demo_*@example.com`) no tienen contraseñas válidas, así que no sirven para iniciar sesión. Lo primero es crear tu propia cuenta.
 
 Para eso entra a http://localhost/galezarzal/usuario/ingresarCuenta.php, abre la pestaña Crear cuenta y llena el formulario (la contraseña debe tener mínimo seis caracteres). La cuenta nace con rol de comprador.
 
@@ -275,7 +275,7 @@ Algunas cosas que conviene saber: si ya existe un administrador, el script se ni
 
 Para un servidor publicado, la base se instala distinto a como se hace en tu equipo:
 
-1. Ejecuta solo `01_esquema.sql` y `02_datos_referencia.sql`. **No ejecutes `03_datos_demo.sql`**: dejaría un usuario y un local de prueba en el sitio real. Si tu hosting ya te da una base con otro nombre y no te deja crear bases, borra del inicio de `01_esquema.sql` y `02_datos_referencia.sql` las líneas `CREATE DATABASE` y `USE`, y ejecútalos con esa base seleccionada.
+1. Ejecuta solo `01_esquema.sql` y `02_datos_referencia.sql`. **No ejecutes `03_datos_demo.sql`**: dejaría usuarios, locales y productos de prueba en el sitio real. Si tu hosting ya te da una base con otro nombre y no te deja crear bases, borra del inicio de `01_esquema.sql` y `02_datos_referencia.sql` las líneas `CREATE DATABASE` y `USE`, y ejecútalos con esa base seleccionada.
 2. Abre `04_usuario_aplicacion.sql`, cambia `CAMBIAR_ESTA_CLAVE` por una contraseña larga y propia (sin subirla a Git) y ejecútalo con el usuario administrador de MySQL. Crea el usuario `galezarzal_app`, que solo puede hacer SELECT, INSERT, UPDATE y DELETE sobre la base `galezarzal`: no puede crear ni borrar tablas ni tocar otras bases.
 3. Dile a la aplicación que use ese usuario, con variables de entorno del servidor o con un `includes/config.local.php` que solo tenga estas líneas (hay un ejemplo comentado en `includes/config.local.example.php`):
 

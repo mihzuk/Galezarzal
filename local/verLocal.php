@@ -109,17 +109,17 @@ require_once __DIR__ . '/../includes/header.php';
       <?php endif; ?>
 
       <?php if (!empty($local['urlWhatsapp'])): ?>
-<a
-        href="https://wa.me/<?= htmlspecialchars($local['urlWhatsapp']) ?>"
-        target="_blank"
-        class="btn-primary"
-        style="background:#25D366;border-color:#25D366;"
-      >
-        💬 Escríbele por WhatsApp
-      </a>
-<?php else: ?>
-<span class="text-gris">Contacto no disponible</span>
-<?php endif; ?>
+        <a
+          href="https://wa.me/<?= htmlspecialchars($local['urlWhatsapp']) ?>"
+          target="_blank"
+          class="btn-primary"
+          style="background:#25D366;border-color:#25D366;"
+        >
+          💬 Escríbele por WhatsApp
+        </a>
+      <?php else: ?>
+        <span class="text-gris">Contacto no disponible</span>
+      <?php endif; ?>
 
     </div>
   </div>

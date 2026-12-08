@@ -124,14 +124,14 @@ require_once __DIR__ . '/../includes/header.php';
 
       <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
         <?php if ($producto['estado'] !== 'agotado'): ?>
-        <?php if (!empty($producto['urlWhatsapp'])): ?>
-<a href="https://wa.me/<?= htmlspecialchars($producto['urlWhatsapp']) ?>?text=<?= $msgWA ?>"
-           target="_blank" class="btn-primary" style="background:#25D366;border-color:#25D366;">
-          💬 Escríbele por WhatsApp
-        </a>
-<?php else: ?>
-<span class="text-gris">Contacto no disponible</span>
-<?php endif; ?>
+          <?php if (!empty($producto['urlWhatsapp'])): ?>
+            <a href="https://wa.me/<?= htmlspecialchars($producto['urlWhatsapp']) ?>?text=<?= $msgWA ?>"
+              target="_blank" class="btn-primary" style="background:#25D366;border-color:#25D366;">
+              💬 Escríbele por WhatsApp
+            </a>
+          <?php else: ?>
+            <span class="text-gris">Contacto no disponible</span>
+          <?php endif; ?>
         <?php endif; ?>
          <form method="POST" style="display:inline;">
           <button type="submit" name="favorito" value="1" class="<?= $esFavorito ? 'btn-primary' : 'btn-outline' ?>"
