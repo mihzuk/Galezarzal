@@ -50,8 +50,31 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-042 | sesiones-seguras.feature | Iniciar sesión renueva el identificador de sesión | Automatizable | Sin cobertura directa identificada |
 | G-043 | sesiones-seguras.feature | Cookie de sesión por HTTPS | Automatizable | Sin cobertura directa identificada |
 | G-044 | sesiones-seguras.feature | Trabajo en local sin HTTPS | Automatizable | Sin cobertura directa identificada |
+| G-045 | copias-de-seguridad.feature | Hacer una copia de seguridad | Automatizable | Sin cobertura directa identificada |
+| G-046 | copias-de-seguridad.feature | Se conservan solo las últimas 4 copias | Automatizable | Sin cobertura directa identificada |
+| G-047 | copias-de-seguridad.feature | La copia no se guarda dentro del repositorio | Automatizable | Sin cobertura directa identificada |
+| G-048 | copias-de-seguridad.feature | Probar la restauración en una base vacía | Automatizable | Sin cobertura directa identificada |
+| G-049 | copias-de-seguridad.feature | Una copia dañada no se acepta | Automatizable | Sin cobertura directa identificada |
+| G-050 | copias-de-seguridad.feature | No se pisa una base con datos sin confirmación | Automatizable | Sin cobertura directa identificada |
+| G-051 | inicio.feature | Buscar desde el inicio | Automatizable | Sin cobertura directa identificada |
+| G-052 | inicio.feature | Cifras reales | Automatizable | Sin cobertura directa identificada |
+| G-053 | inicio.feature | Sitio sin locales todavía | Automatizable | Sin cobertura directa identificada |
+| G-054 | textos-del-sitio.feature | Botones consistentes | Automatizable | Sin cobertura directa identificada |
+| G-055 | textos-del-sitio.feature | Búsqueda sin resultados | Automatizable | Sin cobertura directa identificada |
+| G-056 | textos-del-sitio.feature | Guardar un local o un producto | Automatizable | Sin cobertura directa identificada |
+| G-057 | textos-del-sitio.feature | Contactar al vendedor | Automatizable | Sin cobertura directa identificada |
+| G-058 | textos-del-sitio.feature | Lista de favoritos vacía | Automatizable | Sin cobertura directa identificada |
+| G-059 | textos-del-sitio.feature | Título de la pantalla de entrada | Automatizable | Sin cobertura directa identificada |
+| G-060 | errores-y-registros.feature | Error inesperado | Automatizable | Sin cobertura directa identificada |
+| G-061 | errores-y-registros.feature | Registro inaccesible desde la web | Automatizable | Sin cobertura directa identificada |
+| G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
+| G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
+| G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 44
+Total de escenarios: 64
+
+- Cobertura automatica parcial: 5.
+- Sin cobertura directa identificada: 59.
 
 ## Interpretación de la cobertura
 
