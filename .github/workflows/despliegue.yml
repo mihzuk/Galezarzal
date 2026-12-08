@@ -1,0 +1,39 @@
+name: Despliegue automatico
+
+on:
+  workflow_run:
+    workflows: ["Integracion continua"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  despliegue:
+    name: despliegue
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar version validada
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Construir imagen Docker
+        env:
+          VERSION: ${{ github.event.workflow_run.head_sha }}
+        run: docker build -t "galezarzal:$VERSION" .
+
+      - name: Despliegue pendiente de hosting
+        run: |
+          echo "::error::Pendiente de configurar el hosting del issue #24"
+          exit 1

@@ -163,3 +163,32 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - Docker y XAMPP utilizan bases de datos independientes.
 - No se debe subir el archivo `.env` al repositorio.
 - No se debe ejecutar `docker compose down -v` si se desea conservar la información de la base de datos.
+
+## Despliegue continuo (Issue #29)
+
+Diseño del flujo de despliegue automático relacionado
+con RNF-02 y RNF-07.
+
+```mermaid
+flowchart TD
+    PR["Pull Request revisado"] --> MAIN["Merge en main"]
+    MAIN --> CI["ci.yml: pruebas"]
+    CI --> OK{"CI exitosa"}
+    OK -->|No| BLOQUEO["No publicar"]
+    OK -->|Si| CD["despliegue.yml"]
+    CD --> SHA["Commit validado"]
+    SHA --> HOST{"Hosting seleccionado"}
+    HOST -->|Docker| BUILD["Construir imagen"]
+    BUILD --> REG["Registro de contenedores"]
+    REG --> SERVER["Actualizar servidor"]
+    HOST -->|Compartido| FILES["Transferencia segura"]
+    FILES --> SERVER
+    SERVER --> HTTPS["Verificar HTTPS y version"]
+    SEC["GitHub Actions Secrets"] -.-> SERVER
+```
+
+La publicación real depende de los Issues #24 y #28.
+El despliegue no debe eliminar los datos existentes.
+
+El diagrama representa el diseño previsto, no un
+despliegue de producción ya realizado.
