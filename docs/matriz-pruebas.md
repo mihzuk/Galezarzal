@@ -70,17 +70,26 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
 | G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
 | G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
-| G-065 | demostracion-publicada.feature | Abrir la demostración desde internet | Solo manual | Sin cobertura directa identificada |
-| G-066 | demostracion-publicada.feature | Entrar por HTTP | Automatizable | Sin cobertura directa identificada |
-| G-067 | demostracion-publicada.feature | La demostración no usa datos reales | Automatizable | Sin cobertura directa identificada |
-| G-068 | demostracion-publicada.feature | Los datos sobreviven a una nueva publicación | Automatizable | Sin cobertura directa identificada |
-| G-069 | demostracion-publicada.feature | Chequeo de salud | Automatizable | Sin cobertura directa identificada |
-| G-070 | demostracion-publicada.feature | La base de datos no responde | Automatizable | Sin cobertura directa identificada |
+| G-065 | mantenimiento-automatico.feature | Una dependencia queda desactualizada | Automatizable | Sin cobertura directa identificada |
+| G-066 | mantenimiento-automatico.feature | Ver el estado desde el README | Automatizable | Sin cobertura directa identificada |
+| G-067 | mantenimiento-automatico.feature | Publicar la versión final | Automatizable | Sin cobertura directa identificada |
+| G-068 | datos-demo.feature | Instalación limpia con datos de demostración | Automatizable | Sin cobertura directa identificada |
+| G-069 | datos-demo.feature | Comprador sin favoritos | Automatizable | Sin cobertura directa identificada |
+| G-070 | datos-demo.feature | Usuario sin notificaciones | Automatizable | Sin cobertura directa identificada |
+| G-071 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
+| G-072 | despliegue-continuo.feature | Fusionar con pruebas en verde | Automatizable | Sin cobertura directa identificada |
+| G-073 | despliegue-continuo.feature | Pruebas en rojo | Automatizable | Sin cobertura directa identificada |
+| G-074 | demostracion-publicada.feature | Abrir la demostración desde internet | Solo manual | Sin cobertura directa identificada |
+| G-075 | demostracion-publicada.feature | Entrar por HTTP | Automatizable | Sin cobertura directa identificada |
+| G-076 | demostracion-publicada.feature | La demostración no usa datos reales | Automatizable | Sin cobertura directa identificada |
+| G-077 | demostracion-publicada.feature | Los datos sobreviven a una nueva publicación | Automatizable | Sin cobertura directa identificada |
+| G-078 | demostracion-publicada.feature | Chequeo de salud | Automatizable | Sin cobertura directa identificada |
+| G-079 | demostracion-publicada.feature | La base de datos no responde | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 64
+Total de escenarios: 79
 
 - Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 59.
+- Sin cobertura directa identificada: 74.
 
 ## Interpretación de la cobertura
 
@@ -90,7 +99,7 @@ Total de escenarios: 64
 
 La clasificación no significa que los escenarios hayan sido ejecutados o aprobados.
 
-Las referencias a las pruebas automáticas corresponden a la implementación del issue #28, PR #91, pendiente de integración en main.
+Las referencias a las pruebas automáticas corresponden a la implementación del issue #28, PR #91, integrado en main.
 
 ## Comprobaciones exclusivamente manuales
 

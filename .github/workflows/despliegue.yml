@@ -1,0 +1,104 @@
+name: Despliegue automatico
+
+on:
+  workflow_run:
+    workflows: ["Integracion continua"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  despliegue:
+    name: despliegue
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    concurrency:
+      group: galezarzal-produccion
+      cancel-in-progress: false
+      queue: max
+
+    steps:
+      - name: Verificar version vigente
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          ACTUAL=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+
+          if [ "$VERSION" != "$ACTUAL" ]; then
+            echo "vigente=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version antigua. No se publica."
+          else
+            echo "vigente=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Descargar version validada
+        if: steps.version.outputs.vigente == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Nombre de la imagen en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        id: imagen
+        run: echo "nombre=ghcr.io/mihzuk/galezarzal-marketplace" >> "$GITHUB_OUTPUT"
+
+      - name: Iniciar sesion en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir y publicar imagen en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.imagen.outputs.nombre }}:${{ github.event.workflow_run.head_sha }}
+            ${{ steps.imagen.outputs.nombre }}:latest
+
+      - name: Verificar version antes del despliegue
+        if: steps.version.outputs.vigente == 'true'
+        id: version_final
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          ACTUAL=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [ "$VERSION" != "$ACTUAL" ]; then
+            echo "vigente=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Version antigua. No se despliega."
+          else
+            echo "vigente=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Desplegar en Render
+        if: steps.version_final.outputs.vigente == 'true'
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          IMAGEN: ${{ steps.imagen.outputs.nombre }}
+          VERSION: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "::warning::Falta el secreto RENDER_DEPLOY_HOOK. La imagen quedo en GHCR pero Render no se actualizo."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST \
+            --url-query "imgURL=${IMAGEN}:${VERSION}" "$RENDER_DEPLOY_HOOK"
