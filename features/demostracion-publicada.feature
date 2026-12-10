@@ -2,11 +2,11 @@
 # Issue #24 - RNF-02 y RNF-10
 Característica: Demostración publicada
   Como equipo
-  Quiero publicar una demostración de Galezarzal con HTTPS en un servidor gratuito
-  Para mostrar el sitio funcionando en internet sin pagar hosting ni dominio, con el mismo entorno de Docker de desarrollo
+  Quiero publicar una demostración de Galezarzal con HTTPS en Render
+  Para mostrar el sitio funcionando en internet con la misma imagen de Docker que pasa la CI
 
   Escenario: Abrir la demostración desde internet
-    Dado que la demostración está publicada en el servidor elegido
+    Dado que la demostración está publicada en Render
     Cuando entro a su dirección por HTTPS desde un celular con datos móviles
     Entonces carga el catálogo con el candado de HTTPS
 

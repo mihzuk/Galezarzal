@@ -7,7 +7,7 @@
 //    503  {"app":"ok","db":"error"}   (la base no responde)
 //
 //  Lo piden el monitor de disponibilidad (cada 5 minutos), el
-//  "health check" de Docker y las pruebas de humo de la CI.
+//  Health Check de Render y las pruebas de humo de la CI.
 //  Nunca muestra versiones, rutas ni mensajes de error: el detalle
 //  técnico va solo al registro del servidor (error_log).
 //

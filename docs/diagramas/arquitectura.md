@@ -211,45 +211,39 @@ reemplaza los criterios de aceptación del DoD.
 
 ## Arquitectura de la demostración publicada — Issue #24
 
-La demostración corre con la misma imagen de Docker del desarrollo, en un servidor gratuito con Docker, y con Caddy delante para el HTTPS. Se define en `docker-compose.prod.yml` (archivo aparte de `docker-compose.yml`, que sigue siendo solo para desarrollo y CI). La decisión de dónde publicar y la guía de uso están en `docs/demostracion.md`.
+La demostración corre en Render con la misma imagen de Docker que publica el despliegue automático (#29) en GHCR, y un MySQL como servicio privado con disco. `docker-compose.yml` sigue siendo solo para desarrollo y CI. La guía está en `docs/demostracion.md`.
 
 ```mermaid
 flowchart TB
     B[Navegador: móvil o escritorio]
     MON[Monitor gratuito<br/>cada 5 minutos]
-    DNS[Subdominio gratuito]
     MAIL[Correo del equipo]
+    GHCR[GHCR<br/>galezarzal-marketplace]
 
-    subgraph VM[Servidor gratuito con Docker]
-        subgraph DOCKER[docker-compose.prod.yml]
-            CADDY[caddy<br/>HTTPS y redirección<br/>http a https]
-            WEB[web<br/>PHP 8.3 + Apache<br/>sirve en la raíz]
-            DB[(db · MySQL 8.4<br/>datos de demostración)]
-            V1[(mysql_data)]
-            V2[(app_logs)]
-            V3[(caddy_data<br/>certificados)]
-        end
+    subgraph RENDER[Render]
+        EDGE[HTTPS de Render<br/>certificado y redirección<br/>http a https]
+        WEB[Web Service<br/>PHP 8.3 + Apache<br/>/galezarzal/]
+        DB[(Private Service<br/>MySQL 8<br/>datos de demostración)]
+        DISK[(Disco<br/>/var/lib/mysql)]
     end
 
-    B -->|HTTPS 443| CADDY
-    B -.->|http 80 · redirige| CADDY
-    DNS -.->|nombre apunta al servidor| CADDY
-    CADDY -->|HTTP interno · X-Forwarded-Proto| WEB
-    WEB -->|PDO: 3306 interno| DB
-    DB --> V1
-    WEB --> V2
-    CADDY --> V3
-    MON -->|GET /salud.php| CADDY
+    B -->|HTTPS 443| EDGE
+    B -.->|http 80 · redirige| EDGE
+    EDGE -->|HTTP interno · X-Forwarded-Proto| WEB
+    WEB -->|PDO: 3306 red privada| DB
+    DB --> DISK
+    GHCR -->|Deploy Hook: imagen nueva| WEB
+    MON -->|GET /galezarzal/salud.php| EDGE
     MON -->|aviso si falla| MAIL
 ```
 
 ### Qué cambia respecto al desarrollo
 
-- `caddy` es el único servicio con puertos publicados (80 y 443). MySQL y Apache solo se ven dentro de la red de Docker.
-- `deploy/apache-raiz.conf` hace que Apache sirva `galezarzal/` como raíz del sitio. Con `APP_URL=https://dominio`, `BASE_PATH` queda vacío (Issue #10).
-- Los datos viven en volúmenes con nombre: publicar una versión nueva reconstruye `web` y no toca `mysql_data`.
-- `MOSTRAR_ENLACE_RECUPERACION` queda fijo en `false` y solo se cargan datos de demostración.
+- Solo el Web Service tiene dirección pública. El MySQL es un servicio privado: lo ve la web por la red privada de Render y nadie más.
+- La aplicación se sirve en `/galezarzal/`, como en desarrollo: `APP_URL=https://NOMBRE.onrender.com/galezarzal`.
+- Los datos viven en el disco del MySQL: publicar una imagen nueva cambia el Web Service y no toca el disco.
+- Las credenciales van en las variables de entorno de Render. `MOSTRAR_ENLACE_RECUPERACION` queda en `false` y solo se cargan datos de demostración.
 
 ### Chequeo de salud
 
-`salud.php` (en la raíz) hace `SELECT 1` y responde JSON: `{"app":"ok","db":"ok"}` con 200, o 503 si la base no contesta, sin versiones, rutas ni errores (el detalle va al registro del servidor). No carga `includes/config.php` a propósito: con la base caída, `getDB()` corta con un 500 genérico y el modo mantenimiento consulta la base antes de que la página corra. Lo usan el monitor externo, el `healthcheck` del servicio `web` y, si se quiere, las pruebas de humo de la CI.
+`salud.php` hace `SELECT 1` y responde JSON: `{"app":"ok","db":"ok"}` con 200, o 503 si la base no contesta, sin versiones, rutas ni errores (el detalle va al registro del servidor). No carga `includes/config.php` a propósito: con la base caída, `getDB()` corta con un 500 genérico y el modo mantenimiento consulta la base antes de que la página corra. Lo usan el monitor externo, el Health Check de Render y, si se quiere, las pruebas de humo de la CI.
