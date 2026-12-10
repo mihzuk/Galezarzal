@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   despliegue:
@@ -49,14 +50,40 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
 
-      - name: Construir imagen Docker
+      - name: Nombre de la imagen en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        id: imagen
+        run: echo "nombre=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Iniciar sesion en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir y publicar imagen en GHCR
+        if: steps.version.outputs.vigente == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.imagen.outputs.nombre }}:${{ github.event.workflow_run.head_sha }}
+            ${{ steps.imagen.outputs.nombre }}:latest
+
+      - name: Desplegar en Render
         if: steps.version.outputs.vigente == 'true'
         env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          IMAGEN: ${{ steps.imagen.outputs.nombre }}
           VERSION: ${{ github.event.workflow_run.head_sha }}
-        run: docker build -t "galezarzal:$VERSION" .
-
-      - name: Despliegue pendiente de hosting
-        if: steps.version.outputs.vigente == 'true'
         run: |
-          echo "::error::Pendiente de configurar el hosting del issue #24"
-          exit 1
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "::warning::Falta el secreto RENDER_DEPLOY_HOOK. La imagen quedo en GHCR pero Render no se actualizo."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST \
+            "${RENDER_DEPLOY_HOOK}&imgURL=${IMAGEN}:${VERSION}"

@@ -25,16 +25,25 @@ No se modifica el nombre del job pruebas de ci.yml.
 
 ## Publicacion
 
-Si se selecciona un servidor Docker:
+1. Construir la imagen del commit validado (linux/amd64).
+2. Publicarla en GitHub Container Registry (GHCR) como
+   `ghcr.io/<usuario>/<repositorio>:<sha>` y `:latest`.
+3. Llamar al Deploy Hook del servicio de Render con la imagen
+   del commit (`imgURL`). Render descarga la imagen desde GHCR.
 
-1. Construir la imagen del commit validado.
-2. Publicarla en un registro de contenedores.
-3. Actualizar el servicio web del servidor.
-4. Conservar la base de datos y los volumenes existentes.
-5. Verificar el sitio mediante HTTPS y su version publicada.
+### Configuracion unica en Render
 
-Si se selecciona hosting compartido, se implementara
-la transferencia segura de los archivos necesarios.
+1. New > Web Service > Deploy an existing image from a registry.
+2. Imagen: `ghcr.io/mihzuk/galezarzal-marketplace:latest`
+   (hacer el paquete publico en GitHub, o dar credenciales a Render).
+3. Variables de entorno: DB_HOST, DB_NAME, DB_USER, DB_PASS,
+   APP_URL y las de correo si se usan. `MOSTRAR_ENLACE_RECUPERACION=false`.
+4. Settings > Deploy Hook: copiar la URL.
+5. En GitHub: Settings > Secrets and variables > Actions >
+   `RENDER_DEPLOY_HOOK` con esa URL.
+
+La base de datos MySQL no la ofrece Render de forma gestionada:
+va como servicio privado de Docker con disco, o en un MySQL externo.
 
 ## Seguridad
 
@@ -56,17 +65,14 @@ la transferencia segura de los archivos necesarios.
 
 ## Dependencias
 
-- Issue #24: seleccion y configuracion del hosting.
+- Issue #24: configuracion del servicio en Render.
 - Issue #28: integracion continua.
 - Issue #43: entorno Docker.
 
 ## Estado actual
 
-El workflow se encuentra en preparacion.
-La publicacion real esta bloqueada hasta confirmar
-el hosting y configurar las credenciales necesarias.
-
-No fusionar este borrador hasta completar la integracion.
+El workflow publica en GHCR y avisa a Render. Si falta el
+secreto `RENDER_DEPLOY_HOOK`, solo publica en GHCR y deja una advertencia.
 
 ## Control de concurrencia y versiones
 
@@ -78,4 +84,3 @@ No fusionar este borrador hasta completar la integracion.
 - Los respaldos quedan excluidos del contexto de Docker.
 
 La CI del Issue #28 ya se encuentra integrada en main.
-La publicacion real sigue pendiente del hosting del Issue #24.
