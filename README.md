@@ -1,5 +1,9 @@
 # Galezarzal
 
+[![CI](https://github.com/mihzuk/Galezarzal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mihzuk/Galezarzal/actions/workflows/ci.yml)
+[![Despliegue](https://github.com/mihzuk/Galezarzal/actions/workflows/despliegue.yml/badge.svg?branch=main)](https://github.com/mihzuk/Galezarzal/actions/workflows/despliegue.yml)
+[![Release](https://img.shields.io/github/v/release/mihzuk/Galezarzal)](https://github.com/mihzuk/Galezarzal/releases/latest)
+
 Galezarzal es un marketplace web para los comerciantes de la Galería de Zarzal, Valle del Cauca. Cada local puede publicar su catálogo en línea, y cualquier persona puede entrar al sitio desde el navegador, ver los productos, comparar estilos, tallas y precios, y escribirle al vendedor por WhatsApp sin pasar por intermediarios.
 
 ## Qué se puede hacer

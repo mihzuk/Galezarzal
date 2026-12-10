@@ -70,15 +70,18 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
 | G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
 | G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
-| G-065 | datos-demo.feature | Instalación limpia con datos de demostración | Automatizable | Sin cobertura directa identificada |
-| G-066 | datos-demo.feature | Comprador sin favoritos | Automatizable | Sin cobertura directa identificada |
-| G-067 | datos-demo.feature | Usuario sin notificaciones | Automatizable | Sin cobertura directa identificada |
-| G-068 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
+| G-065 | mantenimiento-automatico.feature | Una dependencia queda desactualizada | Automatizable | Sin cobertura directa identificada |
+| G-066 | mantenimiento-automatico.feature | Ver el estado desde el README | Automatizable | Sin cobertura directa identificada |
+| G-067 | mantenimiento-automatico.feature | Publicar la versión final | Automatizable | Sin cobertura directa identificada |
+| G-068 | datos-demo.feature | Instalación limpia con datos de demostración | Automatizable | Sin cobertura directa identificada |
+| G-069 | datos-demo.feature | Comprador sin favoritos | Automatizable | Sin cobertura directa identificada |
+| G-070 | datos-demo.feature | Usuario sin notificaciones | Automatizable | Sin cobertura directa identificada |
+| G-071 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 68
+Total de escenarios: 71
 
 - Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 63.
+- Sin cobertura directa identificada: 66.
 
 ## Interpretación de la cobertura
 

@@ -1,0 +1,17 @@
+changelog:
+  categories:
+    - title: Historias de usuario
+      labels:
+        - user-story
+
+    - title: Historias tecnicas
+      labels:
+        - tech-story
+
+    - title: Correccion de errores
+      labels:
+        - bug
+
+    - title: Otros cambios
+      labels:
+        - "*"
