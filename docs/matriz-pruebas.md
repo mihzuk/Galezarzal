@@ -70,11 +70,14 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-062 | errores-y-registros.feature | Los avisos de PHP no se muestran | Automatizable | Sin cobertura directa identificada |
 | G-063 | errores-y-registros.feature | La página no queda a medias | Automatizable | Sin cobertura directa identificada |
 | G-064 | errores-y-registros.feature | El registro no guarda datos de la consulta | Automatizable | Sin cobertura directa identificada |
+| G-065 | mantenimiento-automatico.feature | Una dependencia queda desactualizada | Automatizable | Sin cobertura directa identificada |
+| G-066 | mantenimiento-automatico.feature | Ver el estado desde el README | Automatizable | Sin cobertura directa identificada |
+| G-067 | mantenimiento-automatico.feature | Publicar la versión final | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 64
+Total de escenarios: 67
 
 - Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 59.
+- Sin cobertura directa identificada: 62.
 
 ## Interpretación de la cobertura
 
@@ -84,7 +87,7 @@ Total de escenarios: 64
 
 La clasificación no significa que los escenarios hayan sido ejecutados o aprobados.
 
-Las referencias a las pruebas automáticas corresponden a la implementación del issue #28, PR #91, pendiente de integración en main.
+Las referencias a las pruebas automáticas corresponden a la implementación del issue #28, PR #91, integrado en main.
 
 ## Comprobaciones exclusivamente manuales
 

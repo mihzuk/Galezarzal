@@ -203,8 +203,53 @@ La [matriz de trazabilidad](../matriz-pruebas.md)
 identifica los escenarios y su cobertura automática.
 
 La integración continua corresponde al Issue #28
-(PR #91), pendiente de integración al momento
-de elaborar esta documentación.
+(PR #91), integrado en main.
 
 La CI complementa las pruebas manuales y no
 reemplaza los criterios de aceptación del DoD.
+
+## Mantenimiento automático y versiones
+
+Diseño del mantenimiento automático correspondiente al
+Issue #73, relacionado con RNF-03 y RNF-07.
+
+```mermaid
+flowchart TD
+    DEP["Dependencias del proyecto"]
+    BOT["Dependabot: revisión semanal"]
+    PR["Pull Request de actualización"]
+    CI["GitHub Actions: pruebas"]
+    OK{"Pruebas exitosas"}
+    REV["Revisión de Code Owner"]
+    MAIN["Rama main"]
+    BADGE["Insignias del README"]
+    REL["Release v2.0"]
+    NOTAS["Notas automáticas de release"]
+    FIX["Corregir o revisar actualización"]
+
+    DEP --> BOT
+    BOT --> PR
+    PR --> CI
+    CI --> OK
+    OK -->|No| FIX
+    FIX --> PR
+    OK -->|Sí| REV
+    REV -->|Aprobado| MAIN
+    CI --> BADGE
+    MAIN -->|Cierre del Sprint 3| REL
+    REL --> NOTAS
+    REL --> BADGE
+```
+
+Dependabot revisa las imágenes Docker, Docker Compose,
+las acciones de GitHub y las dependencias de Composer.
+
+Las actualizaciones siguen el mismo proceso de pruebas
+y revisión que los demás Pull Requests.
+
+La publicación de la release es manual al cierre del sprint,
+con notas generadas automáticamente por GitHub.
+
+El Issue #28 ya está integrado en main. La integración
+del despliegue depende del Issue #29. Este diseño no constituye evidencia
+de que los servicios ya estén funcionando.
