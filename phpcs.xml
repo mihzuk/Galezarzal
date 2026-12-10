@@ -15,7 +15,10 @@
     <rule ref="Generic.PHP.Syntax"/>
 
     <!-- Formato basico del archivo -->
-    <rule ref="Generic.PHP.DisallowShortOpenTag"/>
+    <rule ref="Generic.PHP.DisallowShortOpenTag">
+        <!-- <?= es la forma normal de imprimir en las vistas PHP -->
+        <exclude name="Generic.PHP.DisallowShortOpenTag.EchoFound"/>
+    </rule>
     <rule ref="Generic.Files.ByteOrderMark"/>
     <rule ref="Generic.Files.LineEndings">
         <properties>
@@ -40,5 +43,8 @@
         </properties>
     </rule>
     <rule ref="Generic.CodeAnalysis.UnconditionalIfStatement"/>
-    <rule ref="Generic.CodeAnalysis.EmptyStatement"/>
+    <rule ref="Generic.CodeAnalysis.EmptyStatement">
+        <!-- Hay catch vacios a proposito (se registra el error en otro lado) -->
+        <exclude name="Generic.CodeAnalysis.EmptyStatement.DetectedCatch"/>
+    </rule>
 </ruleset>
