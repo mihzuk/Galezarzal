@@ -27,7 +27,7 @@ No se modifica el nombre del job pruebas de ci.yml.
 
 1. Construir la imagen del commit validado (linux/amd64).
 2. Publicarla en GitHub Container Registry (GHCR) como
-   `ghcr.io/<usuario>/<repositorio>:<sha>` y `:latest`.
+   `ghcr.io/mihzuk/galezarzal-marketplace:<sha>` y `:latest`.
 3. Llamar al Deploy Hook del servicio de Render con la imagen
    del commit (`imgURL`). Render descarga la imagen desde GHCR.
 
@@ -80,7 +80,7 @@ secreto `RENDER_DEPLOY_HOOK`, solo publica en GHCR y deja una advertencia.
 - Las ejecuciones en curso no se cancelan.
 - Se consulta el SHA vigente de main mediante la API de GitHub.
 - Las versiones antiguas se omiten.
-- Antes de publicar se debera comprobar nuevamente el SHA.
+- Antes de solicitar el despliegue en Render se comprueba nuevamente el SHA.
 - Los respaldos quedan excluidos del contexto de Docker.
 
 La CI del Issue #28 ya se encuentra integrada en main.
