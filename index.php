@@ -48,6 +48,22 @@ try {
     $totCategorias = (int)$db->query("SELECT COUNT(*) FROM categoria")->fetchColumn();
 } catch (Exception $e) { /* sin cifras */ }
 
+// Compra por categoría (#58): nombre corto e ícono de cada categoría de la base.
+$categoriasInicio = [];
+try {
+    $categoriasInicio = getDB()->query("SELECT idcategoria, nomCategoria FROM categoria ORDER BY idcategoria")->fetchAll();
+} catch (Exception $e) { /* sin categorías */ }
+$iconoCategoria = function (string $nombre): array {
+    $n = mb_strtolower($nombre);
+    foreach ([
+        'mujer' => ['Mujer', '👗'], 'hombre' => ['Hombre', '👔'], 'niñ' => ['Niños', '🧸'],
+        'acceso' => ['Accesorios', '👜'], 'calzado' => ['Calzado', '👟'], 'deport' => ['Deportiva', '🏃'],
+    ] as $clave => $dato) {
+        if (str_contains($n, $clave)) return $dato;
+    }
+    return [$nombre, '🛍️'];
+};
+
 $cifras = [];
 if ($totLocales > 0) {
     $cifras[] = $totLocales . ($totLocales === 1 ? ' local' : ' locales');
@@ -89,6 +105,23 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
   </div>
 </section>
+
+<?php if (!empty($categoriasInicio)): ?>
+<!-- COMPRA POR CATEGORÍA (#58) -->
+<section class="seccion">
+  <h2 class="seccion-titulo">Compra por <span>categoría</span></h2>
+  <ul class="categorias-inicio">
+    <?php foreach ($categoriasInicio as $c): [$nombreCorto, $icono] = $iconoCategoria($c['nomCategoria']); ?>
+    <li>
+      <a class="categoria-tarjeta" href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php?cat=<?= (int)$c['idcategoria'] ?>">
+        <span class="categoria-icono" aria-hidden="true"><?= $icono ?></span>
+        <?= htmlspecialchars($nombreCorto) ?>
+      </a>
+    </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+<?php endif; ?>
 
 <!-- CÓMO FUNCIONA -->
 <section class="seccion como-funciona">

@@ -123,6 +123,32 @@
 .paso strong { display: block; font-size: 1.05rem; }
 .paso p { margin-top: .35rem; color: #555; font-size: 1rem; line-height: 1.5; }
 
+/* Compra por categoría (#58): seis tarjetas; dos columnas en el celular */
+.categorias-inicio {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+.categoria-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: 1.1rem .5rem;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  color: #222;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.categoria-tarjeta:hover { transform: translateY(-2px); }
+.categoria-tarjeta:focus-visible { outline: 3px solid var(--oscuro); outline-offset: 3px; }
+.categoria-icono { font-size: 2rem; line-height: 1; }
+
 /* Accesibilidad: etiqueta visible solo para lectores de pantalla */
 .solo-lectores {
   position: absolute;
@@ -143,6 +169,10 @@
   .hero-inicio .btn-primary { text-align: center; }
   .enlace-local { justify-content: center; }
   .pasos { grid-template-columns: 1fr; }
+  .categorias-inicio { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .categorias-inicio { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Fotografías de los locales destacados - Issue #67 */
