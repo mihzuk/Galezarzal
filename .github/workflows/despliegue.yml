@@ -74,6 +74,20 @@ jobs:
             ${{ steps.imagen.outputs.nombre }}:${{ github.event.workflow_run.head_sha }}
             ${{ steps.imagen.outputs.nombre }}:latest
 
+      - name: Construir y publicar imagen de Render (plan gratis)
+        if: steps.version.outputs.vigente == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.render
+          platforms: linux/amd64
+          push: true
+          build-args: |
+            IMAGEN_BASE=${{ steps.imagen.outputs.nombre }}:${{ github.event.workflow_run.head_sha }}
+          tags: |
+            ${{ steps.imagen.outputs.nombre }}:render-${{ github.event.workflow_run.head_sha }}
+            ${{ steps.imagen.outputs.nombre }}:render
+
       - name: Verificar version antes del despliegue
         if: steps.version.outputs.vigente == 'true'
         id: version_final
@@ -101,4 +115,4 @@ jobs:
             exit 0
           fi
           curl --fail --silent --show-error -X POST \
-            --url-query "imgURL=${IMAGEN}:${VERSION}" "$RENDER_DEPLOY_HOOK"
+            --url-query "imgURL=${IMAGEN}:render-${VERSION}" "$RENDER_DEPLOY_HOOK"
