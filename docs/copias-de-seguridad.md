@@ -97,8 +97,8 @@ Los permisos de la aplicación sobre la base (`galezarzal_app`: solo SELECT, INS
 
 ## Registro de pruebas de restauración
 
-Se completa cada vez que se hace la prueba (`--verificar`) en el entorno publicado.
+Se completa cada vez que se hace la prueba (`--verificar`). La primera se hizo en local con los datos de demostración; se repite en el entorno publicado cuando esté la demostración (#24) y antes de cada publicación importante.
 
 | Fecha | Copia usada | Entorno | Resultado | Duración | Quién |
 |---|---|---|---|---|---|
-|  |  |  |  |  |  |
+| 2026-12-10 | `galezarzal_20261210_141251.sql.gz` (17 tablas, 6 usuarios, 6 locales, 20 productos) | Local, MariaDB con `01_esquema`, `02_datos_referencia` y `03_datos_demo` | EXITOSA con `--verificar` (17 de 17 tablas coinciden) y restauración completa en una base vacía (6 usuarios, 6 locales, 20 productos) | Menos de 1 s | Cristian Felipe Arango Gómez |
