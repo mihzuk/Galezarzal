@@ -79,11 +79,17 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-071 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
 | G-072 | despliegue-continuo.feature | Fusionar con pruebas en verde | Automatizable | Sin cobertura directa identificada |
 | G-073 | despliegue-continuo.feature | Pruebas en rojo | Automatizable | Sin cobertura directa identificada |
+| G-074 | demostracion-publicada.feature | Abrir la demostración desde internet | Solo manual | Sin cobertura directa identificada |
+| G-075 | demostracion-publicada.feature | Entrar por HTTP | Automatizable | Sin cobertura directa identificada |
+| G-076 | demostracion-publicada.feature | La demostración no usa datos reales | Automatizable | Sin cobertura directa identificada |
+| G-077 | demostracion-publicada.feature | Los datos sobreviven a una nueva publicación | Automatizable | Sin cobertura directa identificada |
+| G-078 | demostracion-publicada.feature | Chequeo de salud | Automatizable | Sin cobertura directa identificada |
+| G-079 | demostracion-publicada.feature | La base de datos no responde | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 73
+Total de escenarios: 79
 
 - Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 68.
+- Sin cobertura directa identificada: 74.
 
 ## Interpretación de la cobertura
 

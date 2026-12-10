@@ -294,3 +294,42 @@ con notas generadas automáticamente por GitHub.
 El Issue #28 ya está integrado en main. La integración
 del despliegue depende del Issue #29. Este diseño no constituye evidencia
 de que los servicios ya estén funcionando.
+
+## Arquitectura de la demostración publicada — Issue #24
+
+La demostración corre en Render con la misma imagen de Docker que publica el despliegue automático (#29) en GHCR, y un MySQL como servicio privado con disco. `docker-compose.yml` sigue siendo solo para desarrollo y CI. La guía está en `docs/demostracion.md`.
+
+```mermaid
+flowchart TB
+    B[Navegador: móvil o escritorio]
+    MON[Monitor gratuito<br/>cada 5 minutos]
+    MAIL[Correo del equipo]
+    GHCR[GHCR<br/>galezarzal-marketplace]
+
+    subgraph RENDER[Render]
+        EDGE[HTTPS de Render<br/>certificado y redirección<br/>http a https]
+        WEB[Web Service<br/>PHP 8.3 + Apache<br/>/galezarzal/]
+        DB[(Private Service<br/>MySQL 8<br/>datos de demostración)]
+        DISK[(Disco<br/>/var/lib/mysql)]
+    end
+
+    B -->|HTTPS 443| EDGE
+    B -.->|http 80 · redirige| EDGE
+    EDGE -->|HTTP interno · X-Forwarded-Proto| WEB
+    WEB -->|PDO: 3306 red privada| DB
+    DB --> DISK
+    GHCR -->|Deploy Hook: imagen nueva| WEB
+    MON -->|GET /galezarzal/salud.php| EDGE
+    MON -->|aviso si falla| MAIL
+```
+
+### Qué cambia respecto al desarrollo
+
+- Solo el Web Service tiene dirección pública. El MySQL es un servicio privado: lo ve la web por la red privada de Render y nadie más.
+- La aplicación se sirve en `/galezarzal/`, como en desarrollo: `APP_URL=https://NOMBRE.onrender.com/galezarzal`.
+- Los datos viven en el disco del MySQL: publicar una imagen nueva cambia el Web Service y no toca el disco.
+- Las credenciales van en las variables de entorno de Render. `MOSTRAR_ENLACE_RECUPERACION` queda en `false` y solo se cargan datos de demostración.
+
+### Chequeo de salud
+
+`salud.php` hace `SELECT 1` y responde JSON: `{"app":"ok","db":"ok"}` con 200, o 503 si la base no contesta, sin versiones, rutas ni errores (el detalle va al registro del servidor). No carga `includes/config.php` a propósito: con la base caída, `getDB()` corta con un 500 genérico y el modo mantenimiento consulta la base antes de que la página corra. Lo usan el monitor externo, el Health Check de Render y, si se quiere, las pruebas de humo de la CI.
