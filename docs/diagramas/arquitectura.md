@@ -30,12 +30,14 @@ flowchart TB
             AUT[aut_verifica.php<br/>sesión y roles]
             HF[header.php · footer.php]
             ERR[aut_visualizar_error.php]
+            IMG[imagenes.php<br/>Resolucion de fotografias]
             SEG[csrf.php · validaciones.php<br/>recuperacion.php · correo.php]
             SMTP[smtp.php<br/>envío por SMTP o mail]
             PLAT[configuracion.php · mantenimiento.php<br/>parámetros de la plataforma]
         end
 
-        ASSETS[assets/css/style.css]
+        ASSETS[assets/css/]
+        DEMO[assets/img/demo/]
     end
 
     URL[Configuración de URL base]
@@ -50,6 +52,8 @@ flowchart TB
     CONF -.->|BASE_PATH para enlaces| IDX
     INC -->|PDO| DB
     MOD --> ASSETS
+    IMG --> DEMO
+    IDX --> DEMO
 ```
 
 ## Configuración de rutas
@@ -163,6 +167,17 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - Docker y XAMPP utilizan bases de datos independientes.
 - No se debe subir el archivo `.env` al repositorio.
 - No se debe ejecutar `docker compose down -v` si se desea conservar la información de la base de datos.
+
+## Fotografías y datos de demostración (Issue #67)
+
+- El script 03_datos_demo.sql contiene 6 locales y 20 productos ficticios.
+- includes/imagenes.php resuelve las fotografías locales y externas.
+- assets/img/demo/ almacena las fotografías de demostración.
+- Las rutas locales utilizan BASE_PATH.
+- Los estados vacíos incluyen iconos, mensajes y acciones.
+- Los locales sin número no muestran enlaces inválidos de WhatsApp.
+
+No se modificó el esquema de la base de datos.
 
 ## Arquitectura de pruebas e integración continua — Issues #28 y #30
 

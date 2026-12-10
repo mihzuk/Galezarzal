@@ -1,6 +1,7 @@
 <?php
 // GALEZARZAL - Búsqueda de productos (Issue #9)
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/imagenes.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 
 $db = getDB();
@@ -45,7 +46,8 @@ require_once __DIR__ . '/../includes/header.php';
     </form>
 
     <?php if (empty($productos)): ?>
-        <div class="alerta alerta-info">
+        <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
+      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🔍</span>
             <?php if ($q !== ''): ?>
                 <p>No encontramos «<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>». Prueba con otra palabra o mira las categorías.</p>
                 <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
@@ -60,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="cards-grid">
             <?php foreach ($productos as $p): ?>
                 <?php
-                $fotos = json_decode($p['fotosUrl'] ?? '[]', true);
+                $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null);
                 $foto = is_array($fotos) ? ($fotos[0] ?? '') : '';
                 ?>
 

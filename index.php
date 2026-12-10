@@ -3,6 +3,7 @@
 //  GALEZARZAL — Index / Inicio
 // ============================================================
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/imagenes.php';
 require_once __DIR__ . '/includes/aut_verifica.php';
 
 $paginaActiva = 'inicio';
@@ -13,7 +14,14 @@ $locales = [];
 try {
     $st = getDB()->query(
         "SELECT l.idLocal, l.nomLocal, l.describLocal, l.ubiLocal,
-                c.nomCategoria
+                c.nomCategoria,
+                (SELECT p.fotosUrl
+                 FROM producto p
+                 WHERE p.idLocal = l.idLocal
+                   AND p.estado = 'disponible'
+                   AND p.fotosUrl IS NOT NULL
+                 ORDER BY p.idProducto
+                 LIMIT 1) AS fotosUrl
          FROM local l
          JOIN categoria c ON c.idcategoria = (
              SELECT p.idcategoria FROM producto p
@@ -112,7 +120,8 @@ require_once __DIR__ . '/includes/header.php';
   </div>
 
   <?php if (empty($locales)): ?>
-  <div class="alerta alerta-info">
+  <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
+      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🏪</span>
     <p>Todavía no hay locales publicados. ¡Sé el primero!</p>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/<?= sesionActiva() ? 'local/crearLocal.php' : 'usuario/ingresarCuenta.php' ?>"
        class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Publica tu local gratis</a>
@@ -121,6 +130,13 @@ require_once __DIR__ . '/includes/header.php';
   <div class="cards-grid">
     <?php foreach ($locales as $loc): ?>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/verLocal.php?id=<?= urlencode((string)$loc['idLocal']) ?>" class="card">
+      <?php $fotosLocal = obtenerImagenesProducto($loc['fotosUrl'] ?? null); ?>
+      <?php if (!empty($fotosLocal)): ?>
+        <img class="foto-local-demo"
+             src="<?= htmlspecialchars($fotosLocal[0], ENT_QUOTES, 'UTF-8') ?>"
+             alt="<?= htmlspecialchars($loc['nomLocal'], ENT_QUOTES, 'UTF-8') ?>"
+             loading="lazy">
+      <?php endif; ?>
       <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['nomCategoria'] ?? 'Mixto') ?></span>
       <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>
       <p><?= htmlspecialchars($loc['describLocal'] ?? '') ?></p>
