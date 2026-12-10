@@ -30,12 +30,14 @@ flowchart TB
             AUT[aut_verifica.php<br/>sesión y roles]
             HF[header.php · footer.php]
             ERR[aut_visualizar_error.php]
+            IMG[imagenes.php<br/>Resolucion de fotografias]
             SEG[csrf.php · validaciones.php<br/>recuperacion.php · correo.php]
             SMTP[smtp.php<br/>envío por SMTP o mail]
             PLAT[configuracion.php · mantenimiento.php<br/>parámetros de la plataforma]
         end
 
-        ASSETS[assets/css/style.css]
+        ASSETS[assets/css/]
+        DEMO[assets/img/demo/]
     end
 
     URL[Configuración de URL base]
@@ -50,6 +52,8 @@ flowchart TB
     CONF -.->|BASE_PATH para enlaces| IDX
     INC -->|PDO| DB
     MOD --> ASSETS
+    IMG --> DEMO
+    IDX --> DEMO
 ```
 
 ## Configuración de rutas
@@ -164,6 +168,17 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 - No se debe subir el archivo `.env` al repositorio.
 - No se debe ejecutar `docker compose down -v` si se desea conservar la información de la base de datos.
 
+## Fotografías y datos de demostración (Issue #67)
+
+- El script 03_datos_demo.sql contiene 6 locales y 20 productos ficticios.
+- includes/imagenes.php resuelve las fotografías locales y externas.
+- assets/img/demo/ almacena las fotografías de demostración.
+- Las rutas locales utilizan BASE_PATH.
+- Los estados vacíos incluyen iconos, mensajes y acciones.
+- Los locales sin número no muestran enlaces inválidos de WhatsApp.
+
+No se modificó el esquema de la base de datos.
+
 ## Arquitectura de pruebas e integración continua — Issues #28 y #30
 
 ```mermaid
@@ -216,24 +231,66 @@ con RNF-02 y RNF-07.
 ```mermaid
 flowchart TD
     PR["Pull Request revisado"] --> MAIN["Merge en main"]
-    MAIN --> CI["ci.yml: pruebas"]
+    MAIN --> CI["ci.yml: linter y pruebas"]
     CI --> OK{"CI exitosa"}
     OK -->|No| BLOQUEO["No publicar"]
     OK -->|Si| CD["despliegue.yml"]
-    CD --> SHA["Commit validado"]
-    SHA --> HOST{"Hosting seleccionado"}
-    HOST -->|Docker| BUILD["Construir imagen"]
-    BUILD --> REG["Registro de contenedores"]
-    REG --> SERVER["Actualizar servidor"]
-    HOST -->|Compartido| FILES["Transferencia segura"]
-    FILES --> SERVER
-    SERVER --> HTTPS["Verificar HTTPS y version"]
-    SEC["GitHub Actions Secrets"] -.-> SERVER
+    CD --> BUILD["Construir imagen"]
+    BUILD --> GHCR["Publicar en GHCR"]
+    GHCR --> HOOK["Deploy Hook de Render"]
+    HOOK --> RENDER["Render descarga la imagen"]
+    SEC["GitHub Actions Secrets"] -.-> HOOK
 ```
 
 El Issue #28 ya está integrado en main.
-La publicación real depende del Issue #24.
+La imagen se publica en GHCR y Render la despliega con un Deploy Hook (Issue #24).
 El despliegue no debe eliminar los datos existentes.
 
 El diagrama representa el diseño previsto, no un
 despliegue de producción ya realizado.
+
+## Mantenimiento automático y versiones
+
+Diseño del mantenimiento automático correspondiente al
+Issue #73, relacionado con RNF-03 y RNF-07.
+
+```mermaid
+flowchart TD
+    DEP["Dependencias del proyecto"]
+    BOT["Dependabot: revisión semanal"]
+    PR["Pull Request de actualización"]
+    CI["GitHub Actions: pruebas"]
+    OK{"Pruebas exitosas"}
+    REV["Revisión de Code Owner"]
+    MAIN["Rama main"]
+    BADGE["Insignias del README"]
+    REL["Release v2.0"]
+    NOTAS["Notas automáticas de release"]
+    FIX["Corregir o revisar actualización"]
+
+    DEP --> BOT
+    BOT --> PR
+    PR --> CI
+    CI --> OK
+    OK -->|No| FIX
+    FIX --> PR
+    OK -->|Sí| REV
+    REV -->|Aprobado| MAIN
+    CI --> BADGE
+    MAIN -->|Cierre del Sprint 3| REL
+    REL --> NOTAS
+    REL --> BADGE
+```
+
+Dependabot revisa las imágenes Docker, Docker Compose,
+las acciones de GitHub y las dependencias de Composer.
+
+Las actualizaciones siguen el mismo proceso de pruebas
+y revisión que los demás Pull Requests.
+
+La publicación de la release es manual al cierre del sprint,
+con notas generadas automáticamente por GitHub.
+
+El Issue #28 ya está integrado en main. La integración
+del despliegue depende del Issue #29. Este diseño no constituye evidencia
+de que los servicios ya estén funcionando.

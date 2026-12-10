@@ -81,6 +81,8 @@ require_once __DIR__ . '/../includes/header.php';
   <h2 style="font-size:1rem;font-weight:700;margin-bottom:.75rem;">Tu catálogo</h2>
 
   <?php if (empty($productos)): ?>
+    <span aria-hidden="true"
+      style="display:block;font-size:2.5rem;margin-bottom:.75rem;">📦</span>
     <p class="text-gris">
       Aún no tienes productos en tu catálogo. Agrega el primero para que los compradores te encuentren.
     </p>
