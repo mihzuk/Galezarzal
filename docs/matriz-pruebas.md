@@ -77,11 +77,13 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-069 | datos-demo.feature | Comprador sin favoritos | Automatizable | Sin cobertura directa identificada |
 | G-070 | datos-demo.feature | Usuario sin notificaciones | Automatizable | Sin cobertura directa identificada |
 | G-071 | datos-demo.feature | Local ficticio sin WhatsApp | Automatizable | Sin cobertura directa identificada |
+| G-072 | despliegue-continuo.feature | Fusionar con pruebas en verde | Automatizable | Sin cobertura directa identificada |
+| G-073 | despliegue-continuo.feature | Pruebas en rojo | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 71
+Total de escenarios: 73
 
 - Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 66.
+- Sin cobertura directa identificada: 68.
 
 ## Interpretación de la cobertura
 

@@ -223,6 +223,32 @@ La integración continua corresponde al Issue #28
 La CI complementa las pruebas manuales y no
 reemplaza los criterios de aceptación del DoD.
 
+## Despliegue continuo (Issue #29)
+
+Diseño del flujo de despliegue automático relacionado
+con RNF-02 y RNF-07.
+
+```mermaid
+flowchart TD
+    PR["Pull Request revisado"] --> MAIN["Merge en main"]
+    MAIN --> CI["ci.yml: linter y pruebas"]
+    CI --> OK{"CI exitosa"}
+    OK -->|No| BLOQUEO["No publicar"]
+    OK -->|Si| CD["despliegue.yml"]
+    CD --> BUILD["Construir imagen"]
+    BUILD --> GHCR["Publicar en GHCR"]
+    GHCR --> HOOK["Deploy Hook de Render"]
+    HOOK --> RENDER["Render descarga la imagen"]
+    SEC["GitHub Actions Secrets"] -.-> HOOK
+```
+
+El Issue #28 ya está integrado en main.
+La imagen se publica en GHCR y Render la despliega con un Deploy Hook (Issue #24).
+El despliegue no debe eliminar los datos existentes.
+
+El diagrama representa el diseño previsto, no un
+despliegue de producción ya realizado.
+
 ## Mantenimiento automático y versiones
 
 Diseño del mantenimiento automático correspondiente al

@@ -13,3 +13,11 @@ logs/
 vendor/
 .phpunit.cache/
 .phpunit.result.cache
+
+# Copias de seguridad y archivos temporales
+respaldos/
+**/*.sql.gz
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.zip
