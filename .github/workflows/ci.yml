@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  linter:
+    name: linter
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar PHP y PHP_CodeSniffer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: phpcs:3.13.2
+
+      - name: Validar estilo y calidad del codigo
+        run: phpcs --standard=phpcs.xml
+
   pruebas:
     name: pruebas
     runs-on: ubuntu-latest
