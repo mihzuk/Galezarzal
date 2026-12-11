@@ -52,10 +52,10 @@ require_once __DIR__ . '/../includes/header.php';
       <h2>Moderación de productos</h2>
       <form method="GET" style="display:flex;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;">
         <div class="buscador" style="max-width:300px;">
-          <input type="text" name="q" placeholder="Producto o local…" value="<?= htmlspecialchars($q) ?>">
-          <button type="submit">🔍</button>
+          <input type="text" name="q" aria-label="Buscar producto o local" placeholder="Producto o local…" value="<?= htmlspecialchars($q) ?>">
+          <button type="submit" aria-label="Buscar">🔍</button>
         </div>
-        <select name="estado" onchange="this.form.submit()" style="border:1.5px solid #ddd;border-radius:var(--radio);padding:.5rem .75rem;background:var(--crema);">
+        <select name="estado" aria-label="Filtrar por estado" onchange="this.form.submit()" style="border:1.5px solid #ddd;border-radius:var(--radio);padding:.5rem .75rem;background:var(--crema);">
           <option value="">Todos los estados</option>
           <option value="disponible" <?= $est==='disponible'?'selected':'' ?>>Disponibles</option>
           <option value="agotado"    <?= $est==='agotado'   ?'selected':'' ?>>Agotados</option>
@@ -73,9 +73,9 @@ require_once __DIR__ . '/../includes/header.php';
           <?php foreach ($productos as $p): ?>
           <tr>
             <td><?= htmlspecialchars($p['nomProducto']) ?><br>
-                <small style="color:var(--gris);font-size:.75rem;"><?= htmlspecialchars($p['nomCategoria']) ?></small></td>
+                <small style="color:var(--gris-texto);font-size:.75rem;"><?= htmlspecialchars($p['nomCategoria']) ?></small></td>
             <td style="font-size:.85rem;"><?= htmlspecialchars($p['nomLocal']) ?></td>
-            <td style="font-weight:700;color:var(--rojo);">$<?= number_format($p['precio'],0,',','.') ?></td>
+            <td style="font-weight:700;color:var(--rojo-texto);">$<?= number_format($p['precio'],0,',','.') ?></td>
             <td><span class="card-badge badge-<?= $badgeMap[$p['estado']]??'mixto' ?>"><?= strtoupper($p['estado']) ?></span></td>
             <td>
               <form method="POST" style="display:flex;gap:.4rem;flex-wrap:wrap;">

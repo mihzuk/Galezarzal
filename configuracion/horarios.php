@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php if ($error): ?><div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
       <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
       <form method="POST">
-        <p style="font-weight:600;color:var(--rojo);font-size:.88rem;margin-bottom:.5rem;">Días disponibles</p>
+        <p style="font-weight:600;color:var(--rojo-texto);font-size:.88rem;margin-bottom:.5rem;">Días disponibles</p>
         <div class="dias-grid">
           <?php foreach ($diasSemana as $d): ?>
           <label class="dia-btn <?= isset($diasActivos[$d]) ? 'activo' : '' ?>"
@@ -68,10 +68,10 @@ require_once __DIR__ . '/../includes/header.php';
           <?php endforeach; ?>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Hora de apertura</label><input type="time" name="apertura" required value="<?= htmlspecialchars($row['horarioApertura']??'08:00') ?>"></div>
-          <div class="form-group"><label>Hora de cierre</label><input type="time" name="cierre" required value="<?= htmlspecialchars($row['horarioCierre']??'18:00') ?>"></div>
+          <div class="form-group"><label for="campo-apertura">Hora de apertura</label><input id="campo-apertura" type="time" name="apertura" required value="<?= htmlspecialchars($row['horarioApertura']??'08:00') ?>"></div>
+          <div class="form-group"><label for="campo-cierre">Hora de cierre</label><input id="campo-cierre" type="time" name="cierre" required value="<?= htmlspecialchars($row['horarioCierre']??'18:00') ?>"></div>
         </div>
-        <div class="form-group"><label>Descanso (opcional)</label><input type="text" name="descanso" placeholder="Ej: 12:30 - 2:00 pm" maxlength="50" value="<?= htmlspecialchars($row['descansoOpc']??'') ?>"></div>
+        <div class="form-group"><label for="campo-descanso">Descanso (opcional)</label><input id="campo-descanso" type="text" name="descanso" placeholder="Ej: 12:30 - 2:00 pm" maxlength="50" value="<?= htmlspecialchars($row['descansoOpc']??'') ?>"></div>
         <button type="submit" class="btn-primary">Guardar horarios</button>
       </form>
     </div>

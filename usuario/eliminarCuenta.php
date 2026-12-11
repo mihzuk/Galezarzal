@@ -43,8 +43,8 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
     <form method="POST">
       <div class="form-group">
-        <label>Confirma tu contraseña</label>
-        <input type="password" name="password" placeholder="········" required>
+        <label for="campo-password">Confirma tu contraseña</label>
+        <input id="campo-password" type="password" name="password" placeholder="········" required>
       </div>
       <div class="form-acciones">
         <button type="submit" class="btn-peligro">Eliminar mi cuenta</button>

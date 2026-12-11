@@ -116,6 +116,7 @@ require_once __DIR__ . '/../includes/header.php';
       <input
         type="text"
         name="q"
+        aria-label="Buscar locales"
         placeholder="Buscar locales, productos o categorías..."
         value="<?= htmlspecialchars($q) ?>"
       >
@@ -124,7 +125,7 @@ require_once __DIR__ . '/../includes/header.php';
         <input type="hidden" name="cat" value="<?= htmlspecialchars($cat) ?>">
       <?php endif; ?>
 
-      <button type="submit">🔍</button>
+      <button type="submit" aria-label="Buscar">🔍</button>
     </div>
   </form>
 </section>
@@ -199,7 +200,7 @@ require_once __DIR__ . '/../includes/header.php';
           </p>
 
           <?php if ($l['ubiLocal']): ?>
-            <p style="margin-top:.5rem;font-size:.8rem;color:var(--gris);">
+            <p style="margin-top:.5rem;font-size:.8rem;color:var(--gris-texto);">
               📍 <?= htmlspecialchars($l['ubiLocal']) ?>
             </p>
           <?php endif; ?>

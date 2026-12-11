@@ -72,7 +72,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="seccion" style="max-width:900px;">
-  <p style="font-size:.85rem;color:var(--gris);margin-bottom:1rem;">
+  <p style="font-size:.85rem;color:var(--gris-texto);margin-bottom:1rem;">
     <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/buscarLocal.php">Locales</a> ›
     <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $producto['idLocal'] ?>"><?= htmlspecialchars($producto['nomLocal']) ?></a> ›
     <?= htmlspecialchars($producto['nomProducto']) ?>
@@ -100,7 +100,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <?php endif; ?>
       <?php else: ?>
-        <div style="width:100%;height:300px;background:var(--crema);border-radius:var(--radio);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:3rem;">👗</div>
+        <div style="width:100%;height:300px;background:var(--crema);border-radius:var(--radio);display:flex;align-items:center;justify-content:center;color:var(--gris-texto);font-size:3rem;">👗</div>
       <?php endif; ?>
     </div>
 
@@ -113,7 +113,7 @@ require_once __DIR__ . '/../includes/header.php';
 
       <h1 style="font-size:1.5rem;margin:.5rem 0;"><?= htmlspecialchars($producto['nomProducto']) ?></h1>
 
-      <p style="font-size:2rem;font-weight:700;color:var(--rojo);margin:.5rem 0;">
+      <p style="font-size:2rem;font-weight:700;color:var(--rojo-texto);margin:.5rem 0;">
         $<?= number_format($producto['precio'], 0, ',', '.') ?>
       </p>
 
@@ -165,14 +165,14 @@ require_once __DIR__ . '/../includes/header.php';
   <!-- Más productos del local -->
   <?php if (!empty($otros)): ?>
   <div style="margin-top:3rem;">
-    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Más de <span style="color:var(--rojo);"><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Más de <span style="color:var(--rojo-texto);"><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
     <div class="cards-grid">
       <?php foreach ($otros as $o): ?>
       <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
       <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card">
         <?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
         <h3 style="font-size:.9rem;"><?= htmlspecialchars($o['nomProducto']) ?></h3>
-        <p style="color:var(--rojo);font-weight:700;">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
+        <p style="color:var(--rojo-texto);font-weight:700;">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
       </a>
       <?php endforeach; ?>
     </div>

@@ -58,20 +58,20 @@ require_once __DIR__ . '/../includes/header.php';
       <?php if ($error): ?><div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
       <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
       <?php if (!$local): ?>
-        <div class="alerta alerta-info">No tienes un local registrado aún. <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/crearLocal.php" style="color:var(--rojo);">Registrar local</a></div>
+        <div class="alerta alerta-info">No tienes un local registrado aún. <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/crearLocal.php" style="color:var(--rojo-texto);">Registrar local</a></div>
       <?php else: ?>
       <form method="POST">
-        <div class="form-group"><label>Nombre del local</label><input type="text" name="nomLocal" value="<?= htmlspecialchars($local['nomLocal']) ?>" required minlength="3" maxlength="100"></div>
-        <div class="form-group"><label>Categoría</label>
-          <select name="idcategoria">
+        <div class="form-group"><label for="campo-nomLocal">Nombre del local</label><input id="campo-nomLocal" type="text" name="nomLocal" value="<?= htmlspecialchars($local['nomLocal']) ?>" required minlength="3" maxlength="100"></div>
+        <div class="form-group"><label for="campo-idcategoria">Categoría</label>
+          <select id="campo-idcategoria" name="idcategoria">
             <?php foreach ($categorias as $c): ?>
             <option value="<?= $c['idcategoria'] ?>"><?= htmlspecialchars($c['nomCategoria']) ?></option>
             <?php endforeach; ?>
           </select>
         </div>
-        <div class="form-group"><label>Descripción</label><textarea name="describLocal" maxlength="300"><?= htmlspecialchars($local['describLocal']??'') ?></textarea></div>
-        <div class="form-group"><label>Número de local en la galería</label><input type="text" name="ubiLocal" value="<?= htmlspecialchars($local['ubiLocal']??'') ?>" placeholder="Local 12, Pasillo B" maxlength="150"></div>
-        <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" name="urlWhatsapp" value="<?= htmlspecialchars($local['urlWhatsapp']??'') ?>" placeholder="+57 300 123 4567" maxlength="20" required
+        <div class="form-group"><label for="campo-describLocal">Descripción</label><textarea id="campo-describLocal" name="describLocal" maxlength="300"><?= htmlspecialchars($local['describLocal']??'') ?></textarea></div>
+        <div class="form-group"><label for="campo-ubiLocal">Número de local en la galería</label><input id="campo-ubiLocal" type="text" name="ubiLocal" value="<?= htmlspecialchars($local['ubiLocal']??'') ?>" placeholder="Local 12, Pasillo B" maxlength="150"></div>
+        <div class="form-group"><label for="campo-urlWhatsapp">Teléfono / WhatsApp</label><input id="campo-urlWhatsapp" type="tel" name="urlWhatsapp" value="<?= htmlspecialchars($local['urlWhatsapp']??'') ?>" placeholder="+57 300 123 4567" maxlength="20" required
              pattern="(\+?57[\s\-]?)?3\d{2}[\s\-]?\d{3}[\s\-]?\d{4}"
              title="Celular colombiano de 10 dígitos que empiece por 3. Ej: 300 123 4567"></div>
         <div class="form-acciones">

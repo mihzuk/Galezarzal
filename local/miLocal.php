@@ -105,7 +105,7 @@ require_once __DIR__ . '/../includes/header.php';
             <tr>
               <td><?= htmlspecialchars($p['nomProducto']) ?></td>
               <td>$<?= number_format($p['precio'], 0, ',', '.') ?></td>
-              <td style="font-size:.82rem;color:var(--gris);"><?= htmlspecialchars($p['talla'] ?? '—') ?></td>
+              <td style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($p['talla'] ?? '—') ?></td>
               <td>
                 <span class="card-badge badge-mixto" style="font-size:.7rem;">
                   <?= htmlspecialchars($p['seccion'] ?? '—') ?>
@@ -114,7 +114,7 @@ require_once __DIR__ . '/../includes/header.php';
               <td>
                 <a href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/modificarProducto.php?id=<?= urlencode((string)$p['idProducto']) ?>"
                    class="btn-outline btn-sm"
-                   style="color:var(--rojo);border-color:var(--rojo);">Editar</a>
+                   style="color:var(--rojo-texto);border-color:var(--rojo);">Editar</a>
               </td>
               <td>
                 <span class="card-badge badge-<?= $badgeMap[$p['estado']] ?? 'mixto' ?>">

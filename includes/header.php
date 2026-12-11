@@ -62,7 +62,7 @@ if ($_logueado) {
 
   <div class="nav-acciones">
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/ayudas/consultarFAQ.php"
-       class="btn-icono" title="Ayuda">?</a>
+       class="btn-icono" title="Ayuda" aria-label="Ayuda">?</a>
 
     <?php if ($_logueado): ?>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/configuracion/configuracion.php"
@@ -71,7 +71,8 @@ if ($_logueado) {
       </a>
 
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/notificaciones/notificaciones.php"
-         class="btn-icono" title="Notificaciones">
+         class="btn-icono" title="Notificaciones"
+         aria-label="Notificaciones<?= $_notifNoLeidas > 0 ? " ({$_notifNoLeidas} sin leer)" : "" ?>">
         🔔<?= $_notifNoLeidas > 0
             ? "<sup style='font-size:.6rem;background:red;border-radius:50%;padding:1px 4px;'>{$_notifNoLeidas}</sup>"
             : '' ?>

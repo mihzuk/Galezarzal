@@ -107,14 +107,14 @@ require_once __DIR__ . '/../includes/header.php';
 
     <form method="POST">
       <div class="form-group">
-        <label>Nombre del producto *</label>
-        <input type="text" name="nomProducto" required minlength="2" maxlength="80"
+        <label for="campo-nomProducto">Nombre del producto *</label>
+        <input id="campo-nomProducto" type="text" name="nomProducto" required minlength="2" maxlength="80"
                value="<?= htmlspecialchars($producto['nomProducto']) ?>">
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Categoría *</label>
-          <select name="idcategoria" required>
+          <label for="campo-idcategoria">Categoría *</label>
+          <select id="campo-idcategoria" name="idcategoria" required>
             <?php foreach ($categorias as $c): ?>
             <option value="<?= $c['idcategoria'] ?>"
               <?= $producto['idcategoria'] == $c['idcategoria'] ? 'selected' : '' ?>>
@@ -124,8 +124,8 @@ require_once __DIR__ . '/../includes/header.php';
           </select>
         </div>
         <div class="form-group">
-          <label>Sección</label>
-          <select name="seccion">
+          <label for="campo-seccion">Sección</label>
+          <select id="campo-seccion" name="seccion">
             <option value="">Selecciona…</option>
             <?php foreach ($secciones as $s): ?>
             <option value="<?= $s ?>" <?= $producto['seccion'] === $s ? 'selected' : '' ?>><?= $s ?></option>
@@ -134,32 +134,32 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
       </div>
       <div class="form-group">
-        <label>Descripción</label>
-        <textarea name="describProducto" rows="3" maxlength="200"><?= htmlspecialchars($producto['describProducto'] ?? '') ?></textarea>
+        <label for="campo-describProducto">Descripción</label>
+        <textarea id="campo-describProducto" name="describProducto" rows="3" maxlength="200"><?= htmlspecialchars($producto['describProducto'] ?? '') ?></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Precio (COP) *</label>
-          <input type="number" name="precio" min="1" max="99999999" step="any" placeholder="Ej: 45000"
+          <label for="campo-precio">Precio (COP) *</label>
+          <input id="campo-precio" type="number" name="precio" min="1" max="99999999" step="any" placeholder="Ej: 45000"
                  required value="<?= htmlspecialchars((string)$producto['precio']) ?>">
         </div>
         <div class="form-group">
-          <label>Tallas</label>
-          <input type="text" name="talla" placeholder="S, M, L" maxlength="30" value="<?= htmlspecialchars($producto['talla'] ?? '') ?>">
+          <label for="campo-talla">Tallas</label>
+          <input id="campo-talla" type="text" name="talla" placeholder="S, M, L" maxlength="30" value="<?= htmlspecialchars($producto['talla'] ?? '') ?>">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Estado</label>
-          <select name="estado">
+          <label for="campo-estado">Estado</label>
+          <select id="campo-estado" name="estado">
             <?php foreach ($estados as $k => $v): ?>
             <option value="<?= $k ?>" <?= $producto['estado'] === $k ? 'selected' : '' ?>><?= $v ?></option>
             <?php endforeach; ?>
           </select>
         </div>
         <div class="form-group">
-          <label>URLs de fotos <span style="font-weight:400;color:#aaa;">(separadas por coma)</span></label>
-          <input type="text" name="fotosUrl" value="<?= htmlspecialchars($fotosActuales) ?>"
+          <label for="campo-fotosUrl">URLs de fotos <span style="font-weight:400;color:#aaa;">(separadas por coma)</span></label>
+          <input id="campo-fotosUrl" type="text" name="fotosUrl" value="<?= htmlspecialchars($fotosActuales) ?>"
                  placeholder="https://i.imgur.com/foto1.jpg">
         </div>
       </div>
@@ -170,7 +170,7 @@ require_once __DIR__ . '/../includes/header.php';
     </form>
 
     <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid #eee;">
-      <p style="font-size:.85rem;color:var(--gris);margin-bottom:.75rem;">Zona de peligro</p>
+      <p style="font-size:.85rem;color:var(--gris-texto);margin-bottom:.75rem;">Zona de peligro</p>
       <form method="POST" onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
         <input type="hidden" name="eliminar" value="1">
         <button type="submit" class="btn-peligro">Eliminar producto</button>

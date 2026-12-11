@@ -62,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
   <div class="form-wrap" style="max-width:540px;">
     <h2 class="form-titulo">Crear cuenta en <?= htmlspecialchars(nombreSitio()) ?></h2>
-    <p style="font-size:.88rem;color:var(--gris);margin-bottom:1.25rem;">
+    <p style="font-size:.88rem;color:var(--gris-texto);margin-bottom:1.25rem;">
       Regístrate como comprador para guardar favoritos y contactar vendedores.
     </p>
     <?php if ($registroCerrado && !$exito): ?>
@@ -70,7 +70,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
   <?php if ($exito): ?>
-      <div class="alerta alerta-exito">¡Cuenta creada con éxito! <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/ingresarCuenta.php" style="color:var(--rojo);font-weight:600;">Iniciar sesión</a></div>
+      <div class="alerta alerta-exito">¡Cuenta creada con éxito! <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/ingresarCuenta.php" style="color:var(--rojo-texto);font-weight:600;">Iniciar sesión</a></div>
     <?php endif; ?>
     <?php if ($error): ?>
       <div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div>
@@ -80,39 +80,39 @@ require_once __DIR__ . '/../includes/header.php';
     <form method="POST">
       <div class="form-row">
         <div class="form-group">
-          <label>Nombres *</label>
-          <input type="text" name="primerNombre" placeholder="María" required minlength="2" maxlength="50" value="<?= htmlspecialchars($_POST['primerNombre'] ?? '') ?>">
+          <label for="campo-primerNombre">Nombres *</label>
+          <input id="campo-primerNombre" type="text" name="primerNombre" placeholder="María" required minlength="2" maxlength="50" value="<?= htmlspecialchars($_POST['primerNombre'] ?? '') ?>">
         </div>
         <div class="form-group">
-          <label>Apellidos *</label>
-          <input type="text" name="primerApellido" placeholder="Ospina" required minlength="2" maxlength="50" value="<?= htmlspecialchars($_POST['primerApellido'] ?? '') ?>">
+          <label for="campo-primerApellido">Apellidos *</label>
+          <input id="campo-primerApellido" type="text" name="primerApellido" placeholder="Ospina" required minlength="2" maxlength="50" value="<?= htmlspecialchars($_POST['primerApellido'] ?? '') ?>">
         </div>
       </div>
       <div class="form-group">
-        <label>Usuario *</label>
-        <input type="text" name="username" placeholder="mariaospina" required minlength="3" maxlength="30"
+        <label for="campo-username">Usuario *</label>
+        <input id="campo-username" type="text" name="username" placeholder="mariaospina" required minlength="3" maxlength="30"
                pattern="[A-Za-z0-9._]+" title="Letras, números, punto y guion bajo. Sin espacios."
                value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
       </div>
       <div class="form-group">
-        <label>Correo electrónico *</label>
-        <input type="email" name="email" placeholder="tu@correo.com" required maxlength="100" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
+        <label for="campo-email">Correo electrónico *</label>
+        <input id="campo-email" type="email" name="email" placeholder="tu@correo.com" required maxlength="100" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
       </div>
       <div class="form-group">
-        <label>Teléfono</label>
-        <input type="tel" name="celular" placeholder="+57 300 123 4567" maxlength="20"
+        <label for="campo-celular">Teléfono</label>
+        <input id="campo-celular" type="tel" name="celular" placeholder="+57 300 123 4567" maxlength="20"
                pattern="(\+?57[\s\-]?)?3\d{2}[\s\-]?\d{3}[\s\-]?\d{4}"
                title="Celular colombiano de 10 dígitos que empiece por 3. Ej: 300 123 4567"
                value="<?= htmlspecialchars($_POST['celular'] ?? '') ?>">
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Contraseña *</label>
-          <input type="password" name="password" placeholder="········" required minlength="6" maxlength="72">
+          <label for="campo-password">Contraseña *</label>
+          <input id="campo-password" type="password" name="password" placeholder="········" required minlength="6" maxlength="72">
         </div>
         <div class="form-group">
-          <label>Confirmar contraseña *</label>
-          <input type="password" name="confirmPassword" placeholder="········" required minlength="6" maxlength="72">
+          <label for="campo-confirmPassword">Confirmar contraseña *</label>
+          <input id="campo-confirmPassword" type="password" name="confirmPassword" placeholder="········" required minlength="6" maxlength="72">
         </div>
       </div>
       <div class="form-acciones">

@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
   <div class="form-wrap">
     <h2 class="form-titulo">Restablecer contraseña</h2>
-    <p style="font-size:.88rem;color:var(--gris);margin-bottom:1.25rem;">
+    <p style="font-size:.88rem;color:var(--gris-texto);margin-bottom:1.25rem;">
       Ingresa tu correo electrónico y te enviaremos instrucciones para restablecer tu contraseña.
     </p>
     <?php if ($mensaje): ?>
@@ -73,8 +73,8 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
     <form method="POST">
       <div class="form-group">
-        <label>Correo electrónico</label>
-        <input type="email" name="email" placeholder="tucorreo@correo.com" maxlength="100" required>
+        <label for="campo-email">Correo electrónico</label>
+        <input id="campo-email" type="email" name="email" placeholder="tucorreo@correo.com" maxlength="100" required>
       </div>
       <div class="form-acciones">
         <button type="submit" class="btn-primary">Enviar instrucciones</button>

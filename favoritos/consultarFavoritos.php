@@ -81,10 +81,10 @@ require_once __DIR__ . '/../includes/header.php';
           <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['catPrincipal'] ?? 'Mixto') ?></span>
           <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $loc['idLocal'] ?>" style="display:block;text-decoration:none;color:inherit;">
             <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>
-            <p style="margin:.3rem 0;font-size:.82rem;color:var(--gris);">
+            <p style="margin:.3rem 0;font-size:.82rem;color:var(--gris-texto);">
               <?= htmlspecialchars(substr($loc['describLocal'] ?? '', 0, 60)) ?>…
             </p>
-            <p style="font-size:.78rem;color:var(--gris);">📍 <?= htmlspecialchars($loc['ubiLocal'] ?? '') ?></p>
+            <p style="font-size:.78rem;color:var(--gris-texto);">📍 <?= htmlspecialchars($loc['ubiLocal'] ?? '') ?></p>
           </a>
           <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;">
             <?php if (!empty($loc['urlWhatsapp'])): ?>
@@ -114,8 +114,8 @@ require_once __DIR__ . '/../includes/header.php';
           <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>" style="display:block;color:inherit;">
             <?= imagenProductoHtml($pf[0] ?? '', '', 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
             <h3 style="font-size:.95rem;"><?= htmlspecialchars($p['nomProducto']) ?></h3>
-            <p style="color:var(--rojo);font-weight:700;">$<?= number_format($p['precio'], 0, ',', '.') ?></p>
-            <p style="font-size:.78rem;color:var(--gris);"><?= htmlspecialchars($p['nomLocal']) ?></p>
+            <p style="color:var(--rojo-texto);font-weight:700;">$<?= number_format($p['precio'], 0, ',', '.') ?></p>
+            <p style="font-size:.78rem;color:var(--gris-texto);"><?= htmlspecialchars($p['nomLocal']) ?></p>
           </a>
           <form method="POST" style="margin-top:.75rem;" onsubmit="return confirm('¿Quitar de favoritos?');">
             <input type="hidden" name="idProducto" value="<?= (int)$p['idProducto'] ?>">

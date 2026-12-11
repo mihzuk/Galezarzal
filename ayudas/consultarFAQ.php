@@ -105,7 +105,7 @@ require_once __DIR__ . '/../includes/header.php';
     <details style="background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;">
       <summary style="padding:1rem 1.25rem;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
         <?= htmlspecialchars($preg) ?>
-        <span style="font-size:1.1rem;color:var(--rojo);">+</span>
+        <span style="font-size:1.1rem;color:var(--rojo-texto);">+</span>
       </summary>
       <p style="padding:.75rem 1.25rem 1rem;color:#555;font-size:.9rem;line-height:1.6;border-top:1px solid #f0f0f0;">
         <?= htmlspecialchars($resp) ?>
@@ -129,24 +129,24 @@ require_once __DIR__ . '/../includes/header.php';
       <form method="POST">
         <div class="form-row">
           <div class="form-group">
-            <label>Tu nombre *</label>
-            <input type="text" name="nombre" required
+            <label for="campo-nombre">Tu nombre *</label>
+            <input id="campo-nombre" type="text" name="nombre" required
                    value="<?= htmlspecialchars($_POST['nombre'] ?? ($_SESSION['nombre'] ?? '')) ?>">
           </div>
           <div class="form-group">
-            <label>Correo electrónico *</label>
-            <input type="email" name="email" required
+            <label for="campo-email">Correo electrónico *</label>
+            <input id="campo-email" type="email" name="email" required
                    value="<?= htmlspecialchars($_POST['email'] ?? ($_SESSION['email'] ?? '')) ?>">
           </div>
         </div>
         <div class="form-group">
-          <label>Asunto</label>
-          <input type="text" name="asunto" placeholder="Problema con mi local, sugerencia, etc."
+          <label for="campo-asunto">Asunto</label>
+          <input id="campo-asunto" type="text" name="asunto" placeholder="Problema con mi local, sugerencia, etc."
                  value="<?= htmlspecialchars($_POST['asunto'] ?? '') ?>">
         </div>
         <div class="form-group">
-          <label>Mensaje *</label>
-          <textarea name="mensaje" rows="4" required
+          <label for="campo-mensaje">Mensaje *</label>
+          <textarea id="campo-mensaje" name="mensaje" rows="4" required
                     placeholder="Cuéntanos tu duda o problema con detalle…"><?= htmlspecialchars($_POST['mensaje'] ?? '') ?></textarea>
         </div>
         <button type="submit" class="btn-primary">Enviar mensaje</button>
