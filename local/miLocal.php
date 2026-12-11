@@ -38,8 +38,8 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div style="background:var(--oscuro);color:var(--blanco);padding:1.5rem 2rem;">
-  <h1 style="font-size:1.5rem;text-transform:uppercase;"><?= htmlspecialchars($local['nomLocal']) ?></h1>
-  <p style="color:#aaa;font-size:.88rem;margin-top:.2rem;">Visualiza tu catálogo y consultas desde un solo lugar</p>
+  <h1 class="texto-2xl" style="text-transform:uppercase"><?= htmlspecialchars($local['nomLocal']) ?></h1>
+  <p class="texto-sm" style="color:#aaa;margin-top:.2rem">Visualiza tu catálogo y consultas desde un solo lugar</p>
 </div>
 
 <section class="seccion">
@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/header.php';
 
   <!-- Acciones rápidas -->
   <div style="margin-bottom:1.5rem;">
-    <strong style="font-size:.95rem;">Acciones rápidas</strong>
+    <strong class="texto-base">Acciones rápidas</strong>
     <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.6rem;">
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/agregarProducto.php" class="btn-primary">+ Agregar producto</a>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/configuracion/infoLocal.php" class="btn-outline">Editar información</a>
@@ -78,11 +78,10 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <!-- Catálogo -->
-  <h2 style="font-size:1rem;font-weight:700;margin-bottom:.75rem;">Tu catálogo</h2>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:.75rem">Tu catálogo</h2>
 
   <?php if (empty($productos)): ?>
-    <span aria-hidden="true"
-      style="display:block;font-size:2.5rem;margin-bottom:.75rem;">📦</span>
+    <span aria-hidden="true" class="icono-vacio" style="margin-bottom:.75rem">📦</span>
     <p class="text-gris">
       Aún no tienes productos en tu catálogo. Agrega el primero para que los compradores te encuentren.
     </p>
@@ -105,9 +104,9 @@ require_once __DIR__ . '/../includes/header.php';
             <tr>
               <td><?= htmlspecialchars($p['nomProducto']) ?></td>
               <td>$<?= number_format($p['precio'], 0, ',', '.') ?></td>
-              <td style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($p['talla'] ?? '—') ?></td>
+              <td class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($p['talla'] ?? '—') ?></td>
               <td>
-                <span class="card-badge badge-mixto" style="font-size:.7rem;">
+                <span class="card-badge badge-mixto">
                   <?= htmlspecialchars($p['seccion'] ?? '—') ?>
                 </span>
               </td>

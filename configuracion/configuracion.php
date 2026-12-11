@@ -71,13 +71,12 @@ require_once __DIR__ . '/../includes/header.php';
 
       <!-- Mini perfil -->
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;">
-        <div style="width:56px;height:56px;border-radius:50%;background:var(--rojo);color:var(--blanco);
-                    display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;">
+        <div class="texto-2xl" style="width:56px;height:56px;border-radius:50%;background:var(--rojo);color:var(--blanco); display:flex;align-items:center;justify-content:center;font-weight:700">
           <?= strtoupper(substr($usuario['primerNombre']??'G',0,1)) ?>
         </div>
         <div>
           <strong><?= htmlspecialchars(($usuario['primerNombre']??'').' '.($usuario['primerApellido']??'')) ?></strong>
-          <p style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($usuario['nomRol']??'Comprador') ?> desde <?= date('F Y', strtotime($usuario['fechaRegistro']??'now')) ?></p>
+          <p class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($usuario['nomRol']??'Comprador') ?> desde <?= date('F Y', strtotime($usuario['fechaRegistro']??'now')) ?></p>
         </div>
       </div>
 
@@ -113,9 +112,9 @@ require_once __DIR__ . '/../includes/header.php';
       </form>
 
       <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid #eee;">
-        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/eliminarCuenta.php" style="color:#c0392b;font-size:.85rem;">Eliminar mi cuenta</a>
+        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/eliminarCuenta.php" class="texto-sm" style="color:#c0392b">Eliminar mi cuenta</a>
         &nbsp;·&nbsp;
-        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/includes/aut_logout.php" style="color:var(--gris-texto);font-size:.85rem;">Cerrar sesión</a>
+        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/includes/aut_logout.php" class="texto-sm" style="color:var(--gris-texto)">Cerrar sesión</a>
       </div>
     </div>
   </main>

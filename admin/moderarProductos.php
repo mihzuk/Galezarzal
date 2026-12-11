@@ -73,8 +73,8 @@ require_once __DIR__ . '/../includes/header.php';
           <?php foreach ($productos as $p): ?>
           <tr>
             <td><?= htmlspecialchars($p['nomProducto']) ?><br>
-                <small style="color:var(--gris-texto);font-size:.75rem;"><?= htmlspecialchars($p['nomCategoria']) ?></small></td>
-            <td style="font-size:.85rem;"><?= htmlspecialchars($p['nomLocal']) ?></td>
+                <small class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($p['nomCategoria']) ?></small></td>
+            <td class="texto-sm"><?= htmlspecialchars($p['nomLocal']) ?></td>
             <td style="font-weight:700;color:var(--rojo-texto);">$<?= number_format($p['precio'],0,',','.') ?></td>
             <td><span class="card-badge badge-<?= $badgeMap[$p['estado']]??'mixto' ?>"><?= strtoupper($p['estado']) ?></span></td>
             <td>

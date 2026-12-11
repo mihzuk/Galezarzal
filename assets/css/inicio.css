@@ -15,8 +15,8 @@
   padding: 3.5rem 2rem 3rem;
 }
 .hero-inicio .hero-inner { max-width: 760px; }
-.hero-inicio h1 { font-size: 2.8rem; line-height: 1.15; margin-bottom: .9rem; }
-.hero-inicio .hero-texto { color: var(--gris-texto); font-size: 1.1rem; margin-bottom: 1.75rem; }
+.hero-inicio h1 { font-size: var(--texto-h1); line-height: 1.15; margin-bottom: .9rem; }
+.hero-inicio .hero-texto { color: var(--gris-texto); font-size: var(--texto-lg); margin-bottom: 1.75rem; }
 
 /* Buscador grande del encabezado: una píldora con el botón dentro */
 .buscador-inicio {
@@ -40,7 +40,7 @@
   outline: none;
   background: transparent;
   color: var(--oscuro);
-  font-size: 1.05rem;
+  font-size: var(--texto-base);
   text-overflow: ellipsis;
 }
 .buscador-inicio input::placeholder { color: var(--gris); opacity: 1; }
@@ -53,7 +53,7 @@
   border-radius: 999px;
   background: var(--rojo-btn);
   color: var(--blanco);
-  font-size: 1rem;
+  font-size: var(--texto-base);
   font-weight: 700;
   cursor: pointer;
 }
@@ -68,12 +68,12 @@
   background: var(--rojo-btn);
   border-color: var(--rojo-btn);
   color: var(--blanco);
-  font-size: 1.05rem;
+  font-size: var(--texto-base);
   font-weight: 700;
 }
 .hero-inicio .btn-primary:hover { background: var(--rojo-btn-hover); border-color: var(--rojo-btn-hover); opacity: 1; }
 /* Un solo botón rojo por zona (#66): en el hero el rojo es «Buscar»; «Explorar locales» va como secundario */
-.hero-inicio .btn-outline { min-height: 44px; padding: .8rem 2rem; font-size: 1.05rem; font-weight: 700; border-color: var(--blanco); }
+.hero-inicio .btn-outline { min-height: 44px; padding: .8rem 2rem; font-size: var(--texto-base); font-weight: 700; border-color: var(--blanco); }
 .enlace-local {
   display: inline-flex;
   align-items: center;
@@ -90,7 +90,7 @@
 .hero-inicio .cifras {
   margin: 1.75rem 0 0;
   color: var(--gris-texto);
-  font-size: 1rem;
+  font-size: var(--texto-base);
   font-weight: 600;
   letter-spacing: .3px;
 }
@@ -121,8 +121,8 @@
   color: var(--blanco);
   font-weight: 700;
 }
-.paso strong { display: block; font-size: 1.05rem; }
-.paso p { margin-top: .35rem; color: var(--gris-texto); font-size: 1rem; line-height: 1.5; }
+.paso strong { display: block; font-size: var(--texto-lg); }
+.paso p { margin-top: .35rem; color: var(--gris-texto); font-size: var(--texto-base); line-height: 1.5; }
 
 /* Compra por categoría (#58): seis tarjetas; dos columnas en el celular */
 .categorias-inicio {
@@ -162,8 +162,8 @@
 /* Celular: el buscador sigue en una sola fila, con el botón más compacto */
 @media (max-width: 768px) {
   .hero-inicio { padding: 2rem 1rem 2rem; }
-  .hero-inicio h1 { font-size: 1.9rem; }
-  .hero-inicio .hero-texto { font-size: 1rem; }
+  .hero-inicio h1 { font-size: var(--texto-h1); }
+  .hero-inicio .hero-texto { font-size: var(--texto-lg); }
   .buscador-inicio input { padding: 0 .9rem; }
   .buscador-inicio button { padding: 0 1.15rem; }
   .hero-inicio .hero-btns { flex-direction: column; align-items: stretch; gap: .5rem; }

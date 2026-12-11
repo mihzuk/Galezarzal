@@ -54,8 +54,8 @@ require_once __DIR__ . '/../includes/header.php';
           <tr>
             <td><?= htmlspecialchars($p['nomProducto']) ?></td>
             <td>$<?= number_format($p['precio'],0,',','.') ?></td>
-            <td style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($p['talla']??'—') ?></td>
-            <td><span class="card-badge badge-mixto" style="font-size:.72rem;"><?= htmlspecialchars($p['seccion']??'—') ?></span></td>
+            <td class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($p['talla']??'—') ?></td>
+            <td><span class="card-badge badge-mixto"><?= htmlspecialchars($p['seccion']??'—') ?></span></td>
             <td><span class="card-badge badge-<?= $badgeMap[$p['estado']] ?? 'mixto' ?>"><?= $labelMap[$p['estado']] ?? strtoupper($p['estado']) ?></span></td>
             <td>
               <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/modificarProducto.php?id=<?= $p['idProducto'] ?>" class="btn-outline btn-sm">Editar</a>

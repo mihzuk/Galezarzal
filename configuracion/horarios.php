@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php if ($error): ?><div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
       <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
       <form method="POST">
-        <p style="font-weight:600;color:var(--rojo-texto);font-size:.88rem;margin-bottom:.5rem;">Días disponibles</p>
+        <p class="texto-sm" style="font-weight:600;color:var(--rojo-texto);margin-bottom:.5rem">Días disponibles</p>
         <div class="dias-grid">
           <?php foreach ($diasSemana as $d): ?>
           <label class="dia-btn <?= isset($diasActivos[$d]) ? 'activo' : '' ?>"

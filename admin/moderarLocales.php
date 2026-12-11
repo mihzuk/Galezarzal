@@ -64,10 +64,10 @@ require_once __DIR__ . '/../includes/header.php';
           <?php foreach ($locales as $l): ?>
           <tr>
             <td><strong><?= htmlspecialchars($l['nomLocal']) ?></strong><br>
-                <small style="color:var(--gris-texto);font-size:.78rem;"><?= htmlspecialchars(substr($l['describLocal'] ?? '', 0, 50)) ?>…</small></td>
-            <td style="font-size:.85rem;"><?= htmlspecialchars($l['nomVendedor']) ?></td>
-            <td style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($l['ubiLocal'] ?? '—') ?></td>
-            <td style="font-size:.8rem;color:var(--gris-texto);"><?= date('d/m/Y', strtotime($l['fechaRegistro'] ?? 'now')) ?></td>
+                <small class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars(substr($l['describLocal'] ?? '', 0, 50)) ?>…</small></td>
+            <td class="texto-sm"><?= htmlspecialchars($l['nomVendedor']) ?></td>
+            <td class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($l['ubiLocal'] ?? '—') ?></td>
+            <td class="texto-sm" style="color:var(--gris-texto)"><?= date('d/m/Y', strtotime($l['fechaRegistro'] ?? 'now')) ?></td>
             <td>
               <form method="POST" style="display:flex;gap:.4rem;flex-wrap:wrap;">
                 <input type="hidden" name="idLocal" value="<?= $l['idLocal'] ?>">

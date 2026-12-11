@@ -54,7 +54,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="config-panel">
       <div class="flex-between mb-2">
         <h2>Mensajes de contacto</h2>
-        <span style="font-size:.85rem;color:var(--gris-texto);"><?= count($mensajes) ?> mostrados</span>
+        <span class="texto-sm" style="color:var(--gris-texto)"><?= count($mensajes) ?> mostrados</span>
       </div>
 
       <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
@@ -74,17 +74,17 @@ require_once __DIR__ . '/../includes/header.php';
           <tbody>
           <?php foreach ($mensajes as $m): ?>
           <tr>
-            <td style="font-size:.8rem;color:var(--gris-texto);white-space:nowrap;">
+            <td class="texto-sm" style="color:var(--gris-texto);white-space:nowrap">
               <?= date('d/m/Y', strtotime($m['fecha'])) ?><br><?= date('H:i', strtotime($m['fecha'])) ?>
             </td>
-            <td style="font-size:.85rem;">
+            <td class="texto-sm">
               <strong><?= htmlspecialchars($m['nombre']) ?></strong><br>
               <a href="mailto:<?= htmlspecialchars($m['email']) ?>"><?= htmlspecialchars($m['email']) ?></a>
               <?php if ($m['username']): ?>
                 <br><small style="color:var(--gris-texto);">Usuario: <?= htmlspecialchars($m['username']) ?></small>
               <?php endif; ?>
             </td>
-            <td style="font-size:.85rem;max-width:380px;">
+            <td class="texto-sm" style="max-width:380px">
               <strong><?= htmlspecialchars($m['asunto'] ?: '(sin asunto)') ?></strong>
               <div style="margin-top:.25rem;line-height:1.5;"><?= nl2br(htmlspecialchars($m['mensaje'])) ?></div>
             </td>

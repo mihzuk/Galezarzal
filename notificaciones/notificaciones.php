@@ -40,8 +40,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <section class="seccion" style="max-width:720px;">
   <div class="flex-between mb-2">
-    <h1 style="font-size:1.3rem;font-weight:700;">
-      Notificaciones <?php if ($noLeidas): ?><sup style="font-size:.7rem;background:var(--rojo);color:#fff;border-radius:10px;padding:1px 6px;"><?= $noLeidas ?></sup><?php endif; ?>
+    <h1 class="texto-2xl" style="font-weight:700">
+      Notificaciones <?php if ($noLeidas): ?><sup class="texto-xs" style="background:var(--rojo);color:#fff;border-radius:10px;padding:1px 6px"><?= $noLeidas ?></sup><?php endif; ?>
     </h1>
     <?php if ($noLeidas): ?>
     <form method="POST">
@@ -52,7 +52,7 @@ require_once __DIR__ . '/../includes/header.php';
 
   <?php if (empty($notifs)): ?>
     <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
-      <span aria-hidden="true" style="display:block;font-size:2.5rem;">🔔</span>
+      <span aria-hidden="true" class="icono-vacio">🔔</span>
       <p>Todavía no tienes notificaciones.</p>
       <p>Aquí encontrarás las novedades de Galezarzal.</p>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
@@ -68,8 +68,8 @@ require_once __DIR__ . '/../includes/header.php';
     <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;
                 border-bottom:1px solid #eee;<?= !$leida ? 'border-left:3px solid var(--rojo);background:var(--crema);' : '' ?>">
       <div style="flex:1;">
-        <p style="font-size:.9rem;<?= $leida ? '' : 'font-weight:600;' ?>"><?= htmlspecialchars($n['mensaje']) ?></p>
-        <p style="font-size:.78rem;color:var(--gris-texto);margin-top:.2rem;">
+        <p class="texto-base" style="<?= $leida ? '' : 'font-weight:600;' ?>"><?= htmlspecialchars($n['mensaje']) ?></p>
+        <p class="texto-sm" style="color:var(--gris-texto);margin-top:.2rem">
           <?= date('d/m/Y H:i', strtotime($n['fecha'] ?? 'now')) ?>
         </p>
       </div>
@@ -80,10 +80,10 @@ require_once __DIR__ . '/../includes/header.php';
         <?php if (!$leida): ?>
         <form method="POST">
           <input type="hidden" name="idNotif" value="<?= $n['idNotificacion'] ?>">
-          <button type="submit" class="btn-gris btn-sm" style="font-size:.75rem;">✓</button>
+          <button type="submit" class="btn-gris btn-sm texto-sm">✓</button>
         </form>
         <?php else: ?>
-          <span style="color:var(--gris-texto);font-size:.75rem;">Leída</span>
+          <span class="texto-sm" style="color:var(--gris-texto)">Leída</span>
         <?php endif; ?>
       </div>
     </div>
