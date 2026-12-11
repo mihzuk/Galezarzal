@@ -26,6 +26,14 @@ final class ImagenesTest extends TestCase
         self::assertStringContainsString('onerror="this.onerror=null;this.src=&quot;/galezarzal/assets/img/producto-sin-foto.svg&quot;;"', $html);
     }
 
+    public function testAgregaAtributosExtraSinPermitirOnerror(): void
+    {
+        $html = imagenProductoHtml('', 'Camisa', 'height:140px;', ['id' => 'foto-principal', 'onerror' => 'alert(1)']);
+
+        self::assertStringContainsString('id="foto-principal"', $html);
+        self::assertStringNotContainsString('alert(1)', $html);
+    }
+
     public function testEscapaElTextoAlternativo(): void
     {
         $html = imagenProductoHtml('', '"><script>', 'height:140px;');
