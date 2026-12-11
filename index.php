@@ -4,10 +4,18 @@
 // ============================================================
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/imagenes.php';
+require_once __DIR__ . '/includes/mapa.php';
 require_once __DIR__ . '/includes/aut_verifica.php';
 
 $paginaActiva = 'inicio';
 $tituloPagina = 'Inicio';
+
+// Locales en el plano de la Galería (#71)
+try {
+    $localesMapa = localesEnMapa(getDB());
+} catch (Exception $e) {
+    $localesMapa = [];
+}
 
 // Locales destacados (activos)
 $locales = [];
@@ -75,6 +83,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <?php // Estilos propios del inicio. Va aquí y no en header.php/style.css (archivos de Divis, ver docs/sprint-3-ramas.md). ?>
 <link rel="stylesheet" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/css/inicio.css">
+<link rel="stylesheet" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/css/mapa.css">
 
 <!-- HERO -->
 <section class="hero hero-inicio">
@@ -122,6 +131,21 @@ require_once __DIR__ . '/includes/header.php';
   </ul>
 </section>
 <?php endif; ?>
+
+<!-- RECORRE LA GALERÍA (#71) -->
+<section class="seccion">
+  <div class="mapa-inicio">
+    <div>
+      <h2 class="seccion-titulo">Recorre la <span>Galería</span></h2>
+      <p>Mira el plano de la Galería de Zarzal con los puestos numerados, encuentra los locales como los encuentras en persona y descubre cuáles están abiertos ahora.</p>
+      <a class="btn-primary" href="<?= htmlspecialchars(BASE_PATH) ?>/local/mapa.php">Abrir el mapa</a>
+    </div>
+    <a class="mapa-inicio-plano" href="<?= htmlspecialchars(BASE_PATH) ?>/local/mapa.php"
+       aria-label="Abrir el mapa de la Galería (<?= count($localesMapa) ?> locales en el plano)">
+      <?= svgMapa($localesMapa, false) ?>
+    </a>
+  </div>
+</section>
 
 <!-- CÓMO FUNCIONA -->
 <section class="seccion como-funciona">
