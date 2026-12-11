@@ -5,6 +5,7 @@
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/imagenes.php';
 require_once __DIR__ . '/includes/mapa.php';
+require_once __DIR__ . '/includes/tarjetas.php';
 require_once __DIR__ . '/includes/aut_verifica.php';
 
 $paginaActiva = 'inicio';
@@ -17,29 +18,17 @@ try {
     $localesMapa = [];
 }
 
-// Locales destacados (activos)
+// Locales destacados: los más recientes, con su tarjeta (#59)
 $locales = [];
 try {
     $st = getDB()->query(
-        "SELECT l.idLocal, l.nomLocal, l.describLocal, l.ubiLocal,
-                c.nomCategoria,
-                (SELECT p.fotosUrl
-                 FROM producto p
-                 WHERE p.idLocal = l.idLocal
-                   AND p.estado = 'disponible'
-                   AND p.fotosUrl IS NOT NULL
-                 ORDER BY p.idProducto
-                 LIMIT 1) AS fotosUrl
+        "SELECT l.idLocal, l.nomLocal, l.ubiLocal
          FROM local l
-         JOIN categoria c ON c.idcategoria = (
-             SELECT p.idcategoria FROM producto p
-             WHERE p.idLocal = l.idLocal LIMIT 1
-         )
          WHERE l.estado = 'activo'
          ORDER BY l.fechaRegistro DESC
          LIMIT 6"
     );
-    $locales = $st->fetchAll();
+    $locales = completarLocales(getDB(), $st->fetchAll());
 } catch(Exception $e) { /* sin locales */ }
 
 // Cifras reales del inicio (#57): solo locales activos y productos disponibles.
@@ -186,19 +175,7 @@ require_once __DIR__ . '/includes/header.php';
   <?php else: ?>
   <div class="cards-grid">
     <?php foreach ($locales as $loc): ?>
-    <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/verLocal.php?id=<?= urlencode((string)$loc['idLocal']) ?>" class="card">
-      <?php $fotosLocal = obtenerImagenesProducto($loc['fotosUrl'] ?? null); ?>
-      <?php if (!empty($fotosLocal)): ?>
-        <span class="card-foto card-foto-lg"><img class="foto-local-demo"
-             src="<?= htmlspecialchars($fotosLocal[0], ENT_QUOTES, 'UTF-8') ?>"
-             alt="<?= htmlspecialchars($loc['nomLocal'], ENT_QUOTES, 'UTF-8') ?>"
-             width="400" height="300"
-             loading="lazy" decoding="async"></span>
-      <?php endif; ?>
-      <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['nomCategoria'] ?? 'Mixto') ?></span>
-      <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>
-      <p><?= htmlspecialchars($loc['describLocal'] ?? '') ?></p>
-    </a>
+    <?= tarjetaLocalHtml($loc) ?>
     <?php endforeach; ?>
   </div>
   <?php endif; ?>

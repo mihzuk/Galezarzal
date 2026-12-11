@@ -112,6 +112,7 @@ erDiagram
         enum estado "disponible, agotado, inactivo"
         decimal precio
         string seccion
+        datetime fechaPublicacion "opcional"
     }
     FAVORITO {
         int idFavorito PK

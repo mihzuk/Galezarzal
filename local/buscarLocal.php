@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
+require_once __DIR__ . '/../includes/tarjetas.php';
 
 $db      = getDB();
 $q       = trim($_GET['q']    ?? '');
@@ -49,8 +50,7 @@ $total    = (int)$stCount->fetchColumn();
 $totalPag = (int)ceil($total / $porPag);
 
 $stLocales = $db->prepare(
-    "SELECT l.*, v.nomVendedor,
-            (SELECT cat.nomCategoria FROM producto p JOIN categoria cat ON cat.idcategoria=p.idcategoria WHERE p.idLocal=l.idLocal LIMIT 1) AS catPrincipal
+    "SELECT l.idLocal, l.nomLocal, l.ubiLocal
      FROM local l
      JOIN vendedor v ON v.idVendedor = l.idVendedor
      $whereStr
@@ -59,7 +59,7 @@ $stLocales = $db->prepare(
 );
 
 $stLocales->execute($params);
-$locales = $stLocales->fetchAll();
+$locales = completarLocales($db, $stLocales->fetchAll());
 
 // Mapa de etiquetas cortas para categorías
 $labelCorto = function(string $c): string {
@@ -76,27 +76,6 @@ $labelCorto = function(string $c): string {
     if (str_contains($c, 'deport'))  return 'Deportivo';
     if (str_contains($c, 'calzado')) return 'Calzado';
     return ucfirst($c);
-};
-
-$badgeCat = function(string $c): string {
-    $mapa = [
-        'mujer'   => 'mujer',
-        'hombre'  => 'hombre',
-        'niño'    => 'ninos',
-        'nino'    => 'ninos',
-        'acceso'  => 'acces',
-        'mixto'   => 'mixto',
-        'deport'  => 'mixto',
-        'calzado' => 'mixto'
-    ];
-
-    $cl = strtolower($c);
-
-    foreach ($mapa as $k => $v) {
-        if (str_contains($cl, $k)) return $v;
-    }
-
-    return 'mixto';
 };
 
 $paginaActiva = 'locales';
@@ -182,31 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="cards-grid">
 
       <?php foreach ($locales as $l): ?>
-
-        <a
-          href="<?= htmlspecialchars(BASE_PATH) ?>/local/verLocal.php?id=<?= urlencode((string)$l['idLocal']) ?>"
-          class="card"
-        >
-
-          <span class="card-badge badge-<?= $badgeCat($l['catPrincipal'] ?? 'mixto') ?>">
-            <?= htmlspecialchars($labelCorto($l['catPrincipal'] ?? 'Mixto')) ?>
-          </span>
-
-          <h3><?= htmlspecialchars($l['nomLocal']) ?></h3>
-
-          <p>
-            <?= htmlspecialchars(substr($l['describLocal'] ?? '', 0, 70)) ?>
-            <?= strlen($l['describLocal'] ?? '') > 70 ? '…' : '' ?>
-          </p>
-
-          <?php if ($l['ubiLocal']): ?>
-            <p class="texto-pequeno con-icono mt-1">
-              <?= icono('map-pin') ?><?= htmlspecialchars($l['ubiLocal']) ?>
-            </p>
-          <?php endif; ?>
-
-        </a>
-
+        <?= tarjetaLocalHtml($l) ?>
       <?php endforeach; ?>
 
     </div>

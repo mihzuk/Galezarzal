@@ -65,6 +65,7 @@ classDiagram
         +string talla
         +string seccion
         +string estado
+        +datetime fechaPublicacion
     }
     class Favorito {
         +int idFavorito

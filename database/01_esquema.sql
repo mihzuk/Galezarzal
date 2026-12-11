@@ -236,6 +236,7 @@ CREATE TABLE IF NOT EXISTS `producto` (
   `estado` enum('disponible','agotado','inactivo') NOT NULL DEFAULT 'disponible',
   `precio` decimal(10,2) NOT NULL CHECK (`precio` >= 0),
   `seccion` varchar(50) DEFAULT NULL,
+  `fechaPublicacion` datetime DEFAULT NULL, -- con menos de 7 días la tarjeta dice «Nuevo» (#60)
   PRIMARY KEY (`idProducto`),
   KEY `IDX_Producto_idLocal` (`idLocal`),
   KEY `IDX_Producto_idcateg` (`idcategoria`),

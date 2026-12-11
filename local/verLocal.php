@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/imagenes.php';
 require_once __DIR__ . '/../includes/horarios.php';
+require_once __DIR__ . '/../includes/tarjetas.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 
@@ -25,14 +26,14 @@ if (!$local) {
     );
 }
 
-// Productos
+// Productos: los agotados también se ven, al final y en gris (#60)
 $stProd = $db->prepare(
-    "SELECT p.*, c.nomCategoria FROM producto p
+    "SELECT p.*, c.nomCategoria, ? AS nomLocal FROM producto p
      JOIN categoria c ON c.idcategoria=p.idcategoria
-     WHERE p.idLocal=? AND p.estado='disponible'
-     ORDER BY p.nomProducto"
+     WHERE p.idLocal=? AND p.estado IN ('disponible','agotado')
+     ORDER BY p.estado = 'agotado', p.nomProducto"
 );
-$stProd->execute([$idLocal]);
+$stProd->execute([$local['nomLocal'], $idLocal]);
 $productos = $stProd->fetchAll();
 
 // ¿Es favorito del usuario actual?
@@ -74,7 +75,8 @@ if (!empty($local['urlWhatsapp'])) {
 // Vista previa al compartir: foto de un producto, nombre y descripción (#63)
 $fotosPrimerProducto = $productos ? obtenerImagenesProducto($productos[0]['fotosUrl'] ?? null) : [];
 $imagenCompartir = $fotosPrimerProducto[0] ?? '';
-$totalProductos = count($productos);
+$totalProductos = count(array_filter($productos, static fn($p) => $p['estado'] === 'disponible'));
+$guardados = sesionActiva() ? productosGuardados($db, (int)$_SESSION['iduser']) : [];
 $descripcionPagina = (trim((string)($local['describLocal'] ?? '')) !== '' ? $local['describLocal'] : 'Local de la Galería de Zarzal.')
     . ' ' . ($totalProductos > 0 ? $totalProductos . ($totalProductos === 1 ? ' producto' : ' productos') . ' en su catálogo.' : '');
 $tituloCompartir = $local['nomLocal'] . ' — Galería de Zarzal';
@@ -173,47 +175,9 @@ require_once __DIR__ . '/../includes/header.php';
   <?php else: ?>
 
     <div class="cards-grid">
-
       <?php foreach ($productos as $p): ?>
-
-        <!-- Enlace con ruta configurable -->
-        <a
-          href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/catalogo.php?id=<?= urlencode((string)$p['idProducto']) ?>"
-          class="card card-producto"
-        >
-
-          <?php $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
-          <span class="card-foto"><?= imagenProductoHtml($fotos[0] ?? '', $p['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
-
-          <span class="card-badge badge-mixto badge-sm">
-            <?= htmlspecialchars($p['seccion'] ?? '') ?>
-          </span>
-
-          <h3>
-            <?= htmlspecialchars($p['nomProducto']) ?>
-          </h3>
-
-          <p class="precio">
-            $<?= number_format($p['precio'], 0, ',', '.') ?>
-          </p>
-
-          <?php if ($p['estado'] === 'agotado'): ?>
-
-            <span class="card-badge badge-agotado">
-              AGOTADO
-            </span>
-
-          <?php else: ?>
-
-            <p class="texto-pequeno">
-              Tallas: <?= htmlspecialchars($p['talla'] ?? 'Única') ?>
-            </p>
-
-          <?php endif; ?>
-        </a>
-
+        <?= tarjetaProductoHtml($p, ['guardado' => sesionActiva() ? isset($guardados[(int)$p['idProducto']]) : null]) ?>
       <?php endforeach; ?>
-
     </div>
 
   <?php endif; ?>

@@ -79,12 +79,12 @@ if ($_logueado) {
 
   <div class="nav-acciones">
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/ayudas/consultarFAQ.php"
-       class="btn-icono" title="Ayuda" aria-label="Ayuda"><?= icono('circle-help') ?></a>
+       class="btn-icono btn-ayuda" title="Ayuda" aria-label="Ayuda"><?= icono('circle-help') ?></a>
 
     <?php if ($_logueado): ?>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/configuracion/configuracion.php"
-         class="btn-user">
-        <?= htmlspecialchars($_nomUsuario) ?>
+         class="btn-user" title="<?= htmlspecialchars($_nomUsuario) ?>">
+        <span class="btn-user-nombre"><?= htmlspecialchars($_nomUsuario) ?></span>
       </a>
 
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/notificaciones/notificaciones.php"

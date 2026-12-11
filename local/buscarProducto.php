@@ -1,14 +1,13 @@
 <?php
 // GALEZARZAL - Búsqueda de productos (Issue #9)
 require_once __DIR__ . '/../includes/config.php';
-require_once __DIR__ . '/../includes/imagenes.php';
+require_once __DIR__ . '/../includes/tarjetas.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 
 $db = getDB();
 $q = trim($_GET['q'] ?? '');
 
-$sql = "SELECT p.idProducto, p.nomProducto, p.precio,
-               p.fotosUrl, l.nomLocal
+$sql = "SELECT p.*, l.nomLocal
         FROM producto p
         JOIN local l ON l.idLocal = p.idLocal
         WHERE p.estado = 'disponible'
@@ -26,6 +25,7 @@ $sql .= " ORDER BY p.nomProducto ASC";
 $st = $db->prepare($sql);
 $st->execute($params);
 $productos = $st->fetchAll();
+$guardados = sesionActiva() ? productosGuardados($db, (int)$_SESSION['iduser']) : [];
 
 // El menú marca «Productos» al buscar productos (#53).
 $paginaActiva = 'productos';
@@ -62,26 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php else: ?>
         <div class="cards-grid">
             <?php foreach ($productos as $p): ?>
-                <?php
-                $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null);
-                $foto = is_array($fotos) ? ($fotos[0] ?? '') : '';
-                ?>
-
-                <a href="<?= BASE_PATH ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>"
-                   class="card card-producto">
-
-                    <span class="card-foto card-foto-lg"><?= imagenProductoHtml($foto, $p['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
-
-                    <h3><?= htmlspecialchars($p['nomProducto'], ENT_QUOTES, 'UTF-8') ?></h3>
-
-                    <p class="precio">
-                        $<?= number_format($p['precio'], 0, ',', '.') ?>
-                    </p>
-
-                    <p class="text-gris">
-                        <?= htmlspecialchars($p['nomLocal'], ENT_QUOTES, 'UTF-8') ?>
-                    </p>
-                </a>
+                <?= tarjetaProductoHtml($p, ['guardado' => sesionActiva() ? isset($guardados[(int)$p['idProducto']]) : null]) ?>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

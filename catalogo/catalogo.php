@@ -4,6 +4,7 @@
 // ============================================================
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/imagenes.php';
+require_once __DIR__ . '/../includes/tarjetas.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 
@@ -24,12 +25,12 @@ if (!$producto) mostrarError('Producto no encontrado', 'Este producto no está d
 
 // Otros productos del mismo local
 $stOtros = $db->prepare(
-    "SELECT idProducto, nomProducto, precio, fotosUrl, talla, estado
-     FROM producto
-     WHERE idLocal = ? AND idProducto != ? AND estado = 'disponible'
+    "SELECT p.*, ? AS nomLocal
+     FROM producto p
+     WHERE p.idLocal = ? AND p.idProducto != ? AND p.estado = 'disponible'
      ORDER BY RAND() LIMIT 4"
 );
-$stOtros->execute([$producto['idLocal'], $idProducto]);
+$stOtros->execute([$producto['nomLocal'], $producto['idLocal'], $idProducto]);
 $otros = $stOtros->fetchAll();
 // ¿Es favorito del usuario actual?
 $esFavorito = false;
@@ -178,13 +179,9 @@ require_once __DIR__ . '/../includes/header.php';
   <div class="mas-del-local">
     <h2>Más de <span><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
     <div class="cards-grid">
+      <?php $guardados = sesionActiva() ? productosGuardados($db, (int)$_SESSION['iduser']) : []; ?>
       <?php foreach ($otros as $o): ?>
-      <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
-      <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card card-producto">
-        <span class="card-foto card-foto-sm"><?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
-        <h3><?= htmlspecialchars($o['nomProducto']) ?></h3>
-        <p class="precio">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
-      </a>
+      <?= tarjetaProductoHtml($o, ['guardado' => sesionActiva() ? isset($guardados[(int)$o['idProducto']]) : null]) ?>
       <?php endforeach; ?>
     </div>
   </div>
