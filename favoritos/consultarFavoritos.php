@@ -65,39 +65,39 @@ require_once __DIR__ . '/../includes/header.php';
       <h2>Mis favoritos</h2>
 
       <?php if (empty($favoritos) && empty($favProductos)): ?>
-        <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
-          <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">♡</span>
-          <p>Toca ♡ en lo que te guste y lo encontrarás aquí.</p>
+        <div class="alerta alerta-info estado-vacio">
+          <?= icono('heart', 'estado-vacio-icono') ?>
+          <p>Toca «Guardar» en lo que te guste y lo encontrarás aquí.</p>
           <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/buscarLocal.php"
-             class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Explorar locales</a>
+             class="btn-primary btn-sm">Explorar locales</a>
         </div>
       <?php else: ?>
 
       <?php if (!empty($favoritos)): ?>
-      <h3 style="font-size:1rem;font-weight:700;margin:1rem 0 .75rem;">Locales favoritos</h3>
+      <h3 class="subtitulo subtitulo-sm">Locales favoritos</h3>
       <div class="cards-grid">
         <?php foreach ($favoritos as $loc): ?>
-        <div class="card" style="position:relative;">
+        <div class="card card-relativa">
           <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['catPrincipal'] ?? 'Mixto') ?></span>
-          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $loc['idLocal'] ?>" style="display:block;text-decoration:none;color:inherit;">
+          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $loc['idLocal'] ?>" class="card-enlace">
             <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>
-            <p style="margin:.3rem 0;font-size:.82rem;color:var(--gris-texto);">
+            <p class="texto-pequeno mt-1">
               <?= htmlspecialchars(substr($loc['describLocal'] ?? '', 0, 60)) ?>…
             </p>
-            <p style="font-size:.78rem;color:var(--gris-texto);">📍 <?= htmlspecialchars($loc['ubiLocal'] ?? '') ?></p>
+            <p class="texto-pequeno con-icono"><?= icono('map-pin') ?><?= htmlspecialchars($loc['ubiLocal'] ?? '') ?></p>
           </a>
-          <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;">
+          <div class="acciones-fila mt-1">
             <?php if (!empty($loc['urlWhatsapp'])): ?>
               <a href="https://wa.me/<?= htmlspecialchars($loc['urlWhatsapp']) ?>"
-                target="_blank" class="btn-outline btn-sm" style="font-size:.75rem;">💬 Escríbele por WhatsApp</a>
+                target="_blank" rel="noopener" class="btn-outline btn-sm btn-xs"><?= icono('message-circle') ?>Escríbele por WhatsApp</a>
             <?php else: ?>
               <span class="text-gris">Contacto no disponible</span>
             <?php endif; ?>
-            <form method="POST" style="display:inline;">
+            <form method="POST" class="form-inline">
               <input type="hidden" name="idLocal" value="<?= $loc['idLocal'] ?>">
               <button type="submit" name="quitar" value="1"
-                      class="btn-gris btn-sm" style="font-size:.75rem;"
-                      onclick="return confirm('¿Quitar de favoritos?')">❌ Quitar</button>
+                      class="btn-gris btn-sm btn-xs con-icono"
+                      onclick="return confirm('¿Quitar de favoritos?')"><?= icono('x') ?>Quitar</button>
             </form>
           </div>
         </div>
@@ -106,18 +106,18 @@ require_once __DIR__ . '/../includes/header.php';
       <?php endif; ?>
 
       <?php if (!empty($favProductos)): ?>
-      <h3 style="font-size:1rem;font-weight:700;margin:1.5rem 0 .75rem;">Productos favoritos</h3>
+      <h3 class="subtitulo subtitulo-sm">Productos favoritos</h3>
       <div class="cards-grid">
         <?php foreach ($favProductos as $p): ?>
         <?php $pf = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
-        <div class="card">
-          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>" style="display:block;color:inherit;">
-            <?= imagenProductoHtml($pf[0] ?? '', '', 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
-            <h3 style="font-size:.95rem;"><?= htmlspecialchars($p['nomProducto']) ?></h3>
-            <p style="color:var(--rojo-texto);font-weight:700;">$<?= number_format($p['precio'], 0, ',', '.') ?></p>
-            <p style="font-size:.78rem;color:var(--gris-texto);"><?= htmlspecialchars($p['nomLocal']) ?></p>
+        <div class="card card-producto">
+          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>" class="card-enlace">
+            <span class="card-foto card-foto-sm"><?= imagenProductoHtml($pf[0] ?? '', '') ?></span>
+            <h3><?= htmlspecialchars($p['nomProducto']) ?></h3>
+            <p class="precio">$<?= number_format($p['precio'], 0, ',', '.') ?></p>
+            <p class="texto-pequeno"><?= htmlspecialchars($p['nomLocal']) ?></p>
           </a>
-          <form method="POST" style="margin-top:.75rem;" onsubmit="return confirm('¿Quitar de favoritos?');">
+          <form method="POST" class="mt-1" onsubmit="return confirm('¿Quitar de favoritos?');">
             <input type="hidden" name="idProducto" value="<?= (int)$p['idProducto'] ?>">
             <button type="submit" name="quitarProducto" value="1" class="btn-gris btn-sm">Quitar</button>
           </form>

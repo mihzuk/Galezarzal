@@ -42,14 +42,17 @@ function urlImagenRespaldoProducto(): string
  * Si no hay foto se muestra el respaldo; si la foto no carga,
  * el navegador la cambia por el respaldo en vez del ícono roto.
  */
-function imagenProductoHtml(string $url, string $alt, string $estilo, array $atributos = []): string
+function imagenProductoHtml(string $url, string $alt, string $estilo = '', array $atributos = []): string
 {
     $respaldo = urlImagenRespaldoProducto();
     $src = $url !== '' ? $url : $respaldo;
 
     $html = '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"'
-        . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
-        . ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
+        . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"';
+    // Sin estilo no se escribe style="": la presentación va en clases de style.css (#66).
+    if ($estilo !== '') {
+        $html .= ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
+    }
 
     // Atributos extra, por ejemplo id o class (#62).
     foreach ($atributos as $nombre => $valor) {

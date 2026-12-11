@@ -8,6 +8,7 @@ iniciarSesionSegura();
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/configuracion.php';
+require_once __DIR__ . '/iconos.php';
 
 $_nombreSitio   = nombreSitio();
 $_paginaActiva  = $paginaActiva ?? '';
@@ -32,12 +33,19 @@ if ($_logueado) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($_tituloPagina) ?> — <?= htmlspecialchars($_nombreSitio) ?></title>
+  <link rel="icon" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="<?= htmlspecialchars(BASE_PATH) ?>/favicon.ico" sizes="48x48">
+  <!-- Poppins para los títulos (#66); swap muestra el texto con la letra del sistema mientras carga -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
   <link rel="stylesheet" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/css/style.css">
+  <script src="<?= htmlspecialchars(BASE_PATH) ?>/assets/js/ui.js" defer></script>
 </head>
 <body>
 
 <header class="navbar">
-  <a href="<?= htmlspecialchars(BASE_PATH) ?>/index.php" class="logo"><?= nombreSitioLogoHtml() ?></a>
+  <a href="<?= htmlspecialchars(BASE_PATH) ?>/index.php" class="logo"><img src="<?= htmlspecialchars(BASE_PATH) ?>/assets/img/logo-simbolo.svg" alt="" class="logo-simbolo" width="32" height="32"><span class="logo-texto"><?= nombreSitioLogoHtml() ?></span></a>
   <nav>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/index.php"
        class="<?= $_paginaActiva === 'inicio' ? 'activo' : '' ?>">Inicio</a>
@@ -62,7 +70,7 @@ if ($_logueado) {
 
   <div class="nav-acciones">
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/ayudas/consultarFAQ.php"
-       class="btn-icono" title="Ayuda" aria-label="Ayuda">?</a>
+       class="btn-icono" title="Ayuda" aria-label="Ayuda"><?= icono('circle-help') ?></a>
 
     <?php if ($_logueado): ?>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/configuracion/configuracion.php"
@@ -73,9 +81,7 @@ if ($_logueado) {
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/notificaciones/notificaciones.php"
          class="btn-icono" title="Notificaciones"
          aria-label="Notificaciones<?= $_notifNoLeidas > 0 ? " ({$_notifNoLeidas} sin leer)" : "" ?>">
-        🔔<?= $_notifNoLeidas > 0
-            ? "<sup style='font-size:.6rem;background:red;border-radius:50%;padding:1px 4px;'>{$_notifNoLeidas}</sup>"
-            : '' ?>
+        <?= icono('bell') ?><?php if ($_notifNoLeidas > 0): ?><span class="contador" aria-hidden="true"><?= $_notifNoLeidas ?></span><?php endif; ?>
       </a>
     <?php else: ?>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/usuario/ingresarCuenta.php"
@@ -88,12 +94,12 @@ if ($_logueado) {
 // Barra de navegación para celular (#51): se muestra solo en pantallas de 768 px o menos.
 $_esVendedor = $_logueado && ($_SESSION['nomRol'] ?? '') === 'Vendedor';
 $_menuMovil = [
-    ['inicio', '/index.php', '🏠', 'Inicio'],
+    ['inicio', '/index.php', 'house', 'Inicio'],
     $_esVendedor
-        ? ['milocal', '/local/miLocal.php', '🏬', 'Mi Local']
-        : ['locales', '/local/buscarLocal.php', '🏬', 'Locales'],
-    ['productos', '/local/buscarProducto.php', '👗', 'Productos'],
-    ['contactos', '/ayudas/consultarFAQ.php', '❔', 'Ayuda'],
+        ? ['milocal', '/local/miLocal.php', 'store', 'Mi Local']
+        : ['locales', '/local/buscarLocal.php', 'store', 'Locales'],
+    ['productos', '/local/buscarProducto.php', 'shirt', 'Productos'],
+    ['contactos', '/ayudas/consultarFAQ.php', 'circle-help', 'Ayuda'],
 ];
 ?>
 <nav class="nav-movil" aria-label="Menú principal">
@@ -101,7 +107,7 @@ $_menuMovil = [
     <a href="<?= htmlspecialchars(BASE_PATH . $_ruta) ?>"
        class="<?= $_paginaActiva === $_clave ? 'activo' : '' ?>"
        <?= $_paginaActiva === $_clave ? 'aria-current="page"' : '' ?>>
-      <span class="nav-movil-icono" aria-hidden="true"><?= $_icono ?></span>
+      <?= icono($_icono, 'nav-movil-icono') ?>
       <span><?= htmlspecialchars($_texto) ?></span>
     </a>
   <?php endforeach; ?>

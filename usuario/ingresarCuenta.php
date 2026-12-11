@@ -109,34 +109,32 @@ $tituloPagina = 'Iniciar sesión';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<section style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
-  <div style="width:100%;max-width:480px;">
+<section class="auth">
+  <div class="auth-caja">
 
     <!-- Hero auth -->
-    <div style="background:var(--oscuro);color:var(--blanco);border-radius:var(--radio) var(--radio) 0 0;padding:1.75rem 2rem;text-align:center;">
+    <div class="auth-cabecera">
       <?php if ($tab === 'login'): ?>
-        <h1 style="font-size:1.5rem;">Bienvenido <span style="color:var(--rojo-texto);">de vuelta</span></h1>
+        <h1>Bienvenido <span>de vuelta</span></h1>
       <?php else: ?>
-        <h1 style="font-size:1.5rem;">Únete gratis y <span style="color:var(--rojo-texto);">guarda tus favoritos</span></h1>
+        <h1>Únete gratis y <span>guarda tus favoritos</span></h1>
       <?php endif; ?>
-      <p style="color:#aaa;font-size:.88rem;margin-top:.3rem;">La vitrina digital de la moda local de Zarzal</p>
+      <p class="auth-sub">La vitrina digital de la moda local de Zarzal</p>
     </div>
 
     <!-- Tabs -->
-    <div style="display:flex;background:var(--crema);border-bottom:2px solid #ddd;">
+    <div class="auth-pestanas">
       <a href="?tab=login"
-         style="flex:1;text-align:center;padding:.75rem;font-weight:600;font-size:.95rem;
-                <?= $tab==='login' ? 'background:var(--blanco);border-bottom:3px solid var(--rojo);color:var(--rojo-texto);' : 'color:#888;' ?>">
+         class="auth-pestana<?= $tab === 'login' ? ' activa' : '' ?>"<?= $tab === 'login' ? ' aria-current="page"' : '' ?>>
         Iniciar sesión
       </a>
       <a href="?tab=registro"
-         style="flex:1;text-align:center;padding:.75rem;font-weight:600;font-size:.95rem;
-                <?= $tab==='registro' ? 'background:var(--blanco);border-bottom:3px solid var(--rojo);color:var(--rojo-texto);' : 'color:#888;' ?>">
+         class="auth-pestana<?= $tab === 'registro' ? ' activa' : '' ?>"<?= $tab === 'registro' ? ' aria-current="page"' : '' ?>>
         Crear cuenta
       </a>
     </div>
 
-    <div style="background:var(--blanco);border-radius:0 0 var(--radio) var(--radio);padding:2rem;box-shadow:var(--sombra);">
+    <div class="auth-cuerpo">
 
       <?php if ($error): ?>
         <div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div>
@@ -160,9 +158,9 @@ require_once __DIR__ . '/../includes/header.php';
           <label for="campo-password">Contraseña</label>
           <input id="campo-password" type="password" name="password" placeholder="········" maxlength="72" required>
         </div>
-        <button type="submit" class="btn-primary w-full" style="margin-top:.5rem;">Iniciar sesión</button>
-        <p style="text-align:center;margin-top:.75rem;font-size:.85rem;">
-          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/olvidoContrasena.php" style="color:var(--rojo-texto);">¿Olvidaste tu contraseña? Restablecer</a>
+        <button type="submit" class="btn-primary w-full mt-1">Iniciar sesión</button>
+        <p class="auth-enlace">
+          <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/olvidoContrasena.php">¿Olvidaste tu contraseña? Restablecer</a>
         </p>
       </form>
 
@@ -171,7 +169,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php if ($registroCerrado): ?>
         <div class="alerta alerta-info">El registro de nuevas cuentas está cerrado por ahora. Inténtalo más adelante.</div>
       <?php else: ?>
-      <p style="font-size:.88rem;color:var(--gris-texto);margin-bottom:1.25rem;">
+      <p class="auth-nota">
         Regístrate como comprador para guardar favoritos y contactar vendedores.
       </p>
       <form method="POST">

@@ -52,10 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && sesionActiva()) {
         $db->prepare("INSERT INTO favorito (iduser,idLocal) VALUES (?,?)")->execute([$_SESSION['iduser'],$idLocal]);
     }
 
-    // Ruta configurable
-    header('Location: ' . BASE_PATH . '/local/verLocal.php?id=' . $idLocal);
+    // Ruta configurable; «guardado» hace latir el corazón al volver (#66)
+    header('Location: ' . BASE_PATH . '/local/verLocal.php?id=' . $idLocal . ($esFavorito ? '' : '&guardado=1'));
     exit;
 }
+$recienGuardado = $esFavorito && isset($_GET['guardado']);
 
 // Horario legible, estado y mensaje de WhatsApp listo (#61)
 $tieneHorario = !empty($local['diasDisponibles']);
@@ -80,10 +81,10 @@ require_once __DIR__ . '/../includes/header.php';
   <h1><?= htmlspecialchars($local['nomLocal']) ?></h1>
 
   <div class="local-meta">
-    <span><?= htmlspecialchars($local['ubiLocal'] ?? '') ?></span>
+    <span><?= icono('map-pin') ?><?= htmlspecialchars($local['ubiLocal'] ?? '') ?></span>
 
     <?php if ($tieneHorario): ?>
-      <span class="horario"><?= htmlspecialchars($textoHorario) ?></span>
+      <span class="horario"><?= icono('clock') ?><?= htmlspecialchars($textoHorario) ?></span>
       <span class="estado-local <?= $abiertoAhora ? 'abierto' : 'cerrado' ?>">
         <?= $abiertoAhora ? 'Abierto ahora' : 'Cerrado' ?>
       </span>
@@ -93,14 +94,14 @@ require_once __DIR__ . '/../includes/header.php';
 
 <section class="seccion">
 
-  <div class="flex-between mb-2" style="flex-wrap:wrap;gap:1rem;">
+  <div class="flex-between mb-2 local-sobre">
 
     <div>
-      <h2 style="font-size:1rem;margin-bottom:.4rem;">
+      <h2>
         Sobre el local
       </h2>
 
-      <p style="color:#555;max-width:600px;">
+      <p class="descripcion">
         <?php if (trim((string)($local['describLocal'] ?? '')) !== ''): ?>
           <?= nl2br(htmlspecialchars($local['describLocal'])) ?>
         <?php else: ?>
@@ -109,17 +110,17 @@ require_once __DIR__ . '/../includes/header.php';
       </p>
     </div>
 
-    <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+    <div class="acciones-fila">
 
       <?php if (sesionActiva()): ?>
-        <form method="POST" style="display:inline;">
+        <form method="POST" class="form-inline">
           <button
             type="submit"
-            class="<?= $esFavorito ? 'btn-primary' : 'btn-outline' ?>"
+            class="btn-favorito <?= $esFavorito ? 'btn-primary' : 'btn-outline' ?><?= $recienGuardado ? ' recien-guardado' : '' ?>"
             aria-pressed="<?= $esFavorito ? 'true' : 'false' ?>"
             title="<?= $esFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos' ?>"
           >
-            <?= $esFavorito ? '❤ Guardado' : '♡ Guardar' ?>
+            <?= icono('heart') ?><?= $esFavorito ? 'Guardado' : 'Guardar' ?>
           </button>
         </form>
       <?php endif; ?>
@@ -129,28 +130,28 @@ require_once __DIR__ . '/../includes/header.php';
           href="<?= htmlspecialchars($urlWhatsappLocal) ?>"
           target="_blank"
           rel="noopener"
-          class="btn-primary"
-          style="background:#25D366;border-color:#25D366;"
+          class="btn-primary btn-whatsapp"
         >
-          💬 Escríbele por WhatsApp
+          <?= icono('message-circle') ?>Escríbele por WhatsApp
         </a>
       <?php endif; ?>
 
     </div>
   </div>
 
-  <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">
+  <h3 class="subtitulo">
     Catálogo de productos
   </h3>
 
   <?php if (empty($productos)): ?>
 
-    <span aria-hidden="true"
-      style="display:block;font-size:2.5rem;margin-bottom:.75rem;">📦</span>
-    <p class="text-gris">
-      Este local aún no tiene productos disponibles. Vuelve pronto o mira otros locales.
-    </p>
-    <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-outline btn-sm">Ver otros locales</a>
+    <div class="estado-vacio">
+      <?= icono('package', 'estado-vacio-icono text-gris') ?>
+      <p class="text-gris">
+        Este local aún no tiene productos disponibles. Vuelve pronto o mira otros locales.
+      </p>
+      <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-outline btn-sm">Ver otros locales</a>
+    </div>
 
   <?php else: ?>
 
@@ -161,28 +162,21 @@ require_once __DIR__ . '/../includes/header.php';
         <!-- Enlace con ruta configurable -->
         <a
           href="<?= htmlspecialchars(BASE_PATH) ?>/catalogo/catalogo.php?id=<?= urlencode((string)$p['idProducto']) ?>"
-          class="card"
+          class="card card-producto"
         >
 
           <?php $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
-          <?= imagenProductoHtml(
-              $fotos[0] ?? '',
-              $p['nomProducto'],
-              'border-radius:6px;margin-bottom:.75rem;height:140px;object-fit:cover;width:100%;'
-          ) ?>
+          <span class="card-foto"><?= imagenProductoHtml($fotos[0] ?? '', $p['nomProducto']) ?></span>
 
-          <span
-            class="card-badge badge-mixto"
-            style="font-size:.7rem;"
-          >
+          <span class="card-badge badge-mixto badge-sm">
             <?= htmlspecialchars($p['seccion'] ?? '') ?>
           </span>
 
-          <h3 style="font-size:.95rem;">
+          <h3>
             <?= htmlspecialchars($p['nomProducto']) ?>
           </h3>
 
-          <p style="color:var(--rojo-texto);font-weight:700;margin:.25rem 0;">
+          <p class="precio">
             $<?= number_format($p['precio'], 0, ',', '.') ?>
           </p>
 
@@ -194,7 +188,7 @@ require_once __DIR__ . '/../includes/header.php';
 
           <?php else: ?>
 
-            <p style="font-size:.78rem;color:var(--gris-texto);">
+            <p class="texto-pequeno">
               Tallas: <?= htmlspecialchars($p['talla'] ?? 'Única') ?>
             </p>
 
@@ -212,7 +206,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php if ($urlWhatsappLocal !== ''): ?>
 <!-- En el celular, WhatsApp siempre a mano (#61) -->
 <a href="<?= htmlspecialchars($urlWhatsappLocal) ?>" target="_blank" rel="noopener"
-   class="wa-flotante" aria-label="Escríbele por WhatsApp a <?= htmlspecialchars($local['nomLocal']) ?>">💬</a>
+   class="wa-flotante" aria-label="Escríbele por WhatsApp a <?= htmlspecialchars($local['nomLocal']) ?>"><?= icono('message-circle') ?></a>
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

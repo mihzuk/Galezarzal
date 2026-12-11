@@ -11,7 +11,7 @@
 
 /** HTML del mensaje genérico. Es lo único que ve la persona ante un error. */
 function paginaErrorGenerica(): string {
-    return '<div style="padding:2rem;font-family:sans-serif;background:#1A1A2E;color:#E94560;text-align:center;">
+    return '<div style="padding:2rem;font-family:sans-serif;background:#FFE3D9;color:#2E2A28;text-align:center;">
                 <h2>No pudimos cargar la página</h2>
                 <p>Estamos teniendo problemas técnicos. Intenta de nuevo en unos minutos.</p>
             </div>';

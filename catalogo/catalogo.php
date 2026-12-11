@@ -53,7 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['favorito'])) {
         $db->prepare("INSERT INTO favorito (iduser, idProducto) VALUES (?, ?)")
            ->execute([$_SESSION['iduser'], $idProducto]);
     }
-    header('Location: ' . BASE_PATH . '/catalogo/catalogo.php?id=' . $idProducto);
+    // «guardado» hace latir el corazón al volver (#66)
+    header('Location: ' . BASE_PATH . '/catalogo/catalogo.php?id=' . $idProducto . ($esFavorito ? '' : '&guardado=1'));
     exit;
 }
 
@@ -71,8 +72,8 @@ $tituloPagina = $producto['nomProducto'];
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<section class="seccion" style="max-width:900px;">
-  <p style="font-size:.85rem;color:var(--gris-texto);margin-bottom:1rem;">
+<section class="seccion seccion-angosta">
+  <p class="miga">
     <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/buscarLocal.php">Locales</a> ›
     <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $producto['idLocal'] ?>"><?= htmlspecialchars($producto['nomLocal']) ?></a> ›
     <?= htmlspecialchars($producto['nomProducto']) ?>
@@ -82,25 +83,20 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Fotos -->
     <div>
       <?php if (!empty($fotos[0])): ?>
-        <?= imagenProductoHtml(
-            $fotos[0],
-            $producto['nomProducto'],
-            'width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;',
-            ['id' => 'foto-principal']
-        ) ?>
+        <?= imagenProductoHtml($fotos[0], $producto['nomProducto'], '', ['id' => 'foto-principal', 'class' => 'foto-principal']) ?>
         <?php if (count($fotos) > 1): ?>
         <!-- Al tocar una miniatura cambia la foto grande (#62) -->
         <div class="galeria-miniaturas">
           <?php foreach (array_slice($fotos, 0, 5) as $i => $f): ?>
           <button type="button" class="galeria-miniatura<?= $i === 0 ? ' activa' : '' ?>"
                   aria-label="Ver foto <?= $i + 1 ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
-            <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;display:block;') ?>
+            <?= imagenProductoHtml($f, '', '', ['class' => 'miniatura-img']) ?>
           </button>
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
       <?php else: ?>
-        <div style="width:100%;height:300px;background:var(--crema);border-radius:var(--radio);display:flex;align-items:center;justify-content:center;color:var(--gris-texto);font-size:3rem;">👗</div>
+        <div class="foto-vacia"><?= icono('shirt') ?></div>
       <?php endif; ?>
     </div>
 
@@ -108,71 +104,71 @@ require_once __DIR__ . '/../includes/header.php';
     <div>
       <span class="card-badge badge-mixto"><?= htmlspecialchars($producto['nomCategoria']) ?></span>
       <?php if (!empty($producto['seccion'])): ?>
-        <span class="card-badge badge-hombre" style="margin-left:.3rem;"><?= htmlspecialchars($producto['seccion']) ?></span>
+        <span class="card-badge badge-hombre"><?= htmlspecialchars($producto['seccion']) ?></span>
       <?php endif; ?>
 
-      <h1 style="font-size:1.5rem;margin:.5rem 0;"><?= htmlspecialchars($producto['nomProducto']) ?></h1>
+      <h1 class="detalle-titulo"><?= htmlspecialchars($producto['nomProducto']) ?></h1>
 
-      <p style="font-size:2rem;font-weight:700;color:var(--rojo-texto);margin:.5rem 0;">
+      <p class="precio precio-grande">
         $<?= number_format($producto['precio'], 0, ',', '.') ?>
       </p>
 
       <?php if ($producto['estado'] === 'agotado'): ?>
-        <span class="card-badge badge-agotado" style="font-size:.85rem;padding:.3rem .8rem;">AGOTADO</span>
+        <span class="card-badge badge-agotado badge-grande">AGOTADO</span>
       <?php else: ?>
-        <span class="card-badge badge-activo" style="font-size:.85rem;padding:.3rem .8rem;">DISPONIBLE</span>
+        <span class="card-badge badge-activo badge-grande">DISPONIBLE</span>
       <?php endif; ?>
 
       <?php if (!empty($producto['talla'])): ?>
-      <p style="margin-top:1rem;"><strong>Tallas disponibles:</strong> <?= htmlspecialchars($producto['talla']) ?></p>
+      <p class="mt-2"><strong>Tallas disponibles:</strong> <?= htmlspecialchars($producto['talla']) ?></p>
       <?php endif; ?>
 
       <?php if (!empty($producto['color'])): ?>
-      <p style="margin-top:.4rem;"><strong>Color(es):</strong> <?= htmlspecialchars($producto['color']) ?></p>
+      <p class="detalle-dato"><strong>Color(es):</strong> <?= htmlspecialchars($producto['color']) ?></p>
       <?php endif; ?>
 
       <?php if (!empty($producto['describProducto'])): ?>
-      <p style="margin-top:1rem;color:#555;line-height:1.6;"><?= nl2br(htmlspecialchars($producto['describProducto'])) ?></p>
+      <p class="descripcion mt-2"><?= nl2br(htmlspecialchars($producto['describProducto'])) ?></p>
       <?php endif; ?>
 
-      <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+      <div class="acciones-fila detalle-acciones">
         <?php if ($producto['estado'] !== 'agotado'): ?>
           <?php if ($puedePedir): ?>
             <a href="<?= htmlspecialchars($urlPedido) ?>"
-              target="_blank" rel="noopener" class="btn-primary" style="background:#25D366;border-color:#25D366;">
-              💬 Pedir por WhatsApp
+              target="_blank" rel="noopener" class="btn-primary btn-whatsapp">
+              <?= icono('message-circle') ?>Pedir por WhatsApp
             </a>
           <?php else: ?>
             <span class="text-gris">Contacto no disponible</span>
           <?php endif; ?>
         <?php endif; ?>
-         <form method="POST" style="display:inline;">
-          <button type="submit" name="favorito" value="1" class="<?= $esFavorito ? 'btn-primary' : 'btn-outline' ?>"
+         <form method="POST" class="form-inline">
+          <button type="submit" name="favorito" value="1" class="btn-favorito <?= $esFavorito ? 'btn-primary' : 'btn-outline' ?><?= $esFavorito && isset($_GET['guardado']) ? ' recien-guardado' : '' ?>"
                   aria-pressed="<?= $esFavorito ? 'true' : 'false' ?>"
                   title="<?= $esFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos' ?>">
-            <?= $esFavorito ? '❤ Guardado' : '♡ Guardar' ?>
+            <?= icono('heart') ?><?= $esFavorito ? 'Guardado' : 'Guardar' ?>
           </button>
         </form>
         <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $producto['idLocal'] ?>" class="btn-outline">Ver todo el local</a>
       </div>
 
-      <div style="margin-top:1.25rem;padding:.75rem;background:var(--crema);border-radius:var(--radio);font-size:.85rem;">
-        📍 <?= htmlspecialchars($producto['nomLocal']) ?> — <?= htmlspecialchars($producto['ubiLocal'] ?? 'Galería de Zarzal') ?>
+      <div class="aviso-crema con-icono">
+        <?= icono('map-pin') ?><?= htmlspecialchars($producto['nomLocal']) ?> — <?= htmlspecialchars($producto['ubiLocal'] ?? 'Galería de Zarzal') ?>
       </div>
     </div>
   </div>
 
   <!-- Más productos del local -->
   <?php if (!empty($otros)): ?>
-  <div style="margin-top:3rem;">
-    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Más de <span style="color:var(--rojo-texto);"><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
+  <div class="mas-del-local">
+    <h2>Más de <span><?= htmlspecialchars($producto['nomLocal']) ?></span></h2>
     <div class="cards-grid">
       <?php foreach ($otros as $o): ?>
       <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
-      <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card">
-        <?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
-        <h3 style="font-size:.9rem;"><?= htmlspecialchars($o['nomProducto']) ?></h3>
-        <p style="color:var(--rojo-texto);font-weight:700;">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
+      <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card card-producto">
+        <span class="card-foto card-foto-sm"><?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto']) ?></span>
+        <h3><?= htmlspecialchars($o['nomProducto']) ?></h3>
+        <p class="precio">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
       </a>
       <?php endforeach; ?>
     </div>
@@ -185,8 +181,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="barra-pedido-espacio" aria-hidden="true"></div>
 <div class="barra-pedido">
   <span class="barra-pedido-precio"><?= htmlspecialchars($precioTexto) ?></span>
-  <a href="<?= htmlspecialchars($urlPedido) ?>" target="_blank" rel="noopener" class="btn-primary barra-pedido-boton">
-    💬 Pedir por WhatsApp
+  <a href="<?= htmlspecialchars($urlPedido) ?>" target="_blank" rel="noopener" class="btn-primary btn-whatsapp barra-pedido-boton">
+    <?= icono('message-circle') ?>Pedir por WhatsApp
   </a>
 </div>
 <?php endif; ?>
