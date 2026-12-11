@@ -50,7 +50,7 @@ Hazla cuando una versión nueva falla: `salud.php` no da 200, el inicio no carga
 4. Espera a que diga **Deploy succeeded · Live**. Render no deja la versión en vivo hasta que `salud.php` responde bien.
 5. Haz la verificación de la sección 3.
 6. **Arregla el fallo con un PR nuevo.** Lo más rápido es revertir el PR que falló: en GitHub, abre el PR fusionado y toca **Revert**. Eso crea un PR que deshace el cambio; fusiónalo con la CI en verde. Desde una terminal también sirve `git revert -m 1 <sha del merge>` en una rama nueva.
-7. **Vuelve a publicar `main`** cuando ya esté bien: **Manual Deploy → Deploy latest reference** (sección 1). El aviso naranja de Auto-Deploy puede seguir apareciendo: este servicio se publica desde una imagen y en **Settings** no hay un interruptor de Auto-Deploy. En el ensayo, **Manual Deploy** siguió funcionando con el aviso visible.
+7. **Vuelve a publicar `main`** cuando ya esté bien: **Manual Deploy → Deploy latest reference** (sección 1). El aviso naranja de Auto-Deploy puede seguir apareciendo: este servicio se publica desde una imagen y en **Settings** no hay un interruptor de Auto-Deploy. En el ensayo, **Manual Deploy** y el despliegue automático (Deploy Hook) siguieron funcionando con el aviso visible.
 
 > **Plan B sin Render (hosting sin Docker, #24).** No hay imágenes a las que volver: la reversa es el **Revert** del paso 6, que pasa por la CI y se vuelve a subir.
 >
