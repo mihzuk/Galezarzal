@@ -104,6 +104,9 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-096 | sistema-diseno.feature | Latido al guardar en favoritos | Automatizable | Sin cobertura directa identificada |
 | G-097 | sistema-diseno.feature | Cerrar un aviso | Automatizable | Sin cobertura directa identificada |
 | G-098 | sistema-diseno.feature | Contraste de la paleta | Automatizable | Sin cobertura directa identificada |
+| G-099 | guia-despliegue.feature | Desplegar siguiendo la guía | Manual (seguir la guía) | Sin cobertura directa identificada |
+| G-100 | guia-despliegue.feature | Volver a la versión anterior | Manual (reversa en Render) | Sin cobertura directa identificada |
+| G-101 | guia-despliegue.feature | Ensayo de la reversa antes de la presentación | Manual (registro en la guía) | Sin cobertura directa identificada |
 
 Total de escenarios: 79
 

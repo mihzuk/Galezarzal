@@ -118,7 +118,7 @@ La raíz `https://NOMBRE.onrender.com/` muestra la carpeta de Apache; la demostr
 
 Es automático (#29): al fusionar en `main` y pasar la CI, `despliegue.yml` publica la imagen en GHCR y llama al Deploy Hook. Render cambia la imagen del Web Service; el MySQL y su disco no se tocan. También se puede publicar a mano con **Manual Deploy** en el panel de Render.
 
-Para volver a una versión anterior: en Render, **Events**, elige un despliegue anterior y **Rollback** (el detalle de la reversa va en el #25).
+Para publicar a mano, volver a una versión anterior y verificar después, sigue la [guía de despliegue](despliegue.md) (#25).
 
 ## 5. Chequeo de salud y monitoreo
 
