@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/imagenes.php';
+require_once __DIR__ . '/../includes/horarios.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 
@@ -56,6 +57,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && sesionActiva()) {
     exit;
 }
 
+// Horario legible, estado y mensaje de WhatsApp listo (#61)
+$tieneHorario = !empty($local['diasDisponibles']);
+$textoHorario = $tieneHorario
+    ? horarioLegible($local['diasDisponibles'], $local['horarioApertura'] ?? '08:00', $local['horarioCierre'] ?? '18:00')
+    : '';
+$abiertoAhora = $tieneHorario
+    && estaAbierto($local['diasDisponibles'], $local['horarioApertura'] ?? '08:00', $local['horarioCierre'] ?? '18:00');
+$urlWhatsappLocal = '';
+if (!empty($local['urlWhatsapp'])) {
+    $msgLocal = '¡Hola! Vi tu local *' . $local['nomLocal'] . '* en ' . nombreSitio() . ' y quiero más información 👋';
+    $urlWhatsappLocal = 'https://wa.me/' . $local['urlWhatsapp'] . '?text=' . rawurlencode($msgLocal);
+}
+
 $paginaActiva = 'locales';
 $tituloPagina = $local['nomLocal'];
 
@@ -68,12 +82,10 @@ require_once __DIR__ . '/../includes/header.php';
   <div class="local-meta">
     <span><?= htmlspecialchars($local['ubiLocal'] ?? '') ?></span>
 
-    <?php if ($local['diasDisponibles']): ?>
-      <span class="horario">
-        <?= htmlspecialchars($local['diasDisponibles']) ?>
-        <?= date('g:ia', strtotime($local['horarioApertura'] ?? '08:00')) ?>
-        -
-        <?= date('g:ia', strtotime($local['horarioCierre'] ?? '18:00')) ?>
+    <?php if ($tieneHorario): ?>
+      <span class="horario"><?= htmlspecialchars($textoHorario) ?></span>
+      <span class="estado-local <?= $abiertoAhora ? 'abierto' : 'cerrado' ?>">
+        <?= $abiertoAhora ? 'Abierto ahora' : 'Cerrado' ?>
       </span>
     <?php endif; ?>
   </div>
@@ -89,7 +101,11 @@ require_once __DIR__ . '/../includes/header.php';
       </h2>
 
       <p style="color:#555;max-width:600px;">
-        <?= nl2br(htmlspecialchars($local['describLocal'] ?? '')) ?>
+        <?php if (trim((string)($local['describLocal'] ?? '')) !== ''): ?>
+          <?= nl2br(htmlspecialchars($local['describLocal'])) ?>
+        <?php else: ?>
+          Este local todavía no ha escrito su descripción. Mira su catálogo o escríbele para conocer más.
+        <?php endif; ?>
       </p>
     </div>
 
@@ -108,17 +124,16 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
       <?php endif; ?>
 
-      <?php if (!empty($local['urlWhatsapp'])): ?>
+      <?php if ($urlWhatsappLocal !== ''): ?>
         <a
-          href="https://wa.me/<?= htmlspecialchars($local['urlWhatsapp']) ?>"
+          href="<?= htmlspecialchars($urlWhatsappLocal) ?>"
           target="_blank"
+          rel="noopener"
           class="btn-primary"
           style="background:#25D366;border-color:#25D366;"
         >
           💬 Escríbele por WhatsApp
         </a>
-      <?php else: ?>
-        <span class="text-gris">Contacto no disponible</span>
       <?php endif; ?>
 
     </div>
@@ -193,5 +208,11 @@ require_once __DIR__ . '/../includes/header.php';
   <?php endif; ?>
 
 </section>
+
+<?php if ($urlWhatsappLocal !== ''): ?>
+<!-- En el celular, WhatsApp siempre a mano (#61) -->
+<a href="<?= htmlspecialchars($urlWhatsappLocal) ?>" target="_blank" rel="noopener"
+   class="wa-flotante" aria-label="Escríbele por WhatsApp a <?= htmlspecialchars($local['nomLocal']) ?>">💬</a>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
