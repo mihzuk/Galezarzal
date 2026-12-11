@@ -27,7 +27,8 @@ $st = $db->prepare($sql);
 $st->execute($params);
 $productos = $st->fetchAll();
 
-$paginaActiva = 'locales';
+// Se llega desde el buscador del inicio, así que el menú marca «Inicio» (#53).
+$paginaActiva = 'inicio';
 $tituloPagina = 'Buscar productos';
 require_once __DIR__ . '/../includes/header.php';
 ?>
