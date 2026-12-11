@@ -47,7 +47,7 @@ function csrfRechazar(): void {
 <body>
 <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;">
   <div style="text-align:center;padding:2rem;max-width:480px;">
-    <h2 style="color:var(--rojo);">Solicitud no válida</h2>
+    <h2 style="color:var(--rojo-texto);">Solicitud no válida</h2>
     <p style="margin:1rem 0;">No pudimos verificar que esta acción vino de nuestro sitio
        (el formulario expiró o falta el token de seguridad).
        Vuelve atrás, recarga la página e inténtalo de nuevo.</p>

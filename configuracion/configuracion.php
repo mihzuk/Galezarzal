@@ -77,34 +77,34 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div>
           <strong><?= htmlspecialchars(($usuario['primerNombre']??'').' '.($usuario['primerApellido']??'')) ?></strong>
-          <p style="font-size:.82rem;color:var(--gris);"><?= htmlspecialchars($usuario['nomRol']??'Comprador') ?> desde <?= date('F Y', strtotime($usuario['fechaRegistro']??'now')) ?></p>
+          <p style="font-size:.82rem;color:var(--gris-texto);"><?= htmlspecialchars($usuario['nomRol']??'Comprador') ?> desde <?= date('F Y', strtotime($usuario['fechaRegistro']??'now')) ?></p>
         </div>
       </div>
 
       <form method="POST">
         <div class="form-row">
           <div class="form-group">
-            <label>Nombre</label>
-            <input type="text" name="primerNombre" value="<?= htmlspecialchars($usuario['primerNombre']??'') ?>" required minlength="2" maxlength="50">
+            <label for="campo-primerNombre">Nombre</label>
+            <input id="campo-primerNombre" type="text" name="primerNombre" value="<?= htmlspecialchars($usuario['primerNombre']??'') ?>" required minlength="2" maxlength="50">
           </div>
           <div class="form-group">
-            <label>Apellido</label>
-            <input type="text" name="primerApellido" value="<?= htmlspecialchars($usuario['primerApellido']??'') ?>" required minlength="2" maxlength="50">
+            <label for="campo-primerApellido">Apellido</label>
+            <input id="campo-primerApellido" type="text" name="primerApellido" value="<?= htmlspecialchars($usuario['primerApellido']??'') ?>" required minlength="2" maxlength="50">
           </div>
         </div>
         <div class="form-group">
-          <label>Correo</label>
-          <input type="email" value="<?= htmlspecialchars($usuario['email']??'') ?>" disabled style="opacity:.6;">
+          <label for="campo-correo-actual">Correo</label>
+          <input id="campo-correo-actual" type="email" value="<?= htmlspecialchars($usuario['email']??'') ?>" disabled style="opacity:.6;">
         </div>
         <div class="form-group">
-          <label>Teléfono</label>
-          <input type="tel" name="celular" value="<?= htmlspecialchars($usuario['celular']??'') ?>" placeholder="+57 300 123 4567" maxlength="20"
+          <label for="campo-celular">Teléfono</label>
+          <input id="campo-celular" type="tel" name="celular" value="<?= htmlspecialchars($usuario['celular']??'') ?>" placeholder="+57 300 123 4567" maxlength="20"
                  pattern="(\+?57[\s\-]?)?3\d{2}[\s\-]?\d{3}[\s\-]?\d{4}"
                  title="Celular colombiano de 10 dígitos que empiece por 3. Ej: 300 123 4567">
         </div>
         <div class="form-group">
-          <label>Dirección</label>
-          <input type="text" name="direccion" value="<?= htmlspecialchars($usuario['direccion']??'') ?>" placeholder="Calle, barrio..." minlength="5" maxlength="150">
+          <label for="campo-direccion">Dirección</label>
+          <input id="campo-direccion" type="text" name="direccion" value="<?= htmlspecialchars($usuario['direccion']??'') ?>" placeholder="Calle, barrio..." minlength="5" maxlength="150">
         </div>
         <div class="form-acciones">
           <button type="submit" class="btn-primary">Guardar cambios</button>
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
       <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid #eee;">
         <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/usuario/eliminarCuenta.php" style="color:#c0392b;font-size:.85rem;">Eliminar mi cuenta</a>
         &nbsp;·&nbsp;
-        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/includes/aut_logout.php" style="color:var(--gris);font-size:.85rem;">Cerrar sesión</a>
+        <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/includes/aut_logout.php" style="color:var(--gris-texto);font-size:.85rem;">Cerrar sesión</a>
       </div>
     </div>
   </main>

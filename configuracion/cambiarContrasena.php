@@ -39,9 +39,9 @@ require_once __DIR__ . '/../includes/header.php';
       <?php if ($error): ?><div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
       <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
       <form method="POST">
-        <div class="form-group"><label>Contraseña actual</label><input type="password" name="actual" placeholder="········" required></div>
-        <div class="form-group"><label>Nueva contraseña</label><input type="password" name="nueva" placeholder="········" required></div>
-        <div class="form-group"><label>Confirmar contraseña</label><input type="password" name="confirmar" placeholder="········" required></div>
+        <div class="form-group"><label for="campo-actual">Contraseña actual</label><input id="campo-actual" type="password" name="actual" placeholder="········" required></div>
+        <div class="form-group"><label for="campo-nueva">Nueva contraseña</label><input id="campo-nueva" type="password" name="nueva" placeholder="········" required></div>
+        <div class="form-group"><label for="campo-confirmar">Confirmar contraseña</label><input id="campo-confirmar" type="password" name="confirmar" placeholder="········" required></div>
         <button type="submit" class="btn-primary">Cambiar contraseña</button>
       </form>
     </div>

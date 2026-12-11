@@ -17,7 +17,7 @@ function mostrarError(string $titulo, string $mensaje, string $volver = BASE_PAT
 <body>
 <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;">
   <div style="text-align:center;padding:2rem;">
-    <h2 style="color:var(--rojo);">' . htmlspecialchars($titulo) . '</h2>
+    <h2 style="color:var(--rojo-texto);">' . htmlspecialchars($titulo) . '</h2>
     <p>' . htmlspecialchars($mensaje) . '</p>
     <a href="' . htmlspecialchars($volver) . '" class="btn-primary">Volver</a>
   </div>

@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/header.php';
                 border-bottom:1px solid #eee;<?= !$leida ? 'border-left:3px solid var(--rojo);background:var(--crema);' : '' ?>">
       <div style="flex:1;">
         <p style="font-size:.9rem;<?= $leida ? '' : 'font-weight:600;' ?>"><?= htmlspecialchars($n['mensaje']) ?></p>
-        <p style="font-size:.78rem;color:var(--gris);margin-top:.2rem;">
+        <p style="font-size:.78rem;color:var(--gris-texto);margin-top:.2rem;">
           <?= date('d/m/Y H:i', strtotime($n['fecha'] ?? 'now')) ?>
         </p>
       </div>
@@ -83,7 +83,7 @@ require_once __DIR__ . '/../includes/header.php';
           <button type="submit" class="btn-gris btn-sm" style="font-size:.75rem;">✓</button>
         </form>
         <?php else: ?>
-          <span style="color:var(--gris);font-size:.75rem;">Leída</span>
+          <span style="color:var(--gris-texto);font-size:.75rem;">Leída</span>
         <?php endif; ?>
       </div>
     </div>

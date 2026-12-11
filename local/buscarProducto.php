@@ -39,10 +39,10 @@ require_once __DIR__ . '/../includes/header.php';
 
     <form method="GET" style="margin:1.5rem 0;">
         <div class="buscador" style="max-width:560px;">
-            <input type="text" name="q"
+            <input type="text" name="q" aria-label="Buscar productos"
                    placeholder="Buscar productos por nombre..."
                    value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
-            <button type="submit">🔍</button>
+            <button type="submit" aria-label="Buscar">🔍</button>
         </div>
     </form>
 

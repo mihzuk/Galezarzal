@@ -107,15 +107,15 @@ require_once __DIR__ . '/../includes/header.php';
 
     <form method="POST">
       <div class="form-group">
-        <label>Nombre del producto *</label>
-        <input type="text" name="nomProducto" placeholder="Ej: Vestido floral primavera"
+        <label for="campo-nomProducto">Nombre del producto *</label>
+        <input id="campo-nomProducto" type="text" name="nomProducto" placeholder="Ej: Vestido floral primavera"
                required minlength="2" maxlength="80" value="<?= htmlspecialchars($_POST['nomProducto'] ?? '') ?>">
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label>Categoría *</label>
-          <select name="idcategoria" required>
+          <label for="campo-idcategoria">Categoría *</label>
+          <select id="campo-idcategoria" name="idcategoria" required>
             <option value="">Selecciona…</option>
             <?php foreach ($categorias as $c): ?>
             <option value="<?= $c['idcategoria'] ?>"
@@ -126,21 +126,21 @@ require_once __DIR__ . '/../includes/header.php';
           </select>
         </div>
         <div class="form-group">
-          <label>Precio (COP) *</label>
-          <input type="number" name="precio" min="1" max="99999999" step="any" placeholder="Ej: 45000"
+          <label for="campo-precio">Precio (COP) *</label>
+          <input id="campo-precio" type="number" name="precio" min="1" max="99999999" step="any" placeholder="Ej: 45000"
                  required value="<?= htmlspecialchars($_POST['precio'] ?? '') ?>">
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label>Tallas disponibles</label>
-          <input type="text" name="talla" placeholder="S, M, L, XL..." maxlength="30"
+          <label for="campo-talla">Tallas disponibles</label>
+          <input id="campo-talla" type="text" name="talla" placeholder="S, M, L, XL..." maxlength="30"
                  value="<?= htmlspecialchars($_POST['talla'] ?? '') ?>">
         </div>
         <div class="form-group">
-          <label>Sección</label>
-          <select name="seccion">
+          <label for="campo-seccion">Sección</label>
+          <select id="campo-seccion" name="seccion">
             <option value="">Selecciona...</option>
             <?php foreach ($secciones as $s): ?>
             <option value="<?= $s ?>" <?= (($_POST['seccion'] ?? '') === $s) ? 'selected' : '' ?>><?= $s ?></option>
@@ -150,16 +150,16 @@ require_once __DIR__ . '/../includes/header.php';
       </div>
 
       <div class="form-group">
-        <label>Descripción</label>
-        <textarea name="describProducto" rows="3" maxlength="200"
+        <label for="campo-describProducto">Descripción</label>
+        <textarea id="campo-describProducto" name="describProducto" rows="3" maxlength="200"
                   placeholder="Describe el producto, material, ocasión de uso..."><?= htmlspecialchars($_POST['describProducto'] ?? '') ?></textarea>
       </div>
 
       <div class="form-group">
-        <label>Foto del producto <span style="font-weight:400;color:#aaa;">(URL — ej. Imgur, Google Photos)</span></label>
-        <textarea name="fotosUrl" rows="2"
+        <label for="campo-fotosUrl">Foto del producto <span style="font-weight:400;color:#aaa;">(URL — ej. Imgur, Google Photos)</span></label>
+        <textarea id="campo-fotosUrl" name="fotosUrl" rows="2"
                   placeholder="https://i.imgur.com/foto1.jpg, https://i.imgur.com/foto2.jpg"><?= htmlspecialchars($_POST['fotosUrl'] ?? '') ?></textarea>
-        <small style="color:var(--gris);font-size:.78rem;">Separa múltiples URLs con comas. Deben empezar por http:// o https://</small>
+        <small style="color:var(--gris-texto);font-size:.78rem;">Separa múltiples URLs con comas. Deben empezar por http:// o https://</small>
       </div>
 
       <div class="form-acciones">

@@ -167,7 +167,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?= htmlspecialchars($p['nomProducto']) ?>
           </h3>
 
-          <p style="color:var(--rojo);font-weight:700;margin:.25rem 0;">
+          <p style="color:var(--rojo-texto);font-weight:700;margin:.25rem 0;">
             $<?= number_format($p['precio'], 0, ',', '.') ?>
           </p>
 
@@ -179,7 +179,7 @@ require_once __DIR__ . '/../includes/header.php';
 
           <?php else: ?>
 
-            <p style="font-size:.78rem;color:var(--gris);">
+            <p style="font-size:.78rem;color:var(--gris-texto);">
               Tallas: <?= htmlspecialchars($p['talla'] ?? 'Única') ?>
             </p>
 
