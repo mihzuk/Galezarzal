@@ -47,7 +47,7 @@ function mostrarAvisoMantenimiento(bool $haySesion): void {
 <body>
 <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;">
   <div style="text-align:center;padding:2rem;max-width:520px;">
-    <h1 style="font-size:1.6rem;margin-bottom:.75rem;">' . $nombre . ' está en mantenimiento</h1>
+    <h1 class="texto-2xl" style="margin-bottom:.75rem">' . $nombre . ' está en mantenimiento</h1>
     <p style="margin:1rem 0 1.5rem;">Estamos haciendo mejoras en el sitio. Por ahora no puedes usarlo,
        pero volveremos muy pronto. ¡Gracias por tu paciencia!</p>
     ' . $enlace . '

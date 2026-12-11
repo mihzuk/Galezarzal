@@ -49,7 +49,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="config-panel">
       <div class="flex-between mb-2">
         <h2>Gestión de usuarios</h2>
-        <span style="font-size:.85rem;color:var(--gris-texto);"><?= count($usuarios) ?> resultados</span>
+        <span class="texto-sm" style="color:var(--gris-texto)"><?= count($usuarios) ?> resultados</span>
       </div>
 
       <form method="GET" style="margin-bottom:1.25rem;">
@@ -70,11 +70,11 @@ require_once __DIR__ . '/../includes/header.php';
           <tr>
             <td><strong><?= htmlspecialchars($u['username']) ?></strong><br>
                 <small style="color:var(--gris-texto);"><?= htmlspecialchars($u['primerNombre'].' '.$u['primerApellido']) ?></small></td>
-            <td style="font-size:.83rem;"><?= htmlspecialchars($u['email']) ?></td>
-            <td><span class="card-badge badge-hombre" style="font-size:.7rem;"><?= htmlspecialchars($u['nomRol']) ?></span></td>
+            <td class="texto-sm"><?= htmlspecialchars($u['email']) ?></td>
+            <td><span class="card-badge badge-hombre"><?= htmlspecialchars($u['nomRol']) ?></span></td>
             <td><span class="card-badge badge-<?= $u['estado']==='activo' ? 'activo' : 'agotado' ?>">
               <?= strtoupper($u['estado']) ?></span></td>
-            <td style="font-size:.8rem;color:var(--gris-texto);"><?= date('d/m/Y', strtotime($u['fechaRegistro'] ?? 'now')) ?></td>
+            <td class="texto-sm" style="color:var(--gris-texto)"><?= date('d/m/Y', strtotime($u['fechaRegistro'] ?? 'now')) ?></td>
             <td>
               <?php if ((int)$u['iduser'] !== (int)$_SESSION['iduser']): ?>
               <form method="POST" style="display:flex;gap:.4rem;flex-wrap:wrap;">
@@ -89,7 +89,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php endif; ?>
               </form>
               <?php else: ?>
-                <span style="color:var(--gris-texto);font-size:.78rem;">Tú</span>
+                <span class="texto-sm" style="color:var(--gris-texto)">Tú</span>
               <?php endif; ?>
             </td>
           </tr>

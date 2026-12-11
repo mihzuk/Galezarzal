@@ -97,7 +97,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="hero" style="padding:1.5rem 2rem;">
-  <h1 style="font-size:1.4rem;">Editar producto</h1>
+  <h1 class="texto-2xl">Editar producto</h1>
 </section>
 
 <section class="seccion" style="max-width:680px;">
@@ -170,7 +170,7 @@ require_once __DIR__ . '/../includes/header.php';
     </form>
 
     <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid #eee;">
-      <p style="font-size:.85rem;color:var(--gris-texto);margin-bottom:.75rem;">Zona de peligro</p>
+      <p class="texto-sm" style="color:var(--gris-texto);margin-bottom:.75rem">Zona de peligro</p>
       <form method="POST" onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
         <input type="hidden" name="eliminar" value="1">
         <button type="submit" class="btn-peligro">Eliminar producto</button>

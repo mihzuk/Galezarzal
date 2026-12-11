@@ -205,8 +205,8 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
   <div style="background:var(--oscuro);color:var(--blanco);border-radius:var(--radio);padding:1.5rem 2rem;margin-bottom:2rem;">
     <div class="flex-between">
       <div>
-        <h1 style="font-size:1.4rem;">Registrar mi local en <?= htmlspecialchars(nombreSitio()) ?></h1>
-        <p style="color:#aaa;font-size:.85rem;margin-top:.3rem;">En minutos tu local estará visible para los compradores.</p>
+        <h1 class="texto-2xl">Registrar mi local en <?= htmlspecialchars(nombreSitio()) ?></h1>
+        <p class="texto-sm" style="color:#aaa;margin-top:.3rem">En minutos tu local estará visible para los compradores.</p>
       </div>
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/index.php" class="btn-outline btn-sm">Volver al inicio</a>
     </div>
@@ -231,7 +231,7 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
 
   <?php if ($paso === 1): ?>
   <!-- PASO 1 -->
-  <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Paso 1: Información del local</h2>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:1.25rem">Paso 1: Información del local</h2>
   <form method="POST">
     <input type="hidden" name="paso" value="1">
     <div class="form-group"><label for="campo-nomLocal">Nombre del local *</label><input id="campo-nomLocal" type="text" name="nomLocal" placeholder="Ej: Boutique Valentina" minlength="3" maxlength="100" value="<?= htmlspecialchars($wiz['nomLocal']??'') ?>" required></div>
@@ -257,14 +257,14 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
 
   <?php elseif ($paso === 2): ?>
   <!-- PASO 2 -->
-  <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Paso 2: Agrega tus primeros productos</h2>
-  <p style="font-size:.85rem;color:var(--gris-texto);margin-bottom:1.25rem;">Puedes agregar más productos después desde Configuraciones.</p>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:.5rem">Paso 2: Agrega tus primeros productos</h2>
+  <p class="texto-sm" style="color:var(--gris-texto);margin-bottom:1.25rem">Puedes agregar más productos después desde Configuraciones.</p>
   <form method="POST" id="formProds">
     <input type="hidden" name="paso" value="2">
     <div id="prods-container">
       <?php $numProds = max(2, count($prods)); for($pi=0;$pi<$numProds;$pi++): $pd=$prods[$pi]??[]; ?>
       <div class="prod-item" style="border:1px solid #eee;border-radius:var(--radio);padding:1rem;margin-bottom:1rem;">
-        <strong style="font-size:.9rem;">Producto <?= $pi+1 ?></strong>
+        <strong class="texto-base">Producto <?= $pi+1 ?></strong>
         <div class="form-row" style="margin-top:.5rem;">
           <div class="form-group"><label for="campo-nomProducto">Nombre</label><input id="campo-nomProducto" type="text" name="nomProducto[]" placeholder="Ej: Vestido floral" minlength="2" maxlength="80" value="<?= htmlspecialchars($pd['nom']??'') ?>"></div>
           <div class="form-group"><label for="campo-precio">Precio</label><input id="campo-precio" type="text" name="precio[]" placeholder="Ej: 45000" inputmode="numeric" maxlength="14"
@@ -306,10 +306,10 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
 
   <?php elseif ($paso === 3): ?>
   <!-- PASO 3 -->
-  <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Paso 3: Define tus horarios de atención</h2>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:1.25rem">Paso 3: Define tus horarios de atención</h2>
   <form method="POST">
     <input type="hidden" name="paso" value="3">
-    <p style="font-weight:600;color:var(--rojo-texto);font-size:.88rem;margin-bottom:.5rem;">Días disponibles:</p>
+    <p class="texto-sm" style="font-weight:600;color:var(--rojo-texto);margin-bottom:.5rem">Días disponibles:</p>
     <div class="dias-grid">
       <?php $diasActivos = array_flip(explode(',', $hor['dias']??'LUN,MAR,MIE,JUE,VIE,SAB'));
       foreach ($diasSemana as $d): ?>
@@ -333,13 +333,13 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
 
   <?php elseif ($paso === 4): ?>
   <!-- PASO 4 -->
-  <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Paso 4: Revisa y confirma tu local</h2>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:1.25rem">Paso 4: Revisa y confirma tu local</h2>
   <div style="background:var(--crema);border-radius:var(--radio);padding:1.25rem;margin-bottom:1.5rem;">
     <p><strong>Nombre del local:</strong> <?= htmlspecialchars($wiz['nomLocal']??'—') ?></p>
     <p style="margin-top:.4rem;"><strong>Número de local:</strong> <?= htmlspecialchars($wiz['ubiLocal']??'—') ?></p>
     <p style="margin-top:.4rem;"><strong>Horarios:</strong> <?= htmlspecialchars($hor['dias']??'—') ?> <?= htmlspecialchars($hor['apertura']??'') ?> - <?= htmlspecialchars($hor['cierre']??'') ?></p>
     <p style="margin-top:.4rem;"><strong>Productos ingresados:</strong> <?= count($prods) ?> productos</p>
-    <p style="margin-top:.75rem;background:#fef9e7;border-left:3px solid var(--alerta);padding:.6rem .9rem;border-radius:4px;font-size:.88rem;">
+    <p class="texto-sm" style="margin-top:.75rem;background:#fef9e7;border-left:3px solid var(--alerta);padding:.6rem .9rem;border-radius:4px">
       <?php if (configActiva('aprobacion_manual')): ?>
       Estado inicial: <strong>En revisión por el admin</strong>.<br>
       Tu local quedará en revisión hasta que el administrador lo apruebe.

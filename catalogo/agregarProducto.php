@@ -94,8 +94,8 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="hero" style="padding:1.5rem 2rem;">
-  <h1 style="font-size:1.4rem;">Agregar nuevo producto</h1>
-  <p style="color:#aaa;font-size:.85rem;margin-top:.2rem;">Completa la información del producto.</p>
+  <h1 class="texto-2xl">Agregar nuevo producto</h1>
+  <p class="texto-sm" style="color:#aaa;margin-top:.2rem">Completa la información del producto.</p>
 </section>
 
 <section class="seccion" style="max-width:680px;">
@@ -159,7 +159,7 @@ require_once __DIR__ . '/../includes/header.php';
         <label for="campo-fotosUrl">Foto del producto <span style="font-weight:400;color:#aaa;">(URL — ej. Imgur, Google Photos)</span></label>
         <textarea id="campo-fotosUrl" name="fotosUrl" rows="2"
                   placeholder="https://i.imgur.com/foto1.jpg, https://i.imgur.com/foto2.jpg"><?= htmlspecialchars($_POST['fotosUrl'] ?? '') ?></textarea>
-        <small style="color:var(--gris-texto);font-size:.78rem;">Separa múltiples URLs con comas. Deben empezar por http:// o https://</small>
+        <small class="texto-sm" style="color:var(--gris-texto)">Separa múltiples URLs con comas. Deben empezar por http:// o https://</small>
       </div>
 
       <div class="form-acciones">

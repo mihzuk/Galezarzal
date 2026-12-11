@@ -92,22 +92,22 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="hero" style="padding:2.5rem 2rem;">
   <div class="hero-inner">
     <p class="hero-sub">Centro de ayuda</p>
-    <h1 style="font-size:2rem;">¿En qué podemos <span>ayudarte?</span></h1>
+    <h1>¿En qué podemos <span>ayudarte?</span></h1>
     <p>Encuentra respuestas rápidas o escríbenos directamente.</p>
   </div>
 </section>
 
 <section class="seccion" style="max-width:800px;">
-  <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:1.25rem;">Preguntas frecuentes</h2>
+  <h2 class="texto-xl" style="font-weight:700;margin-bottom:1.25rem">Preguntas frecuentes</h2>
 
   <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:3rem;">
     <?php foreach ($faqs as $i => [$preg, $resp]): ?>
     <details style="background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;">
-      <summary style="padding:1rem 1.25rem;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+      <summary class="texto-base" style="padding:1rem 1.25rem;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center">
         <?= htmlspecialchars($preg) ?>
-        <span style="font-size:1.1rem;color:var(--rojo-texto);">+</span>
+        <span class="texto-lg" style="color:var(--rojo-texto)">+</span>
       </summary>
-      <p style="padding:.75rem 1.25rem 1rem;color:#555;font-size:.9rem;line-height:1.6;border-top:1px solid #f0f0f0;">
+      <p class="texto-base" style="padding:.75rem 1.25rem 1rem;color:#555;line-height:1.6;border-top:1px solid #f0f0f0">
         <?= htmlspecialchars($resp) ?>
       </p>
     </details>
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <!-- Formulario de contacto -->
-  <h2 id="contacto" style="font-size:1.2rem;font-weight:700;margin-bottom:1rem;">¿No encontraste lo que buscabas?</h2>
+  <h2 id="contacto" class="texto-xl" style="font-weight:700;margin-bottom:1rem">¿No encontraste lo que buscabas?</h2>
 
   <?php if ($enviado): ?>
     <div class="alerta alerta-exito">
