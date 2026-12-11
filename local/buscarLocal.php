@@ -165,6 +165,10 @@ require_once __DIR__ . '/../includes/header.php';
         <p>Toca ♡ en lo que te guste y lo encontrarás aquí.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
            class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Explorar locales</a>
+      <?php elseif ($catNom && $q === ''): ?>
+        <p>Todavía ningún local tiene productos de <?= htmlspecialchars($labelCorto($catNom)) ?>. Mira los demás locales de la Galería.</p>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
+           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Ver todos los locales</a>
       <?php else: ?>
         <p>No encontramos locales con esos criterios. Prueba con otra palabra o quita el filtro.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
@@ -214,7 +218,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php for ($i = 1; $i <= $totalPag; $i++): ?>
 
           <a
-            href="?p=<?= $i ?><?= $q ? '&q='.urlencode($q) : '' ?><?= $cat ? '&cat='.$cat : '' ?><?= $verFav ? '&fav=1' : '' ?>"
+            href="?p=<?= $i ?><?= $q ? '&q='.urlencode($q) : '' ?><?= $cat ? '&cat='.urlencode($cat) : '' ?><?= $verFav ? '&fav=1' : '' ?>"
             class="filtro-btn <?= $i === $pagina ? 'activo' : '' ?>"
           ><?= $i ?></a>
 
