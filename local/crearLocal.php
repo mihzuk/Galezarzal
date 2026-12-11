@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
+require_once __DIR__ . '/../includes/horarios.php';
 require_once __DIR__ . '/../includes/configuracion.php';
 require_once __DIR__ . '/../includes/sesion.php';
 requiereLogin();
@@ -177,8 +178,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $paso === 4) {
 
         // Productos (el precio se convierte a número)
         foreach ($prods as $p) {
-            $db->prepare("INSERT INTO producto (nomProducto,precio,talla,seccion,idcategoria,idLocal) VALUES (?,?,?,?,?,?)")
-               ->execute([$p['nom'],parsearPrecio($p['precio']),$p['talla'],$p['seccion'],$wiz['idcategoria'],$idLocal]);
+            $db->prepare("INSERT INTO producto (nomProducto,precio,talla,seccion,idcategoria,idLocal,fechaPublicacion) VALUES (?,?,?,?,?,?,?)")
+               ->execute([$p['nom'],parsearPrecio($p['precio']),$p['talla'],$p['seccion'],$wiz['idcategoria'],$idLocal,fechaHoraColombia()]);
         }
 
         unset($_SESSION['local_wiz'], $_SESSION['local_wiz_prod'], $_SESSION['local_wiz_hor']);

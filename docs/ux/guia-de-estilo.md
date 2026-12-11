@@ -105,9 +105,33 @@ Los botones con ícono ponen el ícono antes del texto; el espacio entre los dos
 
 ## Tarjetas
 
+Las tarjetas de producto y de local se dibujan con las funciones de `includes/tarjetas.php`; ninguna página arma su propia tarjeta (#60, #59).
+
+### Tarjeta de producto
+
 ![Tarjetas de producto](capturas/tarjetas-producto.png)
 
-- `.card`: tarjeta base. Con `.card-producto` el título va un poco más pequeño.
+`tarjetaProductoHtml($producto, ['guardado' => …])`, en el catálogo del local, la búsqueda, Favoritos y «Más de este local».
+
+- Foto en proporción 4:5 (`.tarjeta-producto-foto`), con la imagen de respaldo si no hay foto.
+- Insignia sobre la foto: «Nuevo» (`.insignia-nuevo`, coral) si se publicó hace menos de 7 días, o «Agotado» (`.insignia-agotado`, oscuro). Agotado manda sobre Nuevo, y la foto se ve en gris.
+- Nombre (dos líneas como máximo), precio en coral y negrita de 20 px (18 px en el celular), tallas y nombre del local.
+- Con sesión, botón «Guardar» o «Guardado» arriba a la derecha (`.tarjeta-guardar`, con `aria-pressed`). En el celular queda como un círculo de 44 px con el corazón.
+- En el celular van dos tarjetas por fila.
+
+### Tarjeta de local
+
+![Tarjetas de local](capturas/tarjetas-local.png)
+
+`tarjetaLocalHtml($local)`, en el inicio, Locales y Favoritos. Los datos que necesita los agrega `completarLocales($db, $locales)`.
+
+- Imagen con la inicial del local sobre el color de su categoría y el toldo arriba. Los colores son los del mapa (`--cat-mujer`, `--cat-hombre`, `--cat-ninos`, `--cat-acces`, `--cat-calzado`, `--cat-deport`, `--cat-otra`), todos con texto blanco de 5,6:1 o más.
+- Insignia «Abierto ahora» (`.insignia-abierto`, verde) o «Cerrado» (`.insignia-cerrado`), calculada con el horario y la hora de Colombia. Sin horario no lleva insignia.
+- Categoría, nombre, ubicación y «24 productos» o «Pronto con productos».
+
+### Tarjeta base
+
+- `.card`: tarjeta genérica para lo demás (panel del vendedor y del administrador). Con `.card-producto` el título va un poco más pequeño.
 - `.card-foto`: envuelve la foto. Es gris mientras la foto carga (silueta) y recorta el acercamiento. Alturas: normal 140 px, `.card-foto-sm` 120 px y `.card-foto-lg` 180 px.
 - `.precio` (y `.precio-grande` en el detalle), `.texto-pequeno` para tallas, local o ubicación, y `.con-icono` para alinear un ícono con su texto.
 

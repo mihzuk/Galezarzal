@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
+require_once __DIR__ . '/../includes/horarios.php';
 
 requiereRol(['Vendedor','Administrador']);
 
@@ -54,11 +55,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $ins = $db->prepare(
             "INSERT INTO producto (nomProducto, describProducto, precio, talla, seccion,
-                                   fotosUrl, idcategoria, idLocal, estado)
-             VALUES (?,?,?,?,?,?,?,?,'disponible')"
+                                   fotosUrl, idcategoria, idLocal, estado, fechaPublicacion)
+             VALUES (?,?,?,?,?,?,?,?,'disponible',?)"
         );
                 $ins->execute([$nomProducto, $describProd, $precio, $talla, $seccion,
-                       $fotosJson, $idCategoria, $idLocal]);
+                       $fotosJson, $idCategoria, $idLocal, fechaHoraColombia()]);
         $idProducto = (int)$db->lastInsertId();
 
         // Avisar a quienes tienen este local en favoritos (Issue #33)

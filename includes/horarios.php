@@ -112,3 +112,9 @@ function estaAbierto(string $dias, string $apertura, string $cierre, ?DateTimeIn
 
     return $actual >= $minutos($apertura) && $actual < $minutos($cierre);
 }
+
+/** Fecha y hora actual en Colombia, lista para guardar en la base (#60). */
+function fechaHoraColombia(): string
+{
+    return (new DateTimeImmutable('now', new DateTimeZone(ZONA_HORARIA_LOCALES)))->format('Y-m-d H:i:s');
+}
