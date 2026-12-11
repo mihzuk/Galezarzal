@@ -42,14 +42,17 @@ function urlImagenRespaldoProducto(): string
  * Si no hay foto se muestra el respaldo; si la foto no carga,
  * el navegador la cambia por el respaldo en vez del ícono roto.
  */
-function imagenProductoHtml(string $url, string $alt, string $estilo, array $atributos = []): string
+function imagenProductoHtml(string $url, string $alt, string $estilo = '', array $atributos = []): string
 {
     $respaldo = urlImagenRespaldoProducto();
     $src = $url !== '' ? $url : $respaldo;
 
     $html = '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"'
-        . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
-        . ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
+        . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"';
+    // Sin estilo no se escribe style="": la presentación va en clases de style.css (#66).
+    if ($estilo !== '') {
+        $html .= ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
+    }
 
     // Por defecto la imagen se descarga solo cuando va a verse (#68).
     // Se puede cambiar, por ejemplo ['loading' => 'eager'] para la foto principal.

@@ -37,26 +37,26 @@ require_once __DIR__ . '/../includes/header.php';
     <h1>Buscar productos</h1>
     <p>Encuentra productos disponibles en Galezarzal.</p>
 
-    <form method="GET" style="margin:1.5rem 0;">
-        <div class="buscador" style="max-width:560px;">
+    <form method="GET" class="form-buscar">
+        <div class="buscador">
             <input type="text" name="q" aria-label="Buscar productos"
                    placeholder="Buscar productos por nombre..."
                    value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
-            <button type="submit" aria-label="Buscar">🔍</button>
+            <button type="submit" aria-label="Buscar"><?= icono('search') ?></button>
         </div>
     </form>
 
     <?php if (empty($productos)): ?>
-        <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
-      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🔍</span>
+        <div class="alerta alerta-info estado-vacio">
+            <?= icono('search', 'estado-vacio-icono') ?>
             <?php if ($q !== ''): ?>
                 <p>No encontramos «<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>». Prueba con otra palabra o mira las categorías.</p>
                 <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
-                   class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Ver categorías</a>
+                   class="btn-primary btn-sm">Ver categorías</a>
             <?php else: ?>
                 <p>Todavía no hay productos disponibles. Mientras tanto, mira los locales.</p>
                 <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
-                   class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Explorar locales</a>
+                   class="btn-primary btn-sm">Explorar locales</a>
             <?php endif; ?>
         </div>
     <?php else: ?>
@@ -68,18 +68,13 @@ require_once __DIR__ . '/../includes/header.php';
                 ?>
 
                 <a href="<?= BASE_PATH ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>"
-                   class="card">
+                   class="card card-producto">
 
-                    <?= imagenProductoHtml(
-                        $foto,
-                        $p['nomProducto'],
-                        'width:100%;height:180px;object-fit:cover;border-radius:6px;',
-                        ['width' => 400, 'height' => 300]
-                    ) ?>
+                    <span class="card-foto card-foto-lg"><?= imagenProductoHtml($foto, $p['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
 
                     <h3><?= htmlspecialchars($p['nomProducto'], ENT_QUOTES, 'UTF-8') ?></h3>
 
-                    <p>
+                    <p class="precio">
                         $<?= number_format($p['precio'], 0, ',', '.') ?>
                     </p>
 

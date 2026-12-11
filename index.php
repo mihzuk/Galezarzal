@@ -56,12 +56,12 @@ try {
 $iconoCategoria = function (string $nombre): array {
     $n = mb_strtolower($nombre);
     foreach ([
-        'mujer' => ['Mujer', '👗'], 'hombre' => ['Hombre', '👔'], 'niñ' => ['Niños', '🧸'],
-        'acceso' => ['Accesorios', '👜'], 'calzado' => ['Calzado', '👟'], 'deport' => ['Deportiva', '🏃'],
+        'mujer' => ['Mujer', 'handbag'], 'hombre' => ['Hombre', 'shirt'], 'niñ' => ['Niños', 'baby'],
+        'acceso' => ['Accesorios', 'glasses'], 'calzado' => ['Calzado', 'sport-shoe'], 'deport' => ['Deportiva', 'dumbbell'],
     ] as $clave => $dato) {
         if (str_contains($n, $clave)) return $dato;
     }
-    return [$nombre, '🛍️'];
+    return [$nombre, 'shopping-bag'];
 };
 
 $cifras = [];
@@ -114,7 +114,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php foreach ($categoriasInicio as $c): [$nombreCorto, $icono] = $iconoCategoria($c['nomCategoria']); ?>
     <li>
       <a class="categoria-tarjeta" href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php?cat=<?= (int)$c['idcategoria'] ?>">
-        <span class="categoria-icono" aria-hidden="true"><?= $icono ?></span>
+        <?= icono($icono, 'categoria-icono') ?>
         <?= htmlspecialchars($nombreCorto) ?>
       </a>
     </li>
@@ -153,11 +153,11 @@ require_once __DIR__ . '/includes/header.php';
   </div>
 
   <?php if (empty($locales)): ?>
-  <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
-      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🏪</span>
+  <div class="alerta alerta-info estado-vacio">
+      <?= icono('store', 'estado-vacio-icono') ?>
     <p>Todavía no hay locales publicados. ¡Sé el primero!</p>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/<?= sesionActiva() ? 'local/crearLocal.php' : 'usuario/ingresarCuenta.php' ?>"
-       class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Publica tu local gratis</a>
+       class="btn-primary btn-sm">Publica tu local gratis</a>
   </div>
   <?php else: ?>
   <div class="cards-grid">
@@ -165,11 +165,11 @@ require_once __DIR__ . '/includes/header.php';
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/verLocal.php?id=<?= urlencode((string)$loc['idLocal']) ?>" class="card">
       <?php $fotosLocal = obtenerImagenesProducto($loc['fotosUrl'] ?? null); ?>
       <?php if (!empty($fotosLocal)): ?>
-        <img class="foto-local-demo"
+        <span class="card-foto card-foto-lg"><img class="foto-local-demo"
              src="<?= htmlspecialchars($fotosLocal[0], ENT_QUOTES, 'UTF-8') ?>"
              alt="<?= htmlspecialchars($loc['nomLocal'], ENT_QUOTES, 'UTF-8') ?>"
              width="400" height="300"
-             loading="lazy" decoding="async">
+             loading="lazy" decoding="async"></span>
       <?php endif; ?>
       <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['nomCategoria'] ?? 'Mixto') ?></span>
       <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>
