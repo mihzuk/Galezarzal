@@ -82,3 +82,26 @@ if ($_logueado) {
     <?php endif; ?>
   </div>
 </header>
+
+<?php
+// Barra de navegación para celular (#51): se muestra solo en pantallas de 768 px o menos.
+$_esVendedor = $_logueado && ($_SESSION['nomRol'] ?? '') === 'Vendedor';
+$_menuMovil = [
+    ['inicio', '/index.php', '🏠', 'Inicio'],
+    $_esVendedor
+        ? ['milocal', '/local/miLocal.php', '🏬', 'Mi Local']
+        : ['locales', '/local/buscarLocal.php', '🏬', 'Locales'],
+    ['productos', '/local/buscarProducto.php', '👗', 'Productos'],
+    ['contactos', '/ayudas/consultarFAQ.php', '❔', 'Ayuda'],
+];
+?>
+<nav class="nav-movil" aria-label="Menú principal">
+  <?php foreach ($_menuMovil as [$_clave, $_ruta, $_icono, $_texto]): ?>
+    <a href="<?= htmlspecialchars(BASE_PATH . $_ruta) ?>"
+       class="<?= $_paginaActiva === $_clave ? 'activo' : '' ?>"
+       <?= $_paginaActiva === $_clave ? 'aria-current="page"' : '' ?>>
+      <span class="nav-movil-icono" aria-hidden="true"><?= $_icono ?></span>
+      <span><?= htmlspecialchars($_texto) ?></span>
+    </a>
+  <?php endforeach; ?>
+</nav>
