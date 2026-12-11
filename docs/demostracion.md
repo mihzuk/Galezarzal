@@ -8,6 +8,30 @@ Esta guía cumple la historia técnica **#24** (épica #5, RNF-02 y RNF-10): dó
 | Página de estado pública | _Pendiente: se completa al crear el monitor_ |
 | Datos | Solo de demostración. Nunca correos ni contraseñas de personas reales |
 
+## 0. Lo que usamos: un solo servicio gratis en Render
+
+El equipo no tiene presupuesto, así que la demostración corre en **un Web Service gratis** con la imagen `ghcr.io/mihzuk/galezarzal-marketplace:render`. Esa imagen (`Dockerfile.render`) es la normal más MariaDB dentro del mismo contenedor, porque los servicios privados y los discos de Render son de pago.
+
+Al arrancar, `deploy/render/iniciar.sh`:
+
+1. Arranca MariaDB (configurada para poca memoria en `deploy/render/mariadb.cnf`).
+2. Crea la base con `01_esquema.sql`, `02_datos_referencia.sql` y `03_datos_demo.sql`.
+3. Crea el usuario de la aplicación solo con permisos de datos (como `05_permisos_docker.sh`).
+4. Pone Apache en el puerto que da Render (`PORT`) y lo arranca.
+
+La CI la prueba en el job `render`: construye la imagen, la arranca con 512 MB y comprueba `salud.php`.
+
+**Lo que hay que saber:** sin disco, cada vez que el servicio se duerme (15 minutos sin visitas) o se publica una versión nueva, la base vuelve a los datos de demostración. Lo que se cree en la demo se pierde después. Para la sustentación, abre el sitio unos minutos antes.
+
+**Crear el servicio (una vez):**
+
+1. **New > Web Service > Deploy an existing image from a registry**, imagen `ghcr.io/mihzuk/galezarzal-marketplace:render`, plan **Free**.
+2. Variables: ninguna es obligatoria. La base, el usuario y la contraseña se crean solos, y `APP_URL` sale de la dirección que da Render. `MOSTRAR_ENLACE_RECUPERACION` queda en `false`.
+3. **Health Check Path:** `/galezarzal/salud.php`.
+4. **Settings > Deploy Hook:** se guarda en GitHub como el secreto `RENDER_DEPLOY_HOOK`. Desde ahí cada fusión en `main` publica sola (sección 4).
+
+Las secciones 1 a 3 describen la opción de pago (MySQL aparte con disco), por si algún día hay presupuesto.
+
 ## 1. Dónde publicamos
 
 En **Render**, con dos servicios:

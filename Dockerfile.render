@@ -1,0 +1,36 @@
+# ============================================================
+#  GALEZARZAL — Imagen para Render en el plan gratis (Issue #24)
+#
+#  Parte de la imagen normal (Dockerfile) y le agrega MariaDB dentro
+#  del mismo contenedor, porque Render no tiene MySQL gratis.
+#  La base se crea al arrancar con los scripts de database/ (datos de
+#  demostración). En el plan gratis no hay disco: cada vez que el
+#  servicio se duerme o se publica una versión nueva, la base vuelve a
+#  los datos de demostración.
+#
+#  Para desarrollo y la CI se sigue usando docker-compose.yml.
+# ============================================================
+ARG IMAGEN_BASE=ghcr.io/mihzuk/galezarzal-marketplace:latest
+FROM ${IMAGEN_BASE}
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends mariadb-server \
+    && rm -rf /var/lib/apt/lists/* /var/lib/mysql/*
+
+COPY deploy/render/mariadb.cnf /etc/mysql/mariadb.conf.d/99-galezarzal.cnf
+COPY deploy/render/iniciar.sh /usr/local/bin/iniciar-render
+
+# La raíz del sitio lleva a la aplicación, y la carpeta deploy/ no se publica
+RUN chmod +x /usr/local/bin/iniciar-render \
+    && printf '%s\n' \
+       'RedirectMatch 302 "^/$" "/galezarzal/"' \
+       '<DirectoryMatch "^/var/www/html/galezarzal/deploy(/|$)">' \
+       '    Require all denied' \
+       '</DirectoryMatch>' \
+       '<FilesMatch "^Dockerfile\.render$">' \
+       '    Require all denied' \
+       '</FilesMatch>' \
+       > /etc/apache2/conf-available/galezarzal-render.conf \
+    && a2enconf galezarzal-render
+
+CMD ["iniciar-render"]

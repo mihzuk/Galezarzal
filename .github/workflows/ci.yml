@@ -61,3 +61,40 @@ jobs:
       - name: Limpiar entorno de pruebas
         if: always()
         run: docker compose down -v
+
+  render:
+    name: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen base e imagen de Render
+        run: |
+          docker build -t galezarzal-base .
+          docker build -f Dockerfile.render --build-arg IMAGEN_BASE=galezarzal-base -t galezarzal-render .
+
+      - name: Arrancar como en Render
+        run: |
+          docker run -d --name render -e PORT=10000 -p 10000:10000 --memory=512m galezarzal-render
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:10000/galezarzal/salud.php && break
+            sleep 2
+          done
+
+      - name: Verificar salud y paginas
+        run: |
+          curl -fsS http://127.0.0.1:10000/galezarzal/salud.php | grep -q '"db":"ok"'
+          curl -fsS -o /dev/null http://127.0.0.1:10000/galezarzal/
+          curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:10000/ | grep -q 302
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/galezarzal/deploy/render/iniciar.sh)" = 403
+
+      - name: Mostrar registros si hay errores
+        if: failure()
+        run: docker logs render
+
+      - name: Limpiar
+        if: always()
+        run: docker rm -f render || true

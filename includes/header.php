@@ -49,6 +49,8 @@ if ($_logueado) {
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
          class="<?= $_paginaActiva === 'locales' ? 'activo' : '' ?>">Locales</a>
     <?php endif; ?>
+    <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarProducto.php"
+       class="<?= $_paginaActiva === 'productos' ? 'activo' : '' ?>">Productos</a>
     <a href="<?= htmlspecialchars(BASE_PATH) ?>/ayudas/consultarFAQ.php"
        class="<?= $_paginaActiva === 'contactos' ? 'activo' : '' ?>">Ayuda</a>
 

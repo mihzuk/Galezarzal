@@ -10,6 +10,20 @@ ini_set('display_errors', '0');
 ini_set('display_startup_errors', '0');
 ini_set('log_errors', '1');
 
+// Solo HTTPS (Issue #22, RNF-10). Detrás del proxy del hosting, si la visita
+// llegó por http:// se manda a https:// (301). En XAMPP no hay proxy ni
+// X-Forwarded-Proto, así que localhost sigue funcionando por http.
+require_once __DIR__ . '/sesion.php';
+if (PHP_SAPI !== 'cli') {
+    if (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'http') {
+        header('Location: https://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+        exit;
+    }
+    if (conexionHttps()) {
+        header('Strict-Transport-Security: max-age=31536000');
+    }
+}
+
 // Ajustes locales opcionales: se cargan PRIMERO. Lo que defina config.local.php
 // (DB_HOST, DB_USER, DB_PASS, DB_NAME, APP_URL_OVERRIDE, correo...) gana sobre
 // los valores por defecto de abajo. No se sube config.local.php a Git.
