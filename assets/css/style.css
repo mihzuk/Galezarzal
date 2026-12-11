@@ -407,6 +407,25 @@ footer a { color: var(--rojo); }
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
 .w-full { width: 100%; }
 
+/* ── DETALLE DEL PRODUCTO (#62) ── */
+.detalle-producto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.galeria-miniaturas { display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap; }
+.galeria-miniatura {
+  padding: 0;
+  background: none;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.galeria-miniatura.activa { border-color: var(--rojo); }
+.barra-pedido,
+.barra-pedido-espacio { display: none; }
+
 /* ── BARRA DE NAVEGACIÓN PARA CELULAR (#51) ── */
 .nav-movil { display: none; }
 
@@ -442,6 +461,28 @@ footer a { color: var(--rojo); }
   }
   .nav-movil-icono { font-size: 1.3rem; line-height: 1; }
   .nav-movil a.activo { color: var(--rojo); font-weight: 700; }
+
+  /* Detalle del producto: foto arriba e información abajo (#62) */
+  .detalle-producto { grid-template-columns: 1fr; gap: 1.25rem; }
+
+  /* Barra de pedido encima de la barra de navegación (#62) */
+  .barra-pedido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    z-index: 99;
+    padding: .6rem 1rem;
+    background: var(--blanco);
+    box-shadow: 0 -2px 12px rgba(0,0,0,.15);
+  }
+  .barra-pedido-precio { font-size: 1.25rem; font-weight: 700; color: var(--rojo); }
+  .barra-pedido-boton { background: #25D366; border-color: #25D366; white-space: nowrap; }
+  .barra-pedido-espacio { display: block; height: 64px; }
   .config-layout { flex-direction: column; }
   .sidebar { width: 100%; }
   .form-row { grid-template-columns: 1fr; }

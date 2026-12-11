@@ -59,7 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['favorito'])) {
 
 $fotos = obtenerImagenesProducto($producto['fotosUrl'] ?? null);
 $nombreSitio = nombreSitio();
-$msgWA = urlencode("Hola, vi el producto «{$producto['nomProducto']}» en {$nombreSitio} y me interesa. ¿Está disponible?");
+$precioTexto = '$' . number_format((float)$producto['precio'], 0, ',', '.');
+// El mensaje incluye el producto y el precio (#62).
+$msgWA = rawurlencode("Hola, vi «{$producto['nomProducto']}» ({$precioTexto}) en {$nombreSitio} y me interesa. ¿Está disponible?");
+$puedePedir = $producto['estado'] !== 'agotado' && !empty($producto['urlWhatsapp']);
+$urlPedido = $puedePedir ? 'https://wa.me/' . $producto['urlWhatsapp'] . '?text=' . $msgWA : '';
 
 // El detalle de un producto marca «Productos» en el menú (#53).
 $paginaActiva = 'productos';
@@ -74,15 +78,24 @@ require_once __DIR__ . '/../includes/header.php';
     <?= htmlspecialchars($producto['nomProducto']) ?>
   </p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+  <div class="detalle-producto">
     <!-- Fotos -->
     <div>
       <?php if (!empty($fotos[0])): ?>
-        <?= imagenProductoHtml($fotos[0], $producto['nomProducto'], 'width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;') ?>
+        <?= imagenProductoHtml(
+            $fotos[0],
+            $producto['nomProducto'],
+            'width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;',
+            ['id' => 'foto-principal']
+        ) ?>
         <?php if (count($fotos) > 1): ?>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;">
-          <?php foreach (array_slice($fotos, 1, 4) as $f): ?>
-          <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid #eee;') ?>
+        <!-- Al tocar una miniatura cambia la foto grande (#62) -->
+        <div class="galeria-miniaturas">
+          <?php foreach (array_slice($fotos, 0, 5) as $i => $f): ?>
+          <button type="button" class="galeria-miniatura<?= $i === 0 ? ' activa' : '' ?>"
+                  aria-label="Ver foto <?= $i + 1 ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
+            <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;display:block;') ?>
+          </button>
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
@@ -124,10 +137,10 @@ require_once __DIR__ . '/../includes/header.php';
 
       <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
         <?php if ($producto['estado'] !== 'agotado'): ?>
-          <?php if (!empty($producto['urlWhatsapp'])): ?>
-            <a href="https://wa.me/<?= htmlspecialchars($producto['urlWhatsapp']) ?>?text=<?= $msgWA ?>"
-              target="_blank" class="btn-primary" style="background:#25D366;border-color:#25D366;">
-              💬 Escríbele por WhatsApp
+          <?php if ($puedePedir): ?>
+            <a href="<?= htmlspecialchars($urlPedido) ?>"
+              target="_blank" rel="noopener" class="btn-primary" style="background:#25D366;border-color:#25D366;">
+              💬 Pedir por WhatsApp
             </a>
           <?php else: ?>
             <span class="text-gris">Contacto no disponible</span>
@@ -166,5 +179,36 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
   <?php endif; ?>
 </section>
+
+<?php if ($puedePedir): ?>
+<!-- En el celular, precio y pedido siempre a mano (#62) -->
+<div class="barra-pedido-espacio" aria-hidden="true"></div>
+<div class="barra-pedido">
+  <span class="barra-pedido-precio"><?= htmlspecialchars($precioTexto) ?></span>
+  <a href="<?= htmlspecialchars($urlPedido) ?>" target="_blank" rel="noopener" class="btn-primary barra-pedido-boton">
+    💬 Pedir por WhatsApp
+  </a>
+</div>
+<?php endif; ?>
+
+<script>
+// Galería: la miniatura tocada pasa a la foto grande (#62).
+(function () {
+  var principal = document.getElementById('foto-principal');
+  if (!principal) return;
+  var botones = document.querySelectorAll('.galeria-miniatura');
+  botones.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var miniatura = boton.querySelector('img');
+      if (!miniatura) return;
+      principal.src = miniatura.src;
+      botones.forEach(function (b) {
+        b.classList.toggle('activa', b === boton);
+        b.setAttribute('aria-pressed', b === boton ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
