@@ -71,6 +71,15 @@ if (!empty($local['urlWhatsapp'])) {
     $urlWhatsappLocal = 'https://wa.me/' . $local['urlWhatsapp'] . '?text=' . rawurlencode($msgLocal);
 }
 
+// Vista previa al compartir: foto de un producto, nombre y descripción (#63)
+$fotosPrimerProducto = $productos ? obtenerImagenesProducto($productos[0]['fotosUrl'] ?? null) : [];
+$imagenCompartir = $fotosPrimerProducto[0] ?? '';
+$totalProductos = count($productos);
+$descripcionPagina = (trim((string)($local['describLocal'] ?? '')) !== '' ? $local['describLocal'] : 'Local de la Galería de Zarzal.')
+    . ' ' . ($totalProductos > 0 ? $totalProductos . ($totalProductos === 1 ? ' producto' : ' productos') . ' en su catálogo.' : '');
+$tituloCompartir = $local['nomLocal'] . ' — Galería de Zarzal';
+$textoCompartir = 'Mira el local «' . $local['nomLocal'] . '» en ' . nombreSitio();
+
 $paginaActiva = 'locales';
 $tituloPagina = $local['nomLocal'];
 
@@ -135,6 +144,14 @@ require_once __DIR__ . '/../includes/header.php';
           <?= icono('message-circle') ?>Escríbele por WhatsApp
         </a>
       <?php endif; ?>
+
+        <button type="button" class="btn-outline btn-compartir"
+                data-url="<?= htmlspecialchars(urlPaginaActual(), ENT_QUOTES, 'UTF-8') ?>"
+                data-titulo="<?= htmlspecialchars($tituloCompartir, ENT_QUOTES, 'UTF-8') ?>"
+                data-texto="<?= htmlspecialchars($textoCompartir, ENT_QUOTES, 'UTF-8') ?>">
+          <?= icono('share') ?>Compartir
+        </button>
+        <span class="texto-pequeno compartir-estado" role="status" aria-live="polite"></span>
 
     </div>
   </div>
@@ -208,5 +225,7 @@ require_once __DIR__ . '/../includes/header.php';
 <a href="<?= htmlspecialchars($urlWhatsappLocal) ?>" target="_blank" rel="noopener"
    class="wa-flotante" aria-label="Escríbele por WhatsApp a <?= htmlspecialchars($local['nomLocal']) ?>"><?= icono('message-circle') ?></a>
 <?php endif; ?>
+
+<script src="<?= htmlspecialchars(BASE_PATH) ?>/assets/js/compartir.js" defer></script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
