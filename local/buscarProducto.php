@@ -69,11 +69,11 @@ require_once __DIR__ . '/../includes/header.php';
                 <a href="<?= BASE_PATH ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>"
                    class="card">
 
-                    <?php if ($foto): ?>
-                        <img src="<?= htmlspecialchars($foto, ENT_QUOTES, 'UTF-8') ?>"
-                             alt="<?= htmlspecialchars($p['nomProducto'], ENT_QUOTES, 'UTF-8') ?>"
-                             style="width:100%;height:180px;object-fit:cover;border-radius:6px;">
-                    <?php endif; ?>
+                    <?= imagenProductoHtml(
+                        $foto,
+                        $p['nomProducto'],
+                        'width:100%;height:180px;object-fit:cover;border-radius:6px;'
+                    ) ?>
 
                     <h3><?= htmlspecialchars($p['nomProducto'], ENT_QUOTES, 'UTF-8') ?></h3>
 

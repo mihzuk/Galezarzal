@@ -77,12 +77,11 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Fotos -->
     <div>
       <?php if (!empty($fotos[0])): ?>
-        <img src="<?= htmlspecialchars($fotos[0]) ?>" alt="<?= htmlspecialchars($producto['nomProducto']) ?>"
-             style="width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;">
+        <?= imagenProductoHtml($fotos[0], $producto['nomProducto'], 'width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;') ?>
         <?php if (count($fotos) > 1): ?>
         <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;">
           <?php foreach (array_slice($fotos, 1, 4) as $f): ?>
-          <img src="<?= htmlspecialchars($f) ?>" style="width:70px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid #eee;">
+          <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid #eee;') ?>
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
@@ -157,9 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php foreach ($otros as $o): ?>
       <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
       <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card">
-        <?php if (!empty($oFotos[0])): ?>
-          <img src="<?= htmlspecialchars($oFotos[0]) ?>" style="width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;">
-        <?php endif; ?>
+        <?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
         <h3 style="font-size:.9rem;"><?= htmlspecialchars($o['nomProducto']) ?></h3>
         <p style="color:var(--rojo);font-weight:700;">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
       </a>

@@ -30,6 +30,36 @@ function resolverImagenProducto(string $foto): string
 }
 
 /**
+ * Ruta de la imagen de respaldo para productos sin foto (#52).
+ */
+function urlImagenRespaldoProducto(): string
+{
+    return BASE_PATH . '/assets/img/producto-sin-foto.svg';
+}
+
+/**
+ * Etiqueta <img> de un producto con imagen de respaldo (#52).
+ * Si no hay foto se muestra el respaldo; si la foto no carga,
+ * el navegador la cambia por el respaldo en vez del ícono roto.
+ */
+function imagenProductoHtml(string $url, string $alt, string $estilo): string
+{
+    $respaldo = urlImagenRespaldoProducto();
+    $src = $url !== '' ? $url : $respaldo;
+
+    $html = '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"'
+        . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
+        . ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
+
+    if ($url !== '') {
+        $js = 'this.onerror=null;this.src=' . json_encode($respaldo, JSON_UNESCAPED_SLASHES) . ';';
+        $html .= ' onerror="' . htmlspecialchars($js, ENT_QUOTES, 'UTF-8') . '"';
+    }
+
+    return $html . '>';
+}
+
+/**
  * Obtiene las imágenes válidas de un producto.
  */
 function obtenerImagenesProducto(?string $json): array

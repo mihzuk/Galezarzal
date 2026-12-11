@@ -1,0 +1,35 @@
+<?php
+
+use PHPUnit\Framework\TestCase;
+
+if (!defined('BASE_PATH')) {
+    define('BASE_PATH', '/galezarzal');
+}
+
+require_once __DIR__ . '/../includes/imagenes.php';
+
+final class ImagenesTest extends TestCase
+{
+    public function testSinFotoMuestraElRespaldo(): void
+    {
+        $html = imagenProductoHtml('', 'Camisa', 'height:140px;');
+
+        self::assertStringContainsString('src="/galezarzal/assets/img/producto-sin-foto.svg"', $html);
+        self::assertStringNotContainsString('onerror', $html);
+    }
+
+    public function testFotoQueNoCargaCambiaAlRespaldo(): void
+    {
+        $html = imagenProductoHtml('https://example.com/no-existe.jpg', 'Camisa', 'height:140px;');
+
+        self::assertStringContainsString('src="https://example.com/no-existe.jpg"', $html);
+        self::assertStringContainsString('onerror="this.onerror=null;this.src=&quot;/galezarzal/assets/img/producto-sin-foto.svg&quot;;"', $html);
+    }
+
+    public function testEscapaElTextoAlternativo(): void
+    {
+        $html = imagenProductoHtml('', '"><script>', 'height:140px;');
+
+        self::assertStringNotContainsString('<script>', $html);
+    }
+}
