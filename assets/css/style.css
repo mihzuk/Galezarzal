@@ -880,6 +880,19 @@ footer a { color: var(--blanco); text-decoration: underline; }
   }
   .sidebar a { display: flex; align-items: center; }
   .navbar .btn-icono { width: var(--toque-min); height: var(--toque-min); }
+
+  /* Encabezado sin montarse con cualquier nombre de usuario: la ayuda ya está
+     en la barra de abajo y el nombre largo se recorta con «…» */
+  .navbar .btn-ayuda { display: none; }
+  .navbar .nav-acciones { margin-left: auto; min-width: 0; gap: .5rem; }
+  .navbar .logo,
+  .navbar .btn-icono { flex-shrink: 0; }
+  .navbar .btn-user { min-width: 0; max-width: 100%; padding: .4rem .9rem; }
+  .btn-user-nombre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* Pantallas muy angostas: solo el símbolo del logo */
+@media (max-width: 359px) {
+  .navbar .logo-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* ============================================================

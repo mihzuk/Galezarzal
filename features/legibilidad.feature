@@ -19,3 +19,9 @@ Característica: Legibilidad
     Dado que pongo el zoom del navegador en 200 %
     Cuando recorro inicio, local y producto
     Entonces el contenido no se corta ni se monta
+
+  Escenario: Encabezado del celular con un nombre de usuario largo
+    Dado que inicié sesión con un nombre de usuario de 28 letras
+    Cuando abro el sitio en un celular de 320 a 390 px de ancho
+    Entonces el logo, mi nombre y las notificaciones no se montan
+    Y si el nombre no cabe se recorta con «…»
