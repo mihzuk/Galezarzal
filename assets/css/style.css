@@ -438,10 +438,41 @@ footer a { color: var(--rojo); }
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
 .w-full { width: 100%; }
 
+/* ── BARRA DE NAVEGACIÓN PARA CELULAR (#51) ── */
+.nav-movil { display: none; }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .navbar { padding: .6rem 1rem; gap: 1rem; }
   .navbar nav { display: none; }
+
+  /* Espacio para que la barra de abajo no tape el pie de página */
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+  .nav-movil {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--oscuro);
+    box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+  }
+  .nav-movil a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .15rem;
+    color: #ccc;
+    font-size: .75rem;
+  }
+  .nav-movil-icono { font-size: 1.3rem; line-height: 1; }
+  .nav-movil a.activo { color: var(--rojo); font-weight: 700; }
   .config-layout { flex-direction: column; }
   .sidebar { width: 100%; }
   .form-row { grid-template-columns: 1fr; }
