@@ -27,7 +27,8 @@ $st = $db->prepare($sql);
 $st->execute($params);
 $productos = $st->fetchAll();
 
-$paginaActiva = 'locales';
+// El menú marca «Productos» al buscar productos (#53).
+$paginaActiva = 'productos';
 $tituloPagina = 'Buscar productos';
 require_once __DIR__ . '/../includes/header.php';
 ?>

@@ -61,7 +61,8 @@ $fotos = obtenerImagenesProducto($producto['fotosUrl'] ?? null);
 $nombreSitio = nombreSitio();
 $msgWA = urlencode("Hola, vi el producto «{$producto['nomProducto']}» en {$nombreSitio} y me interesa. ¿Está disponible?");
 
-$paginaActiva = 'locales';
+// El detalle de un producto marca «Productos» en el menú (#53).
+$paginaActiva = 'productos';
 $tituloPagina = $producto['nomProducto'];
 require_once __DIR__ . '/../includes/header.php';
 ?>
