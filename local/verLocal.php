@@ -166,7 +166,7 @@ require_once __DIR__ . '/../includes/header.php';
         >
 
           <?php $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
-          <span class="card-foto"><?= imagenProductoHtml($fotos[0] ?? '', $p['nomProducto']) ?></span>
+          <span class="card-foto"><?= imagenProductoHtml($fotos[0] ?? '', $p['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
 
           <span class="card-badge badge-mixto badge-sm">
             <?= htmlspecialchars($p['seccion'] ?? '') ?>

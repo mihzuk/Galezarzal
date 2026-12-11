@@ -168,7 +168,8 @@ require_once __DIR__ . '/includes/header.php';
         <span class="card-foto card-foto-lg"><img class="foto-local-demo"
              src="<?= htmlspecialchars($fotosLocal[0], ENT_QUOTES, 'UTF-8') ?>"
              alt="<?= htmlspecialchars($loc['nomLocal'], ENT_QUOTES, 'UTF-8') ?>"
-             loading="lazy"></span>
+             width="400" height="300"
+             loading="lazy" decoding="async"></span>
       <?php endif; ?>
       <span class="card-badge badge-mixto"><?= htmlspecialchars($loc['nomCategoria'] ?? 'Mixto') ?></span>
       <h3><?= htmlspecialchars($loc['nomLocal']) ?></h3>

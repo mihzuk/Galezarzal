@@ -112,7 +112,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php $pf = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
         <div class="card card-producto">
           <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= (int)$p['idProducto'] ?>" class="card-enlace">
-            <span class="card-foto card-foto-sm"><?= imagenProductoHtml($pf[0] ?? '', '') ?></span>
+            <span class="card-foto card-foto-sm"><?= imagenProductoHtml($pf[0] ?? '', '', '', ['width' => 400, 'height' => 300]) ?></span>
             <h3><?= htmlspecialchars($p['nomProducto']) ?></h3>
             <p class="precio">$<?= number_format($p['precio'], 0, ',', '.') ?></p>
             <p class="texto-pequeno"><?= htmlspecialchars($p['nomLocal']) ?></p>

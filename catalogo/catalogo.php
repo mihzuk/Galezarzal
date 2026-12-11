@@ -83,14 +83,14 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Fotos -->
     <div>
       <?php if (!empty($fotos[0])): ?>
-        <?= imagenProductoHtml($fotos[0], $producto['nomProducto'], '', ['id' => 'foto-principal', 'class' => 'foto-principal']) ?>
+        <?= imagenProductoHtml($fotos[0], $producto['nomProducto'], '', ['id' => 'foto-principal', 'class' => 'foto-principal', 'loading' => 'eager', 'fetchpriority' => 'high']) ?>
         <?php if (count($fotos) > 1): ?>
         <!-- Al tocar una miniatura cambia la foto grande (#62) -->
         <div class="galeria-miniaturas">
           <?php foreach (array_slice($fotos, 0, 5) as $i => $f): ?>
           <button type="button" class="galeria-miniatura<?= $i === 0 ? ' activa' : '' ?>"
                   aria-label="Ver foto <?= $i + 1 ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
-            <?= imagenProductoHtml($f, '', '', ['class' => 'miniatura-img']) ?>
+            <?= imagenProductoHtml($f, '', '', ['class' => 'miniatura-img', 'width' => 70, 'height' => 70]) ?>
           </button>
           <?php endforeach; ?>
         </div>
@@ -166,7 +166,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php foreach ($otros as $o): ?>
       <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
       <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card card-producto">
-        <span class="card-foto card-foto-sm"><?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto']) ?></span>
+        <span class="card-foto card-foto-sm"><?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], '', ['width' => 400, 'height' => 300]) ?></span>
         <h3><?= htmlspecialchars($o['nomProducto']) ?></h3>
         <p class="precio">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
       </a>
