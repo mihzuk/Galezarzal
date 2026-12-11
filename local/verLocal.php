@@ -149,17 +149,12 @@ require_once __DIR__ . '/../includes/header.php';
           class="card"
         >
 
-          <?php if ($p['fotosUrl']): ?>
-            <?php $fotos = obtenerImagenesProducto($p['fotosUrl']); ?>
-
-            <?php if (!empty($fotos[0])): ?>
-              <img
-                src="<?= htmlspecialchars($fotos[0]) ?>"
-                alt="<?= htmlspecialchars($p['nomProducto']) ?>"
-                style="border-radius:6px;margin-bottom:.75rem;height:140px;object-fit:cover;width:100%;"
-              >
-            <?php endif; ?>
-          <?php endif; ?>
+          <?php $fotos = obtenerImagenesProducto($p['fotosUrl'] ?? null); ?>
+          <?= imagenProductoHtml(
+              $fotos[0] ?? '',
+              $p['nomProducto'],
+              'border-radius:6px;margin-bottom:.75rem;height:140px;object-fit:cover;width:100%;'
+          ) ?>
 
           <span
             class="card-badge badge-mixto"
