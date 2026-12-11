@@ -85,6 +85,19 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-077 | demostracion-publicada.feature | Los datos sobreviven a una nueva publicación | Automatizable | Sin cobertura directa identificada |
 | G-078 | demostracion-publicada.feature | Chequeo de salud | Automatizable | Sin cobertura directa identificada |
 | G-079 | demostracion-publicada.feature | La base de datos no responde | Automatizable | Sin cobertura directa identificada |
+| G-080 | locales.feature | Crear un local con sus datos | Automatizable | Sin cobertura directa identificada |
+| G-081 | locales.feature | WhatsApp no válido al crear el local | Automatizable | Sin cobertura directa identificada |
+| G-082 | locales.feature | Correo de contacto del local | Automatizable | Sin cobertura directa identificada |
+| G-083 | locales.feature | Modificar la información del local | Automatizable | Sin cobertura directa identificada |
+| G-084 | locales.feature | Dejar el nombre del local vacío | Automatizable | Sin cobertura directa identificada |
+| G-085 | locales.feature | El administrador desactiva un local | Automatizable | Sin cobertura directa identificada |
+| G-086 | locales.feature | El dueño oculta su local | Automatizable | Sin cobertura directa identificada |
+| G-087 | locales.feature | Un vendedor intenta usar la moderación | Automatizable | Sin cobertura directa identificada |
+| G-088 | locales.feature | El dueño no puede reactivar un local que desactivó el administrador | Automatizable | Sin cobertura directa identificada |
+| G-089 | locales.feature | Ver el detalle de un local | Automatizable | Sin cobertura directa identificada |
+| G-090 | locales.feature | Abrir un local que no existe | Automatizable | Sin cobertura directa identificada |
+| G-091 | catalogo-eliminar-producto.feature | Eliminar (desactivar) un producto | Automatizable | Sin cobertura directa identificada |
+| G-092 | catalogo-eliminar-producto.feature | Eliminar un producto de otro local | Automatizable | Sin cobertura directa identificada |
 
 Total de escenarios: 79
 
