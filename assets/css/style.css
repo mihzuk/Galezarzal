@@ -322,6 +322,37 @@ tbody td { padding: .65rem 1rem; }
 .local-meta span::before { content: '📍 '; }
 .local-meta .horario::before { content: '🕐 '; }
 
+/* Estado del local y WhatsApp flotante (#61) */
+.local-meta .estado-local::before { content: none; }
+.estado-local {
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .8rem;
+}
+.estado-local.abierto { background: #2ecc71; color: #0b3d20; }
+.estado-local.cerrado { background: #e8e8e8; color: #444; }
+.wa-flotante { display: none; }
+@media (max-width: 768px) {
+  .wa-flotante {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 1rem;
+    /* encima de la barra de navegación del celular (#51) */
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 1rem);
+    z-index: 99;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+}
+
 /* ── STATS (Mi local) ── */
 .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
 .stat-card {
