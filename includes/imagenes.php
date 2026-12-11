@@ -51,7 +51,11 @@ function imagenProductoHtml(string $url, string $alt, string $estilo, array $atr
         . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"'
         . ' style="' . htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8') . '"';
 
-    // Atributos extra, por ejemplo id o class (#62).
+    // Por defecto la imagen se descarga solo cuando va a verse (#68).
+    // Se puede cambiar, por ejemplo ['loading' => 'eager'] para la foto principal.
+    $atributos += ['loading' => 'lazy', 'decoding' => 'async'];
+
+    // Atributos extra, por ejemplo id, class, width o height (#62, #68).
     foreach ($atributos as $nombre => $valor) {
         if (preg_match('/^[a-z][a-z0-9-]*$/', (string)$nombre) && $nombre !== 'onerror') {
             $html .= ' ' . $nombre . '="' . htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8') . '"';

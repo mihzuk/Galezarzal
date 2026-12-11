@@ -34,6 +34,24 @@ final class ImagenesTest extends TestCase
         self::assertStringNotContainsString('alert(1)', $html);
     }
 
+    public function testCargaDiferidaPorDefecto(): void
+    {
+        $html = imagenProductoHtml('', 'Camisa', 'height:140px;', ['width' => 400, 'height' => 300]);
+
+        self::assertStringContainsString('loading="lazy"', $html);
+        self::assertStringContainsString('decoding="async"', $html);
+        self::assertStringContainsString('width="400"', $html);
+        self::assertStringContainsString('height="300"', $html);
+    }
+
+    public function testLaFotoPrincipalPuedeCargarDeUna(): void
+    {
+        $html = imagenProductoHtml('', 'Camisa', '', ['loading' => 'eager']);
+
+        self::assertStringContainsString('loading="eager"', $html);
+        self::assertStringNotContainsString('loading="lazy"', $html);
+    }
+
     public function testEscapaElTextoAlternativo(): void
     {
         $html = imagenProductoHtml('', '"><script>', 'height:140px;');

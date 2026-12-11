@@ -168,7 +168,8 @@ require_once __DIR__ . '/../includes/header.php';
           <?= imagenProductoHtml(
               $fotos[0] ?? '',
               $p['nomProducto'],
-              'border-radius:6px;margin-bottom:.75rem;height:140px;object-fit:cover;width:100%;'
+              'border-radius:6px;margin-bottom:.75rem;height:140px;object-fit:cover;width:100%;',
+              ['width' => 400, 'height' => 300]
           ) ?>
 
           <span

@@ -85,8 +85,8 @@ require_once __DIR__ . '/../includes/header.php';
         <?= imagenProductoHtml(
             $fotos[0],
             $producto['nomProducto'],
-            'width:100%;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;',
-            ['id' => 'foto-principal']
+            'width:100%;height:auto;border-radius:var(--radio);box-shadow:var(--sombra);object-fit:cover;max-height:400px;',
+            ['id' => 'foto-principal', 'loading' => 'eager', 'fetchpriority' => 'high', 'width' => 800, 'height' => 800]
         ) ?>
         <?php if (count($fotos) > 1): ?>
         <!-- Al tocar una miniatura cambia la foto grande (#62) -->
@@ -94,7 +94,7 @@ require_once __DIR__ . '/../includes/header.php';
           <?php foreach (array_slice($fotos, 0, 5) as $i => $f): ?>
           <button type="button" class="galeria-miniatura<?= $i === 0 ? ' activa' : '' ?>"
                   aria-label="Ver foto <?= $i + 1 ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>">
-            <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;display:block;') ?>
+            <?= imagenProductoHtml($f, '', 'width:70px;height:70px;object-fit:cover;border-radius:6px;display:block;', ['width' => 70, 'height' => 70]) ?>
           </button>
           <?php endforeach; ?>
         </div>
@@ -170,7 +170,7 @@ require_once __DIR__ . '/../includes/header.php';
       <?php foreach ($otros as $o): ?>
       <?php $oFotos = obtenerImagenesProducto($o['fotosUrl'] ?? null); ?>
       <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/catalogo/catalogo.php?id=<?= $o['idProducto'] ?>" class="card">
-        <?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;') ?>
+        <?= imagenProductoHtml($oFotos[0] ?? '', $o['nomProducto'], 'width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;', ['width' => 400, 'height' => 300]) ?>
         <h3 style="font-size:.9rem;"><?= htmlspecialchars($o['nomProducto']) ?></h3>
         <p style="color:var(--rojo-texto);font-weight:700;">$<?= number_format($o['precio'], 0, ',', '.') ?></p>
       </a>
