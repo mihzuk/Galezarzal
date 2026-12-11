@@ -8,6 +8,7 @@ iniciarSesionSegura();
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/configuracion.php';
+require_once __DIR__ . '/compartir.php';
 require_once __DIR__ . '/iconos.php';
 
 $_nombreSitio   = nombreSitio();
@@ -33,6 +34,14 @@ if ($_logueado) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($_tituloPagina) ?> — <?= htmlspecialchars($_nombreSitio) ?></title>
+  <?php
+  // Descripción y vista previa al compartir (#63). Cada página puede definir
+  // $descripcionPagina, $imagenCompartir (vacía = imagen general) y $tipoCompartir.
+  $_descripcion = descripcionCorta($descripcionPagina
+      ?? 'Los locales de la Galería de Zarzal en tu celular: mira catálogos, compara precios y escríbele al vendedor por WhatsApp.');
+  $_tituloCompartir = $tituloCompartir ?? (isset($tituloPagina) ? $_tituloPagina . ' — ' . $_nombreSitio : $_nombreSitio);
+  ?>
+  <?= etiquetasCompartir($_tituloCompartir, $_descripcion, $imagenCompartir ?? '', $tipoCompartir ?? 'website') ?>
   <link rel="icon" href="<?= htmlspecialchars(BASE_PATH) ?>/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="<?= htmlspecialchars(BASE_PATH) ?>/favicon.ico" sizes="48x48">
   <!-- Poppins para los títulos (#66); swap muestra el texto con la letra del sistema mientras carga -->

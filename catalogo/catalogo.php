@@ -66,6 +66,14 @@ $msgWA = rawurlencode("Hola, vi «{$producto['nomProducto']}» ({$precioTexto}) 
 $puedePedir = $producto['estado'] !== 'agotado' && !empty($producto['urlWhatsapp']);
 $urlPedido = $puedePedir ? 'https://wa.me/' . $producto['urlWhatsapp'] . '?text=' . $msgWA : '';
 
+// Vista previa al compartir: foto, nombre y precio (#63)
+$descripcionPagina = $precioTexto . ' · ' . $producto['nomCategoria'] . ' · ' . $producto['nomLocal'] . ', Galería de Zarzal.'
+    . (trim((string)($producto['describProducto'] ?? '')) !== '' ? ' ' . $producto['describProducto'] : '');
+$imagenCompartir = $fotos[0] ?? '';
+$tipoCompartir = 'product';
+$tituloCompartir = $producto['nomProducto'] . ' — ' . $precioTexto;
+$textoCompartir = 'Mira «' . $producto['nomProducto'] . '» (' . $precioTexto . ') en ' . $nombreSitio;
+
 // El detalle de un producto marca «Productos» en el menú (#53).
 $paginaActiva = 'productos';
 $tituloPagina = $producto['nomProducto'];
@@ -150,6 +158,13 @@ require_once __DIR__ . '/../includes/header.php';
           </button>
         </form>
         <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $producto['idLocal'] ?>" class="btn-outline">Ver todo el local</a>
+        <button type="button" class="btn-outline btn-compartir"
+                data-url="<?= htmlspecialchars(urlPaginaActual(), ENT_QUOTES, 'UTF-8') ?>"
+                data-titulo="<?= htmlspecialchars($tituloCompartir, ENT_QUOTES, 'UTF-8') ?>"
+                data-texto="<?= htmlspecialchars($textoCompartir, ENT_QUOTES, 'UTF-8') ?>">
+          <?= icono('share') ?>Compartir
+        </button>
+        <span class="texto-pequeno compartir-estado" role="status" aria-live="polite"></span>
       </div>
 
       <div class="aviso-crema con-icono">
@@ -206,5 +221,7 @@ require_once __DIR__ . '/../includes/header.php';
   });
 })();
 </script>
+
+<script src="<?= htmlspecialchars(BASE_PATH) ?>/assets/js/compartir.js" defer></script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
