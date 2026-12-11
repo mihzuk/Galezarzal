@@ -8,30 +8,52 @@ Los textos (verbos, mayúsculas, tuteo) siguen [`guia-de-textos.md`](guia-de-tex
 
 ## Logo
 
-El logo es un **toldo a rayas rojo y crema** (como los de los locales de la Galería) con un **gancho de ropa** debajo, y el nombre con «Gale» en blanco y «Zarzal» en rojo.
+El logo es un **toldo a rayas coral y durazno** (como los de los locales de la Galería) con un **gancho de ropa** debajo, y el nombre con «Gale» en oscuro y «Zarzal» en coral.
 
 | Archivo | Uso |
 |---|---|
-| `assets/img/logo-simbolo.svg` | Símbolo del encabezado, sobre fondo oscuro. Va junto al nombre, por eso lleva `alt=""` |
-| `assets/img/favicon.svg` y `favicon.ico` | Ícono de la pestaña del navegador (símbolo sobre un cuadro oscuro redondeado; el `.ico` trae 16, 32 y 48 px) |
+| `assets/img/logo-simbolo.svg` | Símbolo del encabezado, sobre fondo claro. Va junto al nombre, por eso lleva `alt=""` |
+| `assets/img/favicon.svg` y `favicon.ico` | Ícono de la pestaña del navegador (símbolo sobre un cuadro blanco redondeado; el `.ico` trae 16, 32 y 48 px) |
 | `assets/img/compartir.png` | Vista previa al compartir el enlace (1200 × 630). Lista para las etiquetas del #63 |
 
 El nombre del sitio sigue saliendo de la configuración (`nombreSitioLogoHtml()`): si el administrador lo cambia, la última palabra va en rojo.
 
 ## Colores
 
-La paleta no cambió. Se usan siempre las variables, nunca el código del color.
+Paleta **«Coral y durazno»**: fondos claros y cálidos, texto casi negro y un coral para las acciones. El encabezado, el inicio y las cabeceras son claros (durazno); solo el pie y el menú de configuración son oscuros. El contraste es WCAG 2.2: texto normal 4,5:1 o más (AA), 7:1 o más es AAA; texto grande y bordes de controles, 3:1 o más.
 
-| Variable | Color | Para qué |
-|---|---|---|
-| `--oscuro` | `#1A1A2E` | Encabezado, cabeceras (hero), barra del celular, pie |
-| `--rojo` | `#E94560` | Fondo de botones principales, insignias activas, franjas del toldo; texto **solo** sobre fondo oscuro y en tamaño grande |
-| `--rojo-texto` | `#C8304B` | Texto rojo sobre fondo claro: precios, enlaces, botones de contorno (4,9:1 sobre crema, #65) |
-| `--crema` | `#F1FAEE` | Fondo de las páginas y franjas del toldo |
-| `--blanco` | `#FFFFFF` | Tarjetas, formularios |
-| `--gris-texto` | `#6B6A64` | Texto secundario sobre fondo claro (4,5:1 o más, #65) |
-| `--gris` / `--gris-l` | `#888780` / `#E8E8E8` | Bordes y fondos; `--gris-l` es la silueta de las fotos mientras cargan |
-| `--whatsapp` | `#0E7C3A` | Botones de WhatsApp. Es el verde de WhatsApp oscurecido para que el texto blanco tenga 5,3:1 (el `#25D366` original tenía 2:1) |
+| Variable | Color | Para qué | Contraste |
+|---|---|---|---|
+| `--fondo` | `#FFFBF8` | Fondo de la página y del encabezado | — |
+| `--blanco` | `#FFFFFF` | Tarjetas, formularios y barra del celular | — |
+| `--pastel` | `#FFF0EA` | Píldora de la página activa, zonas suaves | — |
+| `--suave` | `#FFE3D9` | Durazno: inicio, cabecera del local y del login; píldora del menú del celular | — |
+| `--gris-l` | `#F2DDD4` | Separadores y silueta de las fotos al cargar; texto claro sobre el pie oscuro | 10,9:1 sobre `--oscuro` |
+| `--borde` | `#9A877E` | Bordes de campos, buscadores, filtros y botones secundarios | 3:1 o más |
+| `--oscuro` | `#2E2A28` | Texto principal; fondo del pie y del menú de configuración | 13,8:1 sobre `--fondo` (AAA) |
+| `--gris-texto` | `#6D615D` | Texto secundario | 4,8:1 o más sobre todos los fondos claros |
+| `--gris` | `#7E726C` | Pistas y placeholders | 4,5:1 |
+| `--rojo` | `#BF3F36` | Coral: botón principal con texto blanco; títulos grandes sobre durazno | 5,3:1 con blanco; 4,3:1 sobre `--suave` (solo texto grande) |
+| `--rojo-hover` | `#9E3129` | Botón principal al pasar el ratón | — |
+| `--rojo-texto` | `#B93A31` | Precios, enlaces y texto pequeño en coral | 4,6:1 o más sobre todos los fondos claros |
+| `--exito` / `--exito-fondo` | `#1E7A44` / `#E8F5EC` | Avisos de éxito, «Disponible» | 4,8:1 |
+| `--alerta` / `--alerta-fondo` | `#8A5A00` / `#FFF4DE` | Estados de espera | 5,4:1 |
+| `--error` / `--error-fondo` | `#B3261E` / `#FDECEC` | Avisos de error, «Agotado», botón de borrar | 5,7:1 |
+| `--whatsapp` | `#1E7A44` | Botones de WhatsApp | 5,4:1 con blanco |
+
+Las insignias de categoría tienen fondo pastel y texto de 5:1 o más (lila `#6E3FA8` sobre `#F4E9FF` para mujer y mixto, azul `#1F5FA8` sobre `#E6F1FF` para hombre).
+
+### Reglas para que siga siendo legible
+
+1. **El coral pequeño va con `--rojo-texto`.** `--rojo` sobre el durazno da 4,3:1: sirve para títulos grandes («ahora en tu celular») pero no para texto pequeño.
+2. **Los estados nunca solo con color.** Un aviso o estado lleva su palabra o su ícono («Guardado», «Agotado», «Abierto ahora», el mensaje del aviso), para quien no distingue el verde del rojo.
+3. **Los botones secundarios** (`.btn-outline`) van blancos con borde `--borde` y texto `--oscuro`, para que el coral destaque la acción principal.
+
+### Medición
+
+Se midió en el navegador el contraste de cada texto visible de 7 páginas (inicio, locales, un local, un producto, productos, inicio de sesión y favoritos): **239 textos, ninguno por debajo de su mínimo; 128 llegan a AAA (7:1 o más)**. Los únicos por debajo de 4,5:1 son títulos grandes en coral sobre el durazno (4,3:1), permitido para texto grande.
+
+Dejan de usarse la crema verdosa `#F1FAEE`, el azul noche del encabezado, el verde `#2ecc71`, el naranja `#f39c12` y el verde de WhatsApp `#25D366`, que no pasaban contraste.
 
 ## Letra
 
@@ -57,9 +79,9 @@ La paleta no cambió. Se usan siempre las variables, nunca el código del color.
 
 ## Motivo del toldo
 
-Las **franjas rojo y crema** de los toldos de la Galería. Se usan con moderación:
+Las **franjas coral** de los toldos de la Galería. Se usan con moderación:
 
-- Borde inferior del encabezado (6 px) y borde superior de la tarjeta de inicio de sesión.
+- Borde inferior del encabezado (12 px, como toldo que cuelga) y borde superior de la tarjeta de inicio de sesión.
 - `.separador-toldo`: separador de secciones (`<hr class="separador-toldo">`).
 - `.fondo-toldo`: fondo de la imagen de los locales (para el #59).
 
@@ -72,7 +94,7 @@ La variable `--toldo` tiene el degradado, por si hace falta en otro lugar.
 | Clase | Para qué |
 |---|---|
 | `.btn-primary` | Acción principal de la pantalla (una por zona) |
-| `.btn-outline` | Acción secundaria |
+| `.btn-outline` | Acción secundaria: fondo blanco, borde `--borde` y texto `--oscuro` |
 | `.btn-whatsapp` | Se suma a `.btn-primary` para escribir o pedir por WhatsApp |
 | `.btn-gris` | Acciones de poco peso, como «Quitar» |
 | `.btn-peligro` | Borrar algo |
@@ -130,4 +152,4 @@ Cuando una lista está vacía se explica qué pasó y se ofrece un botón (guía
 
 ## Cómo se decidió
 
-Las decisiones de letra, íconos y movimiento se tomaron con el plugin **UI/UX Pro Max**: la pareja Poppins para títulos con la letra del sistema para el cuerpo, una sola familia de íconos SVG (nada de emojis como íconos), íconos decorativos con `aria-hidden`, animaciones de 150 a 300 ms en uno o dos elementos por vista, respeto de `prefers-reduced-motion` y nada que dependa solo del hover. La paleta que propuso el plugin no se usó, porque el issue pide mantener la de Galezarzal.
+Las decisiones de letra, íconos y movimiento se tomaron con el plugin **UI/UX Pro Max**: la pareja Poppins para títulos con la letra del sistema para el cuerpo, una sola familia de íconos SVG (nada de emojis como íconos), íconos decorativos con `aria-hidden`, animaciones de 150 a 300 ms en uno o dos elementos por vista, respeto de `prefers-reduced-motion` y nada que dependa solo del hover. La paleta «Coral y durazno» la eligió el equipo y se verificó con las mediciones de contraste de arriba.
