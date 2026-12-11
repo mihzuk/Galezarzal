@@ -105,14 +105,14 @@ $tituloPagina = 'Locales';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<section class="hero" style="padding:2rem;">
-  <h1 style="font-size:1.6rem;">Encuentra un local</h1>
-  <p style="color:#aaa;font-size:.9rem;">
+<section class="hero hero-compacto">
+  <h1>Encuentra un local</h1>
+  <p>
     Ropa de mujer, hombre, niños y accesorios en Zarzal
   </p>
 
-  <form method="GET" style="margin-top:1rem;">
-    <div class="buscador" style="max-width:560px;">
+  <form method="GET" class="form-buscar form-buscar-hero">
+    <div class="buscador">
       <input
         type="text"
         name="q"
@@ -125,7 +125,7 @@ require_once __DIR__ . '/../includes/header.php';
         <input type="hidden" name="cat" value="<?= htmlspecialchars($cat) ?>">
       <?php endif; ?>
 
-      <button type="submit" aria-label="Buscar">🔍</button>
+      <button type="submit" aria-label="Buscar"><?= icono('search') ?></button>
     </div>
   </form>
 </section>
@@ -153,27 +153,27 @@ require_once __DIR__ . '/../includes/header.php';
       <a
         href="?fav=1<?= $q ? '&q='.urlencode($q) : '' ?>"
         class="filtro-btn <?= $verFav ? 'activo' : '' ?>"
-      >❤ Favoritos</a>
+      ><?= icono('heart') ?> Favoritos</a>
     <?php endif; ?>
 
   </div>
 
   <?php if (empty($locales)): ?>
 
-    <div class="alerta alerta-info" style="text-align:center;padding:1.5rem;">
-      <span aria-hidden="true" style="display:block;font-size:2.5rem;margin-bottom:.75rem;">🏪</span>
+    <div class="alerta alerta-info estado-vacio">
+      <?= icono('store', 'estado-vacio-icono') ?>
       <?php if ($verFav): ?>
-        <p>Toca ♡ en lo que te guste y lo encontrarás aquí.</p>
+        <p>Toca «Guardar» en lo que te guste y lo encontrarás aquí.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
-           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Explorar locales</a>
+           class="btn-primary btn-sm">Explorar locales</a>
       <?php elseif ($catNom && $q === ''): ?>
         <p>Todavía ningún local tiene productos de <?= htmlspecialchars($labelCorto($catNom)) ?>. Mira los demás locales de la Galería.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
-           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Ver todos los locales</a>
+           class="btn-primary btn-sm">Ver todos los locales</a>
       <?php else: ?>
         <p>No encontramos locales con esos criterios. Prueba con otra palabra o quita el filtro.</p>
         <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php"
-           class="btn-primary btn-sm" style="margin-top:.75rem;display:inline-block;">Ver todos los locales</a>
+           class="btn-primary btn-sm">Ver todos los locales</a>
       <?php endif; ?>
     </div>
 
@@ -200,8 +200,8 @@ require_once __DIR__ . '/../includes/header.php';
           </p>
 
           <?php if ($l['ubiLocal']): ?>
-            <p style="margin-top:.5rem;font-size:.8rem;color:var(--gris-texto);">
-              📍 <?= htmlspecialchars($l['ubiLocal']) ?>
+            <p class="texto-pequeno con-icono mt-1">
+              <?= icono('map-pin') ?><?= htmlspecialchars($l['ubiLocal']) ?>
             </p>
           <?php endif; ?>
 
@@ -214,7 +214,7 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Paginación -->
     <?php if ($totalPag > 1): ?>
 
-      <div style="display:flex;gap:.5rem;justify-content:center;margin-top:2rem;">
+      <div class="paginacion">
 
         <?php for ($i = 1; $i <= $totalPag; $i++): ?>
 

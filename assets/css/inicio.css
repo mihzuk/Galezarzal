@@ -147,7 +147,7 @@
 }
 .categoria-tarjeta:hover { transform: translateY(-2px); }
 .categoria-tarjeta:focus-visible { outline: 3px solid var(--oscuro); outline-offset: 3px; }
-.categoria-icono { font-size: 2rem; line-height: 1; }
+.categoria-icono { width: 2rem; height: 2rem; color: var(--rojo-texto); }
 
 /* Accesibilidad: etiqueta visible solo para lectores de pantalla */
 .solo-lectores {
@@ -184,3 +184,5 @@
     border-radius: 8px;
     margin-bottom: 12px;
 }
+/* Dentro de la silueta de carga y con acercamiento al pasar (#66) */
+.card-foto .foto-local-demo { height: 100%; margin: 0; border-radius: 0; }

@@ -40,4 +40,11 @@ final class ImagenesTest extends TestCase
 
         self::assertStringNotContainsString('<script>', $html);
     }
+
+    public function testSinEstiloNoEscribeAtributoStyle(): void
+    {
+        $html = imagenProductoHtml('', 'Camisa');
+
+        self::assertStringNotContainsString('style=', $html);
+    }
 }

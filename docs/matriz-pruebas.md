@@ -98,6 +98,11 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-090 | locales.feature | Abrir un local que no existe | Automatizable | Sin cobertura directa identificada |
 | G-091 | catalogo-eliminar-producto.feature | Eliminar (desactivar) un producto | Automatizable | Sin cobertura directa identificada |
 | G-092 | catalogo-eliminar-producto.feature | Eliminar un producto de otro local | Automatizable | Sin cobertura directa identificada |
+| G-093 | sistema-diseno.feature | Sin estilos sueltos | Automatizable | Parcial: ImagenesTest::testSinEstiloNoEscribeAtributoStyle |
+| G-094 | sistema-diseno.feature | Misma apariencia | Manual (comparación de capturas) | Sin cobertura directa identificada |
+| G-095 | sistema-diseno.feature | Animaciones con «reducir movimiento» | Automatizable | Sin cobertura directa identificada |
+| G-096 | sistema-diseno.feature | Latido al guardar en favoritos | Automatizable | Sin cobertura directa identificada |
+| G-097 | sistema-diseno.feature | Cerrar un aviso | Automatizable | Sin cobertura directa identificada |
 
 Total de escenarios: 79
 
