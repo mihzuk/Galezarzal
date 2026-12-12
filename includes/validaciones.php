@@ -54,6 +54,17 @@ function validarUsuario(string $valor): string {
     return '';
 }
 
+/** Correo de contacto del local (#111): opcional, máximo 200 caracteres y con formato válido. */
+function validarCorreoContacto(string $valor): string {
+    $valor = trim($valor);
+    if ($valor === '') return '';
+    if (largoTexto($valor) > 200) return 'El correo de contacto no puede tener más de 200 caracteres.';
+    if (!filter_var($valor, FILTER_VALIDATE_EMAIL)) {
+        return 'Escribe un correo de contacto válido, por ejemplo ventas@milocal.com.';
+    }
+    return '';
+}
+
 /** Correo: obligatorio, máximo 100 caracteres y con formato válido. */
 function validarEmail(string $valor): string {
     $valor = trim($valor);
@@ -202,6 +213,7 @@ function validarDatosLocal(array $d): string {
         validarTexto($d['describLocal'] ?? '', 'Descripción', 0, 300, false),
         validarTexto($d['ubiLocal']     ?? '', 'Número de local', 0, 150, false),
         validarCelular($d['urlWhatsapp'] ?? '', true),
+        validarCorreoContacto($d['infoContacto'] ?? ''),
     ]);
 }
 

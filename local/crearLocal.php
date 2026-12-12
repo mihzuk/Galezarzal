@@ -41,15 +41,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $paso === 1) {
     $describLocal = trim($_POST['describLocal'] ?? '');
     $ubiLocal     = trim($_POST['ubiLocal']     ?? '');
     $urlWA        = trim($_POST['urlWhatsapp']  ?? '');
+    $infoContacto = trim($_POST['infoContacto'] ?? '');
 
     // Se guarda lo escrito para que no lo pierda si hay un error
-    $_SESSION['local_wiz'] = compact('nomLocal','idcategoria','describLocal','ubiLocal','urlWA');
+    $_SESSION['local_wiz'] = compact('nomLocal','idcategoria','describLocal','ubiLocal','urlWA','infoContacto');
 
     $error = validarDatosLocal([
         'nomLocal'     => $nomLocal,
         'describLocal' => $describLocal,
         'ubiLocal'     => $ubiLocal,
         'urlWhatsapp'  => $urlWA,
+        'infoContacto' => $infoContacto,
     ]) ?: validarCategoria($idcategoria, $categorias);
 
     if ($error === '') {
@@ -126,6 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $paso === 4) {
         'describLocal' => $wiz['describLocal'] ?? '',
         'ubiLocal'     => $wiz['ubiLocal']     ?? '',
         'urlWhatsapp'  => $wiz['urlWA']        ?? '',
+        'infoContacto' => $wiz['infoContacto'] ?? '',
     ]) ?: validarCategoria((int)($wiz['idcategoria'] ?? 0), $categorias);
 
     foreach ($prods as $n => $p) {
@@ -172,8 +175,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $paso === 4) {
         $estadoLocal = configActiva('aprobacion_manual') ? 'pendiente' : 'activo';
 
         // Local (el WhatsApp se guarda como 57 + 10 dígitos, listo para wa.me)
-        $db->prepare("INSERT INTO local (nomLocal,describLocal,ubiLocal,urlWhatsapp,idHorario,idVendedor,estado) VALUES (?,?,?,?,?,?,?)")
-           ->execute([$wiz['nomLocal'],$wiz['describLocal'],$wiz['ubiLocal'],formatoWhatsapp($wiz['urlWA']),$idHorario,$idVend,$estadoLocal]);
+        // El correo de contacto es opcional (#111): vacío se guarda como NULL
+        $correoLocal = trim((string)($wiz['infoContacto'] ?? '')) ?: null;
+        $db->prepare("INSERT INTO local (nomLocal,describLocal,infoContacto,ubiLocal,urlWhatsapp,idHorario,idVendedor,estado) VALUES (?,?,?,?,?,?,?,?)")
+           ->execute([$wiz['nomLocal'],$wiz['describLocal'],$correoLocal,$wiz['ubiLocal'],formatoWhatsapp($wiz['urlWA']),$idHorario,$idVend,$estadoLocal]);
         $idLocal = $db->lastInsertId();
 
         // Productos (el precio se convierte a número)
@@ -250,6 +255,7 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
          pattern="(\+?57[\s\-]?)?3\d{2}[\s\-]?\d{3}[\s\-]?\d{4}"
          title="Celular colombiano de 10 dígitos que empiece por 3. Ej: 300 123 4567"
          value="<?= htmlspecialchars($wiz['urlWA']??'') ?>" required></div>
+    <div class="form-group"><label for="campo-infoContacto">Correo de contacto (opcional)</label><input id="campo-infoContacto" type="email" name="infoContacto" placeholder="ventas@milocal.com" maxlength="200" value="<?= htmlspecialchars($wiz['infoContacto']??'') ?>"></div>
     <div class="form-acciones">
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/index.php" class="btn-outline">Cancelar</a>
       <button type="submit" class="btn-primary">Siguiente →</button>
@@ -338,6 +344,7 @@ $completados = [$paso > 1, $paso > 2, $paso > 3, false];
   <div style="background:var(--crema);border-radius:var(--radio);padding:1.25rem;margin-bottom:1.5rem;">
     <p><strong>Nombre del local:</strong> <?= htmlspecialchars($wiz['nomLocal']??'—') ?></p>
     <p style="margin-top:.4rem;"><strong>Número de local:</strong> <?= htmlspecialchars($wiz['ubiLocal']??'—') ?></p>
+    <p style="margin-top:.4rem;"><strong>Correo de contacto:</strong> <?= htmlspecialchars(($wiz['infoContacto'] ?? '') !== '' ? $wiz['infoContacto'] : '—') ?></p>
     <p style="margin-top:.4rem;"><strong>Horarios:</strong> <?= htmlspecialchars($hor['dias']??'—') ?> <?= htmlspecialchars($hor['apertura']??'') ?> - <?= htmlspecialchars($hor['cierre']??'') ?></p>
     <p style="margin-top:.4rem;"><strong>Productos ingresados:</strong> <?= count($prods) ?> productos</p>
     <p class="texto-sm" style="margin-top:.75rem;background:#fef9e7;border-left:3px solid var(--alerta);padding:.6rem .9rem;border-radius:4px">

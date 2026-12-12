@@ -107,8 +107,11 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-099 | guia-despliegue.feature | Desplegar siguiendo la guía | Manual (seguir la guía) | Sin cobertura directa identificada |
 | G-100 | guia-despliegue.feature | Volver a la versión anterior | Manual (reversa en Render) | Sin cobertura directa identificada |
 | G-101 | guia-despliegue.feature | Ensayo de la reversa antes de la presentación | Manual (registro en la guía) | Sin cobertura directa identificada |
+| G-102 | correo-del-local.feature | Registrar el correo de contacto | Manual (asistente y página del local) | Parcial: ValidacionesTest::testCorreoDeContactoDelLocal |
+| G-103 | correo-del-local.feature | Correo de contacto no válido | Automatizable | ValidacionesTest::testCorreoDeContactoDelLocal |
+| G-104 | correo-del-local.feature | Cambiar el correo desde la configuración | Manual (Información del local) | Parcial: ValidacionesTest::testCorreoDeContactoDelLocal |
 
-Total de escenarios: 101
+Total de escenarios: 104
 
 - Cobertura automatica parcial: 6.
 - Sin cobertura directa identificada: 95.
