@@ -18,6 +18,8 @@ services:
       CORREO_REMITENTE: ${CORREO_REMITENTE:-}
       CORREO_REMITENTE_NOMBRE: ${CORREO_REMITENTE_NOMBRE:-Galezarzal}
       MOSTRAR_ENLACE_RECUPERACION: ${MOSTRAR_ENLACE_RECUPERACION:-false}
+    volumes:
+      - fotos_subidas:/var/www/html/galezarzal/uploads/productos
     depends_on:
       db:
         condition: service_healthy
@@ -43,3 +45,4 @@ services:
 
 volumes:
   mysql_data:
+  fotos_subidas:

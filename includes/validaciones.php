@@ -6,6 +6,8 @@
 //  coinciden con las columnas de la base de datos.
 // ============================================================
 
+require_once __DIR__ . '/imagenes.php'; // esRutaFotoPropia() (#68)
+
 const SECCIONES_PRODUCTO = ['Remates', 'Novedades', 'Ofertas', 'Destacados'];
 const DIAS_SEMANA        = ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'];
 
@@ -142,9 +144,15 @@ function listaFotos(string $raw): array {
     return array_values(array_filter(array_map('trim', explode(',', $raw))));
 }
 
-/** Cada foto debe ser un enlace http o https de máximo 500 caracteres. */
+/**
+ * Cada foto debe ser un enlace http o https de máximo 500 caracteres,
+ * o una foto que ya está guardada en el sitio (demo o subida, #68).
+ */
 function validarFotos(string $raw): string {
     foreach (listaFotos($raw) as $url) {
+        if (esRutaFotoPropia($url)) {
+            continue;
+        }
         if (largoTexto($url) > 500
             || !filter_var($url, FILTER_VALIDATE_URL)
             || !preg_match('#^https?://#i', $url)) {

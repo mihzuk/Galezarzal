@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
+require_once __DIR__ . '/../includes/subidas.php';
 
 requiereRol(['Vendedor','Administrador']);
 
@@ -63,9 +64,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['eliminar'])) {
         'fotosUrl'        => $fotosRaw,
     ]) ?: validarCategoria($idCategoria, $categorias);
 
+    // Una foto nueva se guarda reducida a 1200 px (#68) y queda de primera
+    $subida = ['ruta' => '', 'error' => ''];
+    if ($error === '') {
+        $subida = subirFotoProducto($_FILES['fotoArchivo'] ?? null);
+        $error  = $subida['error'];
+    }
+
     if ($error === '') {
         $precio    = parsearPrecio($precioTxt);
         $fotos     = listaFotos($fotosRaw);
+        if ($subida['ruta'] !== '') {
+            array_unshift($fotos, $subida['ruta']);
+        }
         $fotosJson = !empty($fotos) ? json_encode($fotos) : null;
 
         $db->prepare(
@@ -105,7 +116,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if ($error): ?><div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
     <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
       <div class="form-group">
         <label for="campo-nomProducto">Nombre del producto *</label>
         <input id="campo-nomProducto" type="text" name="nomProducto" required minlength="2" maxlength="80"
@@ -158,10 +169,15 @@ require_once __DIR__ . '/../includes/header.php';
           </select>
         </div>
         <div class="form-group">
-          <label for="campo-fotosUrl">URLs de fotos <span style="font-weight:400;color:#aaa;">(separadas por coma)</span></label>
+          <label for="campo-fotosUrl">Fotos <span style="font-weight:400;color:#aaa;">(separadas por coma)</span></label>
           <input id="campo-fotosUrl" type="text" name="fotosUrl" value="<?= htmlspecialchars($fotosActuales) ?>"
                  placeholder="https://i.imgur.com/foto1.jpg">
         </div>
+      </div>
+      <div class="form-group">
+        <label for="campo-fotoArchivo">Subir una foto nueva <span style="font-weight:400;color:#aaa;">(JPG, PNG o WebP, máx. 8 MB)</span></label>
+        <input id="campo-fotoArchivo" type="file" name="fotoArchivo" accept="image/jpeg,image/png,image/webp">
+        <small class="texto-sm" style="color:var(--gris-texto)">Queda como foto principal y se guarda reducida para que cargue rápido.</small>
       </div>
       <div class="form-acciones">
         <button type="submit" class="btn-primary">Guardar cambios</button>

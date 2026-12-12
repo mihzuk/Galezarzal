@@ -7,6 +7,7 @@ require_once __DIR__ . '/../includes/aut_verifica.php';
 require_once __DIR__ . '/../includes/aut_visualizar_error.php';
 require_once __DIR__ . '/../includes/validaciones.php';
 require_once __DIR__ . '/../includes/horarios.php';
+require_once __DIR__ . '/../includes/subidas.php';
 
 requiereRol(['Vendedor','Administrador']);
 
@@ -48,9 +49,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'fotosUrl'        => $fotosRaw,
     ]) ?: validarCategoria($idCategoria, $categorias);
 
+    // La foto subida se guarda reducida a 1200 px (#68) y va de primera
+    $subida = ['ruta' => '', 'error' => ''];
+    if ($error === '') {
+        $subida = subirFotoProducto($_FILES['fotoArchivo'] ?? null);
+        $error  = $subida['error'];
+    }
+
     if ($error === '') {
         $precio    = parsearPrecio($precioTxt);
         $fotos     = listaFotos($fotosRaw);
+        if ($subida['ruta'] !== '') {
+            array_unshift($fotos, $subida['ruta']);
+        }
         $fotosJson = !empty($fotos) ? json_encode($fotos) : null;
 
         $ins = $db->prepare(
@@ -106,7 +117,7 @@ require_once __DIR__ . '/../includes/header.php';
       <div class="alerta alerta-error"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
       <div class="form-group">
         <label for="campo-nomProducto">Nombre del producto *</label>
         <input id="campo-nomProducto" type="text" name="nomProducto" placeholder="Ej: Vestido floral primavera"
@@ -157,7 +168,13 @@ require_once __DIR__ . '/../includes/header.php';
       </div>
 
       <div class="form-group">
-        <label for="campo-fotosUrl">Foto del producto <span style="font-weight:400;color:#aaa;">(URL — ej. Imgur, Google Photos)</span></label>
+        <label for="campo-fotoArchivo">Foto del producto <span style="font-weight:400;color:#aaa;">(JPG, PNG o WebP, máx. 8 MB)</span></label>
+        <input id="campo-fotoArchivo" type="file" name="fotoArchivo" accept="image/jpeg,image/png,image/webp">
+        <small class="texto-sm" style="color:var(--gris-texto)">Puedes tomarla con el celular: se guarda reducida para que cargue rápido.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="campo-fotosUrl">Otras fotos <span style="font-weight:400;color:#aaa;">(opcional, URL — ej. Imgur, Google Photos)</span></label>
         <textarea id="campo-fotosUrl" name="fotosUrl" rows="2"
                   placeholder="https://i.imgur.com/foto1.jpg, https://i.imgur.com/foto2.jpg"><?= htmlspecialchars($_POST['fotosUrl'] ?? '') ?></textarea>
         <small class="texto-sm" style="color:var(--gris-texto)">Separa múltiples URLs con comas. Deben empezar por http:// o https://</small>

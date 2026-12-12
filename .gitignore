@@ -28,3 +28,7 @@ Desktop.ini
 # Copias de seguridad (datos personales, nunca en Git)
 *.sql.gz
 /respaldos/
+
+# Fotos que suben los vendedores (#68): se quedan en el servidor
+/uploads/*
+!/uploads/.htaccess
