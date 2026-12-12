@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $local) {
     $describLocal= trim($_POST['describLocal']?? '');
     $ubiLocal    = trim($_POST['ubiLocal']    ?? '');
     $urlWA       = trim($_POST['urlWhatsapp'] ?? '');
+    $infoContacto= trim($_POST['infoContacto'] ?? '');
 
     // Validación en el servidor
     $error = validarDatosLocal([
@@ -31,17 +32,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $local) {
         'describLocal' => $describLocal,
         'ubiLocal'     => $ubiLocal,
         'urlWhatsapp'  => $urlWA,
+        'infoContacto' => $infoContacto,
     ]);
 
     if ($error === '') {
         // El WhatsApp se guarda como 57 + 10 dígitos, listo para wa.me
         $urlWA = formatoWhatsapp($urlWA);
-        $db->prepare("UPDATE local SET nomLocal=?,describLocal=?,ubiLocal=?,urlWhatsapp=? WHERE idLocal=?")
-           ->execute([$nomLocal,$describLocal,$ubiLocal,$urlWA,$local['idLocal']]);
+        $db->prepare("UPDATE local SET nomLocal=?,describLocal=?,infoContacto=?,ubiLocal=?,urlWhatsapp=? WHERE idLocal=?")
+           ->execute([$nomLocal,$describLocal,$infoContacto !== '' ? $infoContacto : null,$ubiLocal,$urlWA,$local['idLocal']]);
         $exito = 'Información actualizada.';
     }
     // Con o sin error, el formulario muestra lo que escribió
-    $local = array_merge($local, ['nomLocal'=>$nomLocal,'describLocal'=>$describLocal,'ubiLocal'=>$ubiLocal,'urlWhatsapp'=>$urlWA]);
+    $local = array_merge($local, ['nomLocal'=>$nomLocal,'describLocal'=>$describLocal,'ubiLocal'=>$ubiLocal,'urlWhatsapp'=>$urlWA,'infoContacto'=>$infoContacto]);
 }
 
 // Categorías para select
@@ -74,6 +76,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="form-group"><label for="campo-urlWhatsapp">Teléfono / WhatsApp</label><input id="campo-urlWhatsapp" type="tel" name="urlWhatsapp" value="<?= htmlspecialchars($local['urlWhatsapp']??'') ?>" placeholder="+57 300 123 4567" maxlength="20" required
              pattern="(\+?57[\s\-]?)?3\d{2}[\s\-]?\d{3}[\s\-]?\d{4}"
              title="Celular colombiano de 10 dígitos que empiece por 3. Ej: 300 123 4567"></div>
+        <div class="form-group"><label for="campo-infoContacto">Correo de contacto (opcional)</label><input id="campo-infoContacto" type="email" name="infoContacto" value="<?= htmlspecialchars($local['infoContacto']??'') ?>" placeholder="ventas@milocal.com" maxlength="200"></div>
         <div class="form-acciones">
           <button type="submit" class="btn-primary">Guardar cambios</button>
           <a href="<?= htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8') ?>/local/verLocal.php?id=<?= $local['idLocal'] ?>" class="btn-outline">Ver mi local público</a>

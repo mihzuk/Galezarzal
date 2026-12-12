@@ -54,27 +54,27 @@ INSERT INTO local
 VALUES
 (1, 'Esencia Boutique',
  'Moda femenina con prendas cómodas y versátiles para cada ocasión.',
- 'Local ficticio de demostración', 'Local demo 01', '', 'activo', 1, 1),
+ 'esencia.boutique@example.com', 'Local demo 01', '', 'activo', 1, 1),
 
 (2, 'Distrito Masculino',
  'Ropa casual y urbana para hombre, con estilos modernos para el día a día.',
- 'Local ficticio de demostración', 'Local demo 02', '', 'activo', 2, 2),
+ 'distrito.masculino@example.com', 'Local demo 02', '', 'activo', 2, 2),
 
 (3, 'Pequeños Estilos',
  'Prendas infantiles cómodas y coloridas para jugar y compartir en familia.',
- 'Local ficticio de demostración', 'Local demo 03', '', 'activo', 3, 3),
+ 'pequenos.estilos@example.com', 'Local demo 03', '', 'activo', 3, 3),
 
 (4, 'Detalles del Valle',
  'Bolsos y accesorios para complementar tu estilo personal.',
- 'Local ficticio de demostración', 'Local demo 04', '', 'activo', 4, 4),
+ 'detalles.del.valle@example.com', 'Local demo 04', '', 'activo', 4, 4),
 
 (5, 'Paso Urbano',
  'Calzado cómodo y moderno para diferentes actividades y ocasiones.',
- 'Local ficticio de demostración', 'Local demo 05', '', 'activo', 5, 5),
+ 'paso.urbano@example.com', 'Local demo 05', '', 'activo', 5, 5),
 
 (6, 'Zona Activa',
  'Ropa deportiva diseñada para entrenar con comodidad y libertad de movimiento.',
- 'Local ficticio de demostración', 'Local demo 06', '', 'activo', 6, 6);
+ 'zona.activa@example.com', 'Local demo 06', '', 'activo', 6, 6);
 
 -- Productos de demostración
 -- Las fotografías se incorporarán en el siguiente paso.

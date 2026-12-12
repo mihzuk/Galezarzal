@@ -136,6 +136,13 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
       <?php endif; ?>
 
+      <?php if (filter_var(trim((string)($local['infoContacto'] ?? '')), FILTER_VALIDATE_EMAIL)): ?>
+        <?php // Correo de contacto del local (#111) ?>
+        <a href="mailto:<?= htmlspecialchars(trim($local['infoContacto']), ENT_QUOTES, 'UTF-8') ?>" class="btn-outline btn-correo">
+          <?= icono('mail') ?><?= htmlspecialchars(trim($local['infoContacto'])) ?>
+        </a>
+      <?php endif; ?>
+
       <?php if ($urlWhatsappLocal !== ''): ?>
         <a
           href="<?= htmlspecialchars($urlWhatsappLocal) ?>"

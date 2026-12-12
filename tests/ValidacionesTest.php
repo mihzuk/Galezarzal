@@ -197,6 +197,24 @@ final class ValidacionesTest extends TestCase
         self::assertNotSame('', validarDatosLocal($datos));
     }
 
+    public function testCorreoDeContactoDelLocal(): void
+    {
+        // #111: el correo es opcional, pero si se escribe debe ser válido
+        $datos = ['nomLocal' => 'Tienda de ropa', 'urlWhatsapp' => '3001234567'];
+
+        $datos['infoContacto'] = 'ventas@milocal.com';
+        self::assertSame('', validarDatosLocal($datos));
+
+        $datos['infoContacto'] = '';
+        self::assertSame('', validarDatosLocal($datos));
+
+        $datos['infoContacto'] = 'ventas@';
+        self::assertStringContainsString('correo de contacto válido', validarDatosLocal($datos));
+
+        $datos['infoContacto'] = str_repeat('a', 190) . '@milocal.com';
+        self::assertStringContainsString('200 caracteres', validarDatosLocal($datos));
+    }
+
     public function testValidarDatosProducto(): void
     {
         $datos = [
