@@ -108,10 +108,10 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-100 | guia-despliegue.feature | Volver a la versión anterior | Manual (reversa en Render) | Sin cobertura directa identificada |
 | G-101 | guia-despliegue.feature | Ensayo de la reversa antes de la presentación | Manual (registro en la guía) | Sin cobertura directa identificada |
 
-Total de escenarios: 79
+Total de escenarios: 101
 
-- Cobertura automatica parcial: 5.
-- Sin cobertura directa identificada: 74.
+- Cobertura automatica parcial: 6.
+- Sin cobertura directa identificada: 95.
 
 ## Interpretación de la cobertura
 
