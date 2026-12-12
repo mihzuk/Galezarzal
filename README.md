@@ -381,6 +381,15 @@ Las fotografías proceden de Pexels y conservan su licencia
 original. Consulta sus fuentes en
 [Fotografías de demostración](assets/img/demo/README.md).
 
+## Fotos de productos (Issue #68)
+
+Los vendedores pueden subir la foto de un producto desde el celular o el computador, además de pegar enlaces. La foto se guarda reducida con GD en `uploads/productos/`: como máximo 1200 px en su lado más largo, en JPEG con calidad 80 y sin los datos EXIF (como la ubicación del celular). Se aceptan JPG, PNG y WebP de hasta 8 MB.
+
+- **Docker:** la imagen ya trae GD, EXIF y el límite de 8 MB. Las fotos quedan en el volumen `fotos_subidas`, así que no se pierden al reconstruir.
+- **XAMPP:** GD viene incluido, pero hay que activarlo y subir el límite en `C:\xampp\php\php.ini`: quitar el `;` de `extension=gd` y `extension=exif`, y poner `upload_max_filesize = 8M` y `post_max_size = 10M`. Reinicia Apache después.
+- La carpeta `uploads/` no se sube a Git y su `.htaccess` impide ejecutar PHP ahí.
+- En la demostración de Render (plan gratis) las fotos subidas se borran cada vez que el servicio se reinicia, igual que la base.
+
 ## Pruebas automatizadas e integracion continua
 
 El proyecto cuenta con pruebas unitarias mediante PHPUnit,
