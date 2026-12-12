@@ -92,7 +92,7 @@ Los permisos de la aplicación sobre la base (`galezarzal_app`: solo SELECT, INS
 
 ## Qué no cubre
 
-- Las fotos de productos, si se suben como archivos al servidor, no están en la base: se respaldan aparte. Aquí solo se guarda la base de datos.
+- Las fotos que suben los vendedores (#68) no están en la base: quedan en `uploads/productos/` (en Docker, en el volumen `fotos_subidas`) y se respaldan aparte, copiando esa carpeta. Aquí solo se guarda la base de datos.
 - Los secretos (`.env`, `config.local.php`) tampoco van en la copia ni en Git. Guárdalos en un lugar privado del equipo.
 
 ## Registro de pruebas de restauración
