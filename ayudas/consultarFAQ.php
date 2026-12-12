@@ -73,7 +73,7 @@ $faqs = [
     ['¿Es gratis usar ' . nombreSitio() . '?',
      'Sí. Tanto para compradores como para vendedores de la Galería de Zarzal el uso es completamente gratuito durante el período de lanzamiento.'],
     ['¿Cómo agrego productos a mi catálogo?',
-     'Desde "Mi Local" haz clic en "+ Agregar producto". Puedes subir fotos mediante URL (usa servicios como Imgur o Google Photos), definir precio, tallas, colores y categoría.'],
+     'Desde "Mi Local" haz clic en "+ Agregar producto". Puedes subir una foto desde tu celular o computador (se guarda reducida para que cargue rápido) o pegar enlaces de Imgur o Google Photos, y definir precio, tallas, colores y categoría.'],
     ['¿Qué hago si olvidé mi contraseña?',
      'En la pantalla de inicio de sesión haz clic en "¿Olvidaste tu contraseña?" e ingresa tu correo. Recibirás instrucciones para restablecerla.'],
     ['¿Puedo vender cosas que no sean de la Galería de Zarzal?',
