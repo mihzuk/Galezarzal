@@ -277,6 +277,8 @@ Algunas cosas que conviene saber: si ya existe un administrador, el script se ni
 
 ## Poner el sitio en un servidor
 
+> **Demostración en Render:** para publicar una versión nueva, volver a la anterior y verificar el sitio, sigue la [guía de despliegue](docs/despliegue.md).
+
 Para un servidor publicado, la base se instala distinto a como se hace en tu equipo:
 
 1. Ejecuta solo `01_esquema.sql` y `02_datos_referencia.sql`. **No ejecutes `03_datos_demo.sql`**: dejaría usuarios, locales y productos de prueba en el sitio real. Si tu hosting ya te da una base con otro nombre y no te deja crear bases, borra del inicio de `01_esquema.sql` y `02_datos_referencia.sql` las líneas `CREATE DATABASE` y `USE`, y ejecútalos con esa base seleccionada.
