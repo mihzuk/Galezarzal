@@ -1,6 +1,17 @@
 <?php
 
 /**
+ * Fotos guardadas en el propio sitio: las de demostración y las que
+ * suben los vendedores, ya reducidas (#68). Solo se aceptan nombres
+ * con esta forma exacta, así nadie puede apuntar a otro archivo.
+ */
+function esRutaFotoPropia(string $foto): bool
+{
+    return (bool)preg_match('~^assets/img/demo/[a-z0-9-]+\.(jpg|jpeg|png|webp)$~D', $foto)
+        || (bool)preg_match('~^uploads/productos/[a-f0-9]{32}\.jpg$~D', $foto);
+}
+
+/**
  * Resuelve las rutas de imágenes locales de demostración.
  * Conserva la compatibilidad con fotografías externas.
  */
@@ -8,10 +19,7 @@ function resolverImagenProducto(string $foto): string
 {
     $foto = trim($foto);
 
-    if (preg_match(
-        '~^assets/img/demo/[a-z0-9-]+\.(jpg|jpeg|png|webp)$~D',
-        $foto
-    )) {
+    if (esRutaFotoPropia($foto)) {
         return BASE_PATH . '/' . $foto;
     }
 
