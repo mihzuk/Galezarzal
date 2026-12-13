@@ -7,8 +7,12 @@ Aquí se anota, por cada RF, si funciona en la aplicación en ejecución según 
 | RF-05 | Crear un local | `locales.feature` (3) | Funciona, con un faltante: no se puede registrar el correo de contacto | #111 | Cristian | 2026-12-10 |
 | RF-06 | Modificar el local | `locales.feature` (2) | Funciona | — | Cristian | 2026-12-10 |
 | RF-07 | Desactivar un local | `locales.feature` (4) | Funciona, con un fallo: el dueño puede volver a publicar un local que el administrador desactivó o que está en revisión | #110 | Cristian | 2026-12-10 |
+| RF-08 | Buscar locales por nombre, categoría o palabra clave | `buscar-locales.feature` (6) | Funciona, con un fallo: en el filtro por categoría sale un local aunque todos sus productos de esa categoría estén eliminados | Pendiente | Divis | 2026-12-13 |
 | RF-09 | Detalle de un local | `locales.feature` (2) | Funciona | — | Cristian | 2026-12-10 |
+| RF-10 | Agregar productos | `catalogo-agregar-modificar-producto.feature` (9) | Funciona, con un fallo: al guardar, «Mi local» no muestra el mensaje «Producto … agregado correctamente.» (tampoco el de «Producto eliminado.»: ninguna página de vendedor muestra los mensajes de `flash()`) | Pendiente | Divis | 2026-12-13 |
+| RF-11 | Modificar productos | `catalogo-agregar-modificar-producto.feature` (3) | Funciona | — | Divis | 2026-12-13 |
 | RF-12 | Eliminar un producto | `catalogo-eliminar-producto.feature` (2) | Funciona | — | Cristian | 2026-12-10 |
+| RF-13 | Cambiar el producto entre disponible y agotado | `catalogo-estado-producto.feature` (4) y `busqueda-productos.feature` (3) | Funciona | — | Divis | 2026-12-13 |
 | RF-15 | Quitar favoritos | `favoritos-consultar-quitar.feature` (4) | Funciona | — | Divis | 2026-12-12 |
 | RF-16 | Consultar favoritos | `favoritos-consultar-quitar.feature` (4) | Funciona | — | Divis | 2026-12-12 |
 | RF-18 | Consultar, marcar como leída y eliminar notificaciones | `notificaciones-bandeja.feature` (7) | Consultar y marcar como leída funcionan; falta eliminar | Pendiente | Divis | 2026-12-12 |
@@ -30,3 +34,14 @@ Aquí se anota, por cada RF, si funciona en la aplicación en ejecución según 
 - Las notificaciones de prueba se insertaron directo en la tabla `notificacion`, porque todavía ningún proceso las genera (RF-17).
 - Cada escenario se recorrió con peticiones HTTP reales (inicio de sesión, token CSRF y formularios), y se revisó el resultado en la página y en la base.
 - 35 escenarios: 27 aprobados y 8 fallidos.
+
+## Cómo se probó (bloque Catálogo y Búsqueda)
+
+- PHP 8.3 con su servidor integrado y MariaDB, con la base limpia de `database/01_esquema.sql`, `02_datos_referencia.sql`, `03_datos_demo.sql` y la migración de `database/migraciones/`.
+- Cuentas: dos vendedores de los datos demo (`mujer@example.com` y `hombre@example.com`, con contraseña de prueba puesta solo en esa base local) y una compradora creada en esa base.
+- Para los escenarios de local en revisión, local desactivado, productos eliminados y WhatsApp se cambió el dato directo en la tabla (`local.estado`, `producto.estado`, `local.urlWhatsapp`), porque los datos demo no traen esos casos.
+- Cada escenario se recorrió con peticiones HTTP reales (inicio de sesión, token CSRF y formularios, sin subir archivo de foto), y se revisó el resultado en la página y en la base.
+- 22 escenarios nuevos: 20 aprobados y 2 fallidos. También se repitieron los 3 de `busqueda-productos.feature` (#9) y los 3 pasan.
+- Observaciones que no son fallos del RF, para refinamiento:
+  - El buscador de «Locales» dice «Buscar locales, productos o categorías…», pero busca solo en el nombre y la descripción del local: «Tenis» no encuentra a «Paso Urbano». Los productos se buscan en «Productos».
+  - Si al editar un producto llega un estado que no está en la lista (formulario manipulado), se guarda como «disponible» aunque estuviera agotado.
