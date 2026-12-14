@@ -110,11 +110,28 @@ Todos los escenarios afectados deben comprobarse y documentarse en el PR.
 | G-102 | correo-del-local.feature | Registrar el correo de contacto | Manual (asistente y página del local) | Parcial: ValidacionesTest::testCorreoDeContactoDelLocal |
 | G-103 | correo-del-local.feature | Correo de contacto no válido | Automatizable | ValidacionesTest::testCorreoDeContactoDelLocal |
 | G-104 | correo-del-local.feature | Cambiar el correo desde la configuración | Manual (Información del local) | Parcial: ValidacionesTest::testCorreoDeContactoDelLocal |
+| G-105 | vitrina.feature | Ver los locales sin cuenta | Automatizable | Sin cobertura directa identificada |
+| G-106 | vitrina.feature | Ver los productos sin cuenta | Automatizable | Sin cobertura directa identificada |
+| G-107 | vitrina.feature | Ver el detalle de un producto sin cuenta | Automatizable | Sin cobertura directa identificada |
+| G-108 | vitrina.feature | Un local desactivado no aparece en la vitrina | Automatizable | Sin cobertura directa identificada |
+| G-109 | roles-permisos.feature | El vendedor entra a su local | Automatizable | Sin cobertura directa identificada |
+| G-110 | roles-permisos.feature | El administrador entra al panel | Automatizable | Sin cobertura directa identificada |
+| G-111 | roles-permisos.feature | Un comprador no entra al panel de administración | Automatizable | Sin cobertura directa identificada |
+| G-112 | roles-permisos.feature | Una cuenta suspendida no inicia sesión | Automatizable | Sin cobertura directa identificada |
+| G-113 | restablecer-contrasena.feature | Cambiar la contraseña con un enlace válido | Automatizable | Sin cobertura directa identificada |
+| G-114 | restablecer-contrasena.feature | Usar un enlace que ya se usó | Automatizable | Sin cobertura directa identificada |
+| G-115 | restablecer-contrasena.feature | Usar un enlace vencido | Automatizable | Sin cobertura directa identificada |
+| G-116 | restablecer-contrasena.feature | Pedir el enlace con un correo que no está registrado | Automatizable | Sin cobertura directa identificada |
+| G-117 | perfil-cuenta.feature | Modificar mi perfil | Automatizable | Sin cobertura directa identificada |
+| G-118 | perfil-cuenta.feature | Perfil con un dato inválido | Automatizable | Sin cobertura directa identificada |
+| G-119 | perfil-cuenta.feature | Cambiar mi contraseña | Automatizable | Sin cobertura directa identificada |
+| G-120 | perfil-cuenta.feature | Contraseña actual incorrecta | Automatizable | Sin cobertura directa identificada |
 
-Total de escenarios: 104
+Total de escenarios: 120
 
-- Cobertura automatica parcial: 6.
-- Sin cobertura directa identificada: 95.
+- Cobertura automatica parcial: 8.
+- Sin cobertura directa identificada: 111.
+- Cobertura automatica completa: 1.
 
 ## Interpretación de la cobertura
 
