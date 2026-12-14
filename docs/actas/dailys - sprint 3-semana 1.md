@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Ceremonia | Daily (acta semanal, una fila por día) |
-| Fecha y hora | Semana del 2026-12-03 al 2026-12-08, todos los días de trabajo a las 9:00 p. m. (15 minutos) |
+| Fecha y hora | Semana del 2026-12-04 al 2026-12-08, todos los días de trabajo a las 9:00 p. m. (15 minutos) |
 | Lugar o medio | Meet |
 | Scrum Master | Cristian Felipe Arango Gómez |
 | Product Owner | Michael Calderón |
@@ -15,7 +15,6 @@
 
 | Día | Asistentes | Qué hizo cada uno | Qué sigue | Impedimentos |
 | --- | --- | --- | --- | --- |
-| jue 2026-12-03 | Todos | Cristian dirigió la Sprint Review, la Retrospectiva y el Sprint Planning del Sprint 3 en una sola reunión (22:00 a 23:00) y subió las tres actas en el PR #87. En Ágora revisó y fusionó los PR #69 y #68. | Empezar el #57 (inicio) y el #27 (copias de seguridad). | Ninguno. |
 | vie 2026-12-04 | Cristian | Cristian ajustó la fecha y la hora del acta de Planning, y José David fusionó el PR #87. Hizo el inicio nuevo del #57 y el respaldo y la restauración con verificación del #27 y el #26. En Ágora fusionó el PR #161 (acta de Planning del Sprint 3). | Abrir los PR del #57 y del #27 y empezar el #20. | Ninguno. |
 | sáb 2026-12-05 | Cristian y Juan Manuel | Juan Manuel hizo las pruebas automatizadas y la integración continua del #28 y la estrategia de pruebas Gherkin y trazabilidad del #30. En la revisión del PR #88 (#57), josdaver3000 pidió revisar el contraste de los botones según el RNF-12 y el tamaño del botón «Buscar». En Ágora, Cristian fusionó los PR #165, #163 y #164 (actas del Sprint 2 y Planning del Sprint 3). | Cristian corregir lo pedido en el PR #88; Juan Manuel abrir los PR del #28 y del #30. | Ninguno. |
 | dom 2026-12-06 | Cristian y Divis | Divis renombró «Contactos» a «Ayuda» y ocultó «Configuración» sin sesión (#56), y quitó el botón «Comprar» de la tarjeta de producto (#54). Cristian hizo el #20 (errores genéricos y registro fuera de la carpeta pública). Corrigió el contraste AA y el buscador del #57, y se fusionó el PR #88. Corrigió la verificación del #27, que ahora revisa las 17 tablas, y se fusionó el PR #89. Unificó los textos del sitio del #64 y se fusionó el PR #90. En Ágora fusionó los PR #166, #168, #169, #167, #171 y #170. | Cristian esperar la revisión del PR #93 (#20) y empezar el #24; Divis abrir los PR del #56 y del #54. | Ninguno. |
@@ -25,10 +24,6 @@
 Si un día no hubo Daily, se deja la fila con "No hubo Daily" y el motivo abajo en detalles de la daily.
 
 ## Detalles de la Daily
-
-### Daily jue 2026-12-03
-
-- **Cristian Felipe Arango Gómez:** dirigió como Scrum Master la Sprint Review, la Retrospectiva y el Sprint Planning del Sprint 3, en una sola reunión por Meet de 22:00 a 23:00, sin ausentes. Quedó a cargo de las tarjetas de despliegue: #24, #22, #25, #27, #26 y #20. Para la segunda semana dejó el #57, el #58 y el #64. Subió las tres actas en el PR #87. En Ágora revisó y fusionó los PR #69 (el PO también revisa PR) y #68 (daily de la semana 2 del Sprint 2). Siguiente: empezar el #57 y el #27. Sin bloqueos.
 
 ### Daily vie 2026-12-04
 
@@ -58,13 +53,12 @@ Si un día no hubo Daily, se deja la fila con "No hubo Daily" y el motivo abajo 
 ## Issues revisados
 
 - Galezarzal: #20, #24, #26, #27, #28, #29, #30, #54, #56, #57, #64, #67 y #73.
-- Ágora (como revisor): PR #68, #69, #161, #163, #164, #165, #166, #167, #168, #169, #170 y #171.
+- Ágora (como revisor): PR #161, #163, #164, #165, #166, #167, #168, #169, #170 y #171.
 
 ## Acuerdos y decisiones
 
-1. La Sprint Review, la Retrospectiva y el Sprint Planning del Sprint 3 se hicieron en una sola reunión el 2026-12-03.
-2. Cristian lleva las tarjetas de despliegue la primera semana y deja el #57, el #58 y el #64 para la segunda.
-3. En el #57 se hace lo que Cristian recomiende sobre el contraste y el botón «Buscar».
+1. Cristian lleva las tarjetas de despliegue la primera semana y deja el #57, el #58 y el #64 para la segunda.
+2. En el #57 se hace lo que Cristian recomiende sobre el contraste y el botón «Buscar».
 
 ## Impedimentos o riesgos
 
