@@ -77,7 +77,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- HERO -->
 <section class="hero hero-inicio">
   <div class="hero-inner">
-    <h1>La Galería de Zarzal, <span>ahora en tu celular</span></h1>
+    <h1>La Galería de Zarzal, <span>ahora en tu celular en navidad</span></h1>
     <p class="hero-texto">Mira catálogos, compara precios y habla directo con el vendedor por WhatsApp.
        Sin filas y sin intermediarios.</p>
 
