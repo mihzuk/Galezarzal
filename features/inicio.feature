@@ -18,4 +18,4 @@ Característica: Inicio
   Escenario: Sitio sin locales todavía
     Dado que no hay locales activos
     Cuando abro el inicio
-    Entonces no veo las cifras en cero y sí veo la invitación «¿Tienes un local? Publícalo gratis»
+    Entonces no veo las cifras en cero y sí veo la invitación «¿Tienes un local? Publícalo aquí gratis en Galezarzal»

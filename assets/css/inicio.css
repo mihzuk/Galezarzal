@@ -169,7 +169,7 @@
   .hero-inicio .hero-btns { flex-direction: column; align-items: stretch; gap: .5rem; }
   .hero-inicio .btn-primary,
   .hero-inicio .btn-outline { text-align: center; }
-  .enlace-local { justify-content: center; }
+  .enlace-local { justify-content: center; text-align: center; }
   .pasos { grid-template-columns: 1fr; }
   .categorias-inicio { grid-template-columns: repeat(2, 1fr); }
 }

@@ -32,4 +32,4 @@ El botón de favorito lleva `aria-pressed` y un `title` («Guardar en favoritos�
 
 ## Pendiente de decidir con el PO
 
-El enlace secundario del inicio dice «¿Tienes un local? Publícalo gratis» (Issue #57), mientras que la tabla del #64 propone «Publica tu local gratis». Hoy el enlace del inicio usa el texto del #57 y el botón de la lista vacía usa el del #64. Hay que elegir uno y dejarlo igual en los dos sitios.
+El enlace secundario del inicio dice «¿Tienes un local? Publícalo aquí gratis en Galezarzal» (Issue #57, texto cambiado en el #140), mientras que la tabla del #64 propone «Publica tu local gratis». Hoy el enlace del inicio usa el texto del #140 y el botón de la lista vacía usa el del #64. Hay que elegir uno y dejarlo igual en los dos sitios.
