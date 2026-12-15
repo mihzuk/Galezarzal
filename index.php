@@ -92,9 +92,9 @@ require_once __DIR__ . '/includes/header.php';
     <div class="hero-btns">
       <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/buscarLocal.php" class="btn-primary">Explorar locales</a>
       <?php if (sesionActiva()): ?>
-        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/crearLocal.php" class="enlace-local">¿Tienes un local? Publícalo gratis</a>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/local/crearLocal.php" class="enlace-local">¿Tienes un local? Publícalo aquí gratis en Galezarzal</a>
       <?php else: ?>
-        <a href="<?= htmlspecialchars(BASE_PATH) ?>/usuario/ingresarCuenta.php" class="enlace-local">¿Tienes un local? Publícalo gratis</a>
+        <a href="<?= htmlspecialchars(BASE_PATH) ?>/usuario/ingresarCuenta.php" class="enlace-local">¿Tienes un local? Publícalo aquí gratis en Galezarzal</a>
       <?php endif; ?>
     </div>
 
