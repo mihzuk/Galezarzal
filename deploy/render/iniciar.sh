@@ -52,6 +52,27 @@ if ! mariadb -uroot -e "USE galezarzal" 2> /dev/null; then
         mariadb -uroot < "database/${archivo}.sql"
     done
     echo "Base creada con los datos de demostracion."
+
+    # Cuentas de prueba (admin, comprador y vendedor del local 1) con la clave del secreto DEMO_PASSWORD
+    DEMO_PASSWORD="${DEMO_PASSWORD:-}"
+    if [ "${#DEMO_PASSWORD}" -ge 6 ]; then
+        HASH="$(php -r 'echo password_hash(getenv("DEMO_PASSWORD"), PASSWORD_DEFAULT);')"
+        mariadb -uroot galezarzal <<SQL
+UPDATE usuario SET username = 'demo_vendedor', email = 'vendedor@example.com', passwordHash = '${HASH}' WHERE iduser = 1;
+INSERT INTO usuario (username, email, passwordHash, primerNombre, primerApellido, idTipDocu, idRol) VALUES
+('demo_admin', 'admin@example.com', '${HASH}', 'Admin', 'Demo', 1, 3),
+('demo_comprador', 'comprador@example.com', '${HASH}', 'Sofia', 'Demo', 1, 1);
+SQL
+        echo "Cuentas de prueba creadas."
+    fi
+
+    # WhatsApp de los locales de demostracion (secreto DEMO_WHATSAPP, 10 digitos o 57 + 10)
+    WA="$(tr -dc '0-9' <<< "${DEMO_WHATSAPP:-}")"
+    [ "${#WA}" -eq 10 ] && WA="57${WA}"
+    if [[ "$WA" =~ ^57[0-9]{10}$ ]]; then
+        mariadb -uroot galezarzal -e "UPDATE local SET urlWhatsapp = '${WA}'"
+        echo "WhatsApp de los locales de demostracion configurado."
+    fi
 fi
 
 mariadb -uroot <<SQL

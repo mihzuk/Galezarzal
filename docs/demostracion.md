@@ -106,6 +106,8 @@ Lo hace una persona con acceso de administración al repositorio y a la cuenta d
    | `DB_PASS` | El mismo `MYSQL_PASSWORD` del MySQL |
    | `APP_URL` | `https://NOMBRE.onrender.com/galezarzal` (la imagen sirve la aplicación en la carpeta `/galezarzal/`) |
    | `MOSTRAR_ENLACE_RECUPERACION` | `false` |
+   | `DEMO_PASSWORD` | Opcional, solo con la imagen `:render`. Clave (mínimo 6 caracteres) de las cuentas de prueba `admin@example.com`, `comprador@example.com` y `vendedor@example.com` (dueña de Esencia Boutique). Se crean cada vez que la base arranca de cero |
+   | `DEMO_WHATSAPP` | Opcional, solo con la imagen `:render`. Celular (10 dígitos) que se pone a los locales de demostración para que funcione el botón «Escríbele por WhatsApp» |
 
    Las de correo (`SMTP_HOST`, `SMTP_PORT`, etc.) solo si se usan. Las contraseñas van solo en Render, nunca en el repositorio.
 6. **Health Check Path** (Settings): `/galezarzal/salud.php`.
