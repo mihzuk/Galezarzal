@@ -68,7 +68,7 @@ $abiertoAhora = $tieneHorario
     && estaAbierto($local['diasDisponibles'], $local['horarioApertura'] ?? '08:00', $local['horarioCierre'] ?? '18:00');
 $urlWhatsappLocal = '';
 if (!empty($local['urlWhatsapp'])) {
-    $msgLocal = '¡Hola! Vi tu local *' . $local['nomLocal'] . '* en ' . nombreSitio() . ' y quiero más información 👋';
+    $msgLocal = '¡Hola! Vi tu local *' . $local['nomLocal'] . '* en ' . nombreSitio() . ' y quiero más información.';
     $urlWhatsappLocal = 'https://wa.me/' . $local['urlWhatsapp'] . '?text=' . rawurlencode($msgLocal);
 }
 
