@@ -56,11 +56,19 @@ Característica: Locales
     Entonces recibo un error 403
     Y el local sigue activo
 
-  # Falla: #110
+  # Issue #110
   Escenario: El dueño no puede reactivar un local que desactivó el administrador
     Dado que el administrador desactivó mi local
-    Cuando en «Visibilidad» marco «Estado del local» y guardo
-    Entonces mi local sigue inactivo
+    Cuando abro «Visibilidad»
+    Entonces veo que solo un administrador puede volver a activarlo
+    Y no puedo publicarlo
+
+  # Issue #110
+  Escenario: El dueño no puede publicar un local en revisión
+    Dado que mi local está «En revisión» por la aprobación manual
+    Cuando abro «Visibilidad»
+    Entonces veo que mi local está en revisión
+    Y no puedo publicarlo
 
   # RF-09: detalle del local
   Escenario: Ver el detalle de un local

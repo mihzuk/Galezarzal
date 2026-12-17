@@ -11,7 +11,11 @@ $st = $db->prepare("SELECT l.* FROM local l JOIN vendedor v ON v.idVendedor=l.id
 $st->execute([$_SESSION['iduser']]);
 $local = $st->fetch();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $local) {
+// El dueño puede ocultar su local, pero no publicar uno que está en revisión
+// o que quitó un administrador (#110).
+$bloqueado = $local && in_array($local['estado'], ['pendiente', 'rechazado'], true);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $local && !$bloqueado) {
     $estado = isset($_POST['visible']) ? 'activo' : 'inactivo';
     $db->prepare("UPDATE local SET estado=? WHERE idLocal=?")->execute([$estado, $local['idLocal']]);
     $exito = 'Visibilidad actualizada.';
@@ -27,7 +31,12 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="config-panel">
       <h2>Visibilidad del local</h2>
       <?php if ($exito): ?><div class="alerta alerta-exito"><?= htmlspecialchars($exito) ?></div><?php endif; ?>
-      <?php if (!$local): ?><div class="alerta alerta-info">No tienes un local registrado.</div><?php else: ?>
+      <?php if (!$local): ?><div class="alerta alerta-info">No tienes un local registrado.</div>
+      <?php elseif ($bloqueado): ?>
+      <div class="alerta alerta-info"><?= $local['estado'] === 'pendiente'
+          ? 'Tu local está en revisión. Podrás cambiar su visibilidad cuando un administrador lo apruebe.'
+          : 'Un administrador desactivó tu local. Solo un administrador puede volver a activarlo; escríbenos desde Ayuda si tienes dudas.' ?></div>
+      <?php else: ?>
       <form method="POST">
         <?php foreach ([
           ['visible',  'Estado del local',          'Visible públicamente para los compradores'],

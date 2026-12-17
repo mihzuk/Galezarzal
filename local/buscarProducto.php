@@ -2,6 +2,7 @@
 // GALEZARZAL - Búsqueda de productos (Issue #9)
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/tarjetas.php';
+require_once __DIR__ . '/../includes/busqueda.php';
 require_once __DIR__ . '/../includes/aut_verifica.php';
 
 $db = getDB();
@@ -15,9 +16,10 @@ $sql = "SELECT p.*, l.nomLocal
 
 $params = [];
 
-if ($q !== '') {
+// Cada palabra debe estar en el nombre, en singular o en plural
+foreach (patronesBusqueda($q) as $patron) {
     $sql .= " AND p.nomProducto LIKE ?";
-    $params[] = "%$q%";
+    $params[] = $patron;
 }
 
 $sql .= " ORDER BY p.nomProducto ASC";

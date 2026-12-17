@@ -13,11 +13,13 @@ if ($tab === 'revision') $tab = 'pendiente'; // enlaces viejos
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['idLocal'], $_POST['accion'])) {
     $idLocal = (int)$_POST['idLocal'];
+    // «rechazado»: lo quitó un administrador, así que el dueño no puede volver a publicarlo (#110).
+    // «inactivo»: lo ocultó el propio dueño desde Visibilidad.
     $estado  = match($_POST['accion']) {
         'aprobar'   => 'activo',
-        'rechazar'  => 'inactivo',
+        'rechazar'  => 'rechazado',
         'activar'   => 'activo',
-        'inactivar' => 'inactivo',
+        'inactivar' => 'rechazado',
         default     => null,
     };
     if ($estado) $db->prepare("UPDATE local SET estado=? WHERE idLocal=?")->execute([$estado, $idLocal]);
@@ -30,10 +32,10 @@ if (!isset($estados[$tab])) $tab = 'pendiente';
 $st = $db->prepare(
     "SELECT l.*, v.nomVendedor FROM local l
      JOIN vendedor v ON v.idVendedor = l.idVendedor
-     WHERE l.estado = ?
+     WHERE l.estado = ? OR (? = 'inactivo' AND l.estado = 'rechazado')
      ORDER BY l.fechaRegistro DESC"
 );
-$st->execute([$tab]);
+$st->execute([$tab, $tab]); // los que quitó un administrador también se ven en «Inactivos»
 $locales = $st->fetchAll();
 
 $paginaActiva  = 'configuracion';
@@ -63,7 +65,7 @@ require_once __DIR__ . '/../includes/header.php';
           <tbody>
           <?php foreach ($locales as $l): ?>
           <tr>
-            <td><strong><?= htmlspecialchars($l['nomLocal']) ?></strong><br>
+            <td><strong><?= htmlspecialchars($l['nomLocal']) ?></strong><?= $l['estado'] === 'rechazado' ? ' <span class="card-badge badge-agotado">QUITADO POR ADMIN</span>' : '' ?><br>
                 <small class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars(substr($l['describLocal'] ?? '', 0, 50)) ?>…</small></td>
             <td class="texto-sm"><?= htmlspecialchars($l['nomVendedor']) ?></td>
             <td class="texto-sm" style="color:var(--gris-texto)"><?= htmlspecialchars($l['ubiLocal'] ?? '—') ?></td>

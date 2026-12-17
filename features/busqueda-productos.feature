@@ -19,3 +19,13 @@ Característica: Búsqueda de productos
     Cuando busco "sombrero"
     Entonces veo el mensaje "No encontramos «sombrero»"
     Y veo un botón para ver las categorías
+
+  Escenario: Buscar en plural
+    Dado que existe un producto disponible llamado "Vestido floral"
+    Cuando busco "vestidos"
+    Entonces veo "Vestido floral" en los resultados
+
+  Escenario: Abrir el enlace de un producto cuyo local no está activo
+    Dado que el local del producto "Gorra" está pendiente de aprobación
+    Cuando abro el enlace directo del producto
+    Entonces veo el mensaje "Producto no encontrado"
