@@ -17,7 +17,7 @@ $st = $db->prepare(
      FROM producto p
      JOIN categoria c ON c.idcategoria = p.idcategoria
      JOIN local l ON l.idLocal = p.idLocal
-     WHERE p.idProducto = ? AND p.estado != 'inactivo'"
+     WHERE p.idProducto = ? AND p.estado != 'inactivo' AND l.estado = 'activo'"
 );
 $st->execute([$idProducto]);
 $producto = $st->fetch();
