@@ -74,7 +74,7 @@ Si prefieres bajar el ZIP desde GitHub, descomprímelo y elige el nombre de carp
 |---|---|---|
 | `01_esquema.sql` | Crea la base `galezarzal` y las 17 tablas, sin datos | Siempre |
 | `02_datos_referencia.sql` | Carga los roles, categorías, departamentos, ciudades, tipos de documento y la configuración inicial | Siempre |
-| `03_datos_demo.sql` | Agrega 6 locales y 20 productos de ejemplo para que el sitio no se vea vacío | Solo en tu equipo, nunca en producción |
+| `03_datos_demo.sql` | Agrega 7 locales (uno en revisión) y 23 productos de ejemplo para que el sitio no se vea vacío | Solo en tu equipo, nunca en producción |
 | `04_usuario_aplicacion.sql` | Crea un usuario de MySQL que solo puede leer y escribir datos (ver "Poner el sitio en un servidor") | Solo en un servidor publicado |
 
 En XAMPP, entra a phpMyAdmin (http://localhost/phpmyadmin), abre la pestaña Importar (sin seleccionar ninguna base) y sube, uno por uno y en ese orden, `01_esquema.sql`, `02_datos_referencia.sql` y, si quieres datos de ejemplo, `03_datos_demo.sql`. El primero ya crea la base, así que no tienes que hacerlo a mano. También puedes hacerlo por consola desde la carpeta del proyecto:
@@ -370,8 +370,9 @@ La rama `main` está protegida: nadie sube cambios directo, todo entra con un pu
 
 El archivo `database/03_datos_demo.sql` incluye:
 
-- 6 locales ficticios, uno por categoría.
-- 20 productos con precios, descripciones y fotografías.
+- 6 locales ficticios publicados, uno por categoría, y 1 en revisión para mostrar la aprobación del administrador.
+- 20 productos publicados (uno agotado) con precios, descripciones y fotografías, y 3 del local en revisión.
+- Un comprador de prueba con favoritos y notificaciones, y mensajes de contacto para el administrador.
 - Horarios comerciales de ejemplo.
 - Fotografías almacenadas localmente.
 - Estados vacíos con mensajes, iconos y acciones.

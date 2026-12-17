@@ -78,7 +78,7 @@ jobs:
 
       - name: Arrancar como en Render
         run: |
-          docker run -d --name render -e PORT=10000 -p 10000:10000 --memory=512m galezarzal-render
+          docker run -d --name render -e PORT=10000 -e DEMO_PASSWORD=clave-de-ci -p 10000:10000 --memory=512m galezarzal-render
           for i in $(seq 1 60); do
             curl -fsS http://127.0.0.1:10000/galezarzal/salud.php && break
             sleep 2
@@ -90,6 +90,20 @@ jobs:
           curl -fsS -o /dev/null http://127.0.0.1:10000/galezarzal/
           curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:10000/ | grep -q 302
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/galezarzal/deploy/render/iniciar.sh)" = 403
+
+      - name: Verificar las cuentas de prueba
+        run: |
+          B=http://127.0.0.1:10000/galezarzal
+          for cuenta in admin vendedor comprador; do
+            rm -f cookies.txt
+            curl -fsS -o pagina.html -c cookies.txt "$B/usuario/ingresarCuenta.php"
+            TOKEN=$(grep -o -m1 'name="csrf_token" value="[a-f0-9]*' pagina.html | cut -d'"' -f4)
+            curl -fsS -o /dev/null -b cookies.txt -c cookies.txt -d accion=login -d "csrf_token=$TOKEN" \
+              -d "email=$cuenta@example.com" -d password=clave-de-ci "$B/usuario/ingresarCuenta.php"
+            curl -fsS -o pagina.html -b cookies.txt "$B/index.php"
+            grep -q "demo_$cuenta" pagina.html || { echo "No entra $cuenta@example.com"; exit 1; }
+            echo "Entra $cuenta@example.com"
+          done
 
       - name: Mostrar registros si hay errores
         if: failure()
