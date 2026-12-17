@@ -170,7 +170,7 @@ La configuración de credenciales del Issue #18 ya está integrada. Las siguient
 
 ## Fotografías y datos de demostración (Issue #67)
 
-- El script 03_datos_demo.sql contiene 6 locales y 20 productos ficticios.
+- El script 03_datos_demo.sql contiene 7 locales (uno en revisión) y 23 productos ficticios, además de un comprador con favoritos, notificaciones y mensajes de contacto.
 - includes/imagenes.php resuelve las fotografías locales y externas.
 - assets/img/demo/ almacena las fotografías de demostración.
 - Las rutas locales utilizan BASE_PATH.

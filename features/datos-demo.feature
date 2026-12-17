@@ -9,6 +9,18 @@ Característica: Datos de demostración y listas vacías
     Y cada local tiene una descripción y una fotografía
     Y ninguna fotografía está rota
 
+  Escenario: Local en revisión para mostrar la aprobación
+    Dado que se ejecutaron los scripts de esquema, referencia y demostración
+    Cuando el administrador abre «Moderar locales»
+    Entonces ve «Rincón Navideño» en revisión
+    Y al aprobarlo, el local y sus productos aparecen en el sitio
+
+  Escenario: Las cuentas de prueba vuelven en cada publicación
+    Dado que DEMO_PASSWORD está definida en Render
+    Cuando se publica una versión nueva y la base se crea de cero
+    Entonces puedo entrar como administrador, vendedor y comprador con esa clave
+    Y el comprador tiene favoritos y notificaciones de ejemplo
+
   Escenario: Comprador sin favoritos
     Dado que inicié sesión como comprador
     Y no tengo favoritos guardados

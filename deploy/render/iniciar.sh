@@ -59,9 +59,9 @@ if ! mariadb -uroot -e "USE galezarzal" 2> /dev/null; then
         HASH="$(php -r 'echo password_hash(getenv("DEMO_PASSWORD"), PASSWORD_DEFAULT);')"
         mariadb -uroot galezarzal <<SQL
 UPDATE usuario SET username = 'demo_vendedor', email = 'vendedor@example.com', passwordHash = '${HASH}' WHERE iduser = 1;
+UPDATE usuario SET passwordHash = '${HASH}' WHERE email = 'comprador@example.com';
 INSERT INTO usuario (username, email, passwordHash, primerNombre, primerApellido, idTipDocu, idRol) VALUES
-('demo_admin', 'admin@example.com', '${HASH}', 'Admin', 'Demo', 1, 3),
-('demo_comprador', 'comprador@example.com', '${HASH}', 'Sofia', 'Demo', 1, 1);
+('demo_admin', 'admin@example.com', '${HASH}', 'Admin', 'Demo', 1, 3);
 SQL
         echo "Cuentas de prueba creadas."
     fi
